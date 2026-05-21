@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Entrar — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {
+        colors: {
+          "primary": "#44664a", "on-primary": "#ffffff",
+          "surface": "#fcf9f8", "surface-container": "#f0eded",
+          "surface-container-lowest": "#ffffff",
+          "on-surface": "#1b1b1c", "on-surface-variant": "#424842",
+          "outline": "#727971", "error": "#ba1a1a"
+        }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    /* Atualizado para usar a imagem de fundo com um overlay elegante nas cores da marca */
+    .studio-bg { 
+      background-image: linear-gradient(135deg, rgba(68, 102, 74, 0.85) 0%, rgba(45, 78, 51, 0.90) 50%, rgba(26, 48, 32, 0.95) 100%), url('studio.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .glass-card { background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); box-shadow: 0 32px 64px rgba(0,0,0,0.15); }
+  </style>
+</head>
+<body class="min-h-screen flex bg-surface text-on-surface">
+
+  <!-- Left Panel -->
+  <div class="hidden md:flex md:w-1/2 studio-bg flex-col items-center justify-center p-12 relative overflow-hidden">
+    <div class="absolute w-96 h-96 rounded-full bg-white/5 -top-20 -left-20 backdrop-blur-sm"></div>
+    <div class="absolute w-64 h-64 rounded-full bg-white/5 bottom-20 -right-16 backdrop-blur-sm"></div>
+    <div class="relative z-10 text-center text-white space-y-6 max-w-sm">
+      <div class="w-24 h-24 mx-auto rounded-2xl bg-white/20 flex items-center justify-center shadow-2xl backdrop-blur-md">
+        <span class="material-symbols-outlined text-[52px] text-white" style="font-variation-settings:'FILL' 1;">self_improvement</span>
+      </div>
+      <div>
+        <h1 class="text-[36px] font-bold tracking-tight leading-tight drop-shadow-md">Pilates Evolution</h1>
+        <p class="text-white/80 text-[15px] mt-2 drop-shadow">Sistema Premium de Gestão de Alunos</p>
+      </div>
+      <div class="space-y-3 text-left">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">analytics</span>
+          <span class="text-[14px]">Acompanhe a evolução de cada aluna</span>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">calendar_month</span>
+          <span class="text-[14px]">Agendamento inteligente de aulas</span>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">picture_as_pdf</span>
+          <span class="text-[14px]">Relatórios PDF automáticos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="w-full md:w-1/2 flex flex-col items-center justify-center px-6 py-12 md:px-16 bg-surface-container-lowest">
+    <div class="w-full max-w-[400px] space-y-7">
+
+      <div class="md:hidden text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+          <span class="material-symbols-outlined text-[36px] text-primary" style="font-variation-settings:'FILL' 1;">self_improvement</span>
+        </div>
+        <h1 class="text-[28px] font-bold text-primary">Pilates Evolution</h1>
+      </div>
+
+      <div class="text-center">
+        <!-- Logo Adicionada Aqui -->
+        <img src="fotos/logo2.png" alt="Logo Nathália Ervelyn Studio Pilates" class="h-16 md:h-20 w-auto mx-auto mb-6 object-contain" />
+        
+        <!-- Texto Alterado e Centralizado -->
+        <h2 class="text-[28px] font-bold text-on-surface">Bem-vinda de volta</h2>
+        <p class="text-on-surface-variant text-[15px] mt-1">Entre com sua conta para continuar.</p>
+      </div>
+
+      <!-- Error -->
+      <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-[13px] font-medium flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">error</span>
+        <span id="errorText">E-mail ou senha incorretos.</span>
+      </div>
+
+      <!-- Form -->
+      <form id="loginForm" class="space-y-5" novalidate>
+        <div class="space-y-1.5">
+          <label class="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">E-mail</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+            <input id="email" type="email" autocomplete="email" required
+              class="w-full pl-12 pr-4 py-4 bg-surface-container rounded-xl border-2 border-transparent focus:border-primary focus:outline-none transition-all text-[15px] placeholder:text-outline/50"
+              placeholder="sua@instrutora.com"/>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label class="block text-[12px] font-bold text-on-surface-variant uppercase tracking-wider">Senha</label>
+            <button type="button" id="btnRecuperar" class="text-[13px] text-primary hover:underline underline-offset-4">Esqueceu a senha?</button>
+          </div>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+            <input id="password" type="password" autocomplete="current-password" required
+              class="w-full pl-12 pr-12 py-4 bg-surface-container rounded-xl border-2 border-transparent focus:border-primary focus:outline-none transition-all text-[15px] placeholder:text-outline/50"
+              placeholder="••••••••"/>
+            <button type="button" id="togglePwd" class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="loginBtn" type="submit"
+          class="w-full bg-primary text-white py-4 px-8 rounded-xl font-semibold text-[16px] hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-3 shadow-lg shadow-primary/20">
+          <span id="btnText">Entrar</span>
+          <span id="btnIcon" class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Reset success -->
+      <div id="resetSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl text-[13px] font-medium text-center">
+        ✅ E-mail de recuperação enviado! Verifique sua caixa de entrada.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp }              from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail }
+                                          from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey:            "AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",
+      authDomain:        "pilates-evolution-2.firebaseapp.com",
+      projectId:         "pilates-evolution-2",
+      storageBucket:     "pilates-evolution-2.firebasestorage.app",
+      messagingSenderId: "735527993294",
+      appId:             "1:735527993294:web:cb67cba726a85be16e359f"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // ── Helpers ──────────────────────────────────
+    function setLoading(on) {
+      const btn     = document.getElementById('loginBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+      btn.disabled  = on;
+      btn.classList.toggle('opacity-80', on);
+      btn.classList.toggle('cursor-not-allowed', on);
+      if (on) {
+        btnText.textContent = 'Autenticando...';
+        btnIcon.className   = 'loader';
+      } else {
+        btnText.textContent = 'Entrar';
+        btnIcon.className   = 'material-symbols-outlined text-[20px]';
+        btnIcon.textContent = 'arrow_forward';
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorMessage');
+      document.getElementById('errorText').textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorMessage').classList.add('hidden');
+    }
+
+    function friendlyError(code) {
+      const map = {
+        'auth/invalid-credential':      'E-mail ou senha incorretos. Verifique e tente novamente.',
+        'auth/user-not-found':          'Nenhuma conta encontrada com este e-mail.',
+        'auth/wrong-password':          'Senha incorreta. Tente novamente.',
+        'auth/invalid-email':           'Formato de e-mail inválido.',
+        'auth/too-many-requests':       'Muitas tentativas. Aguarde alguns minutos ou redefina a senha.',
+        'auth/user-disabled':           'Esta conta foi desativada. Contate o suporte.',
+        'auth/network-request-failed':  'Sem conexão com internet. Verifique sua rede.',
+      };
+      return map[code] || 'Erro ao entrar. Tente novamente.';
+    }
+
+    // ── Toggle senha ──────────────────────────────
+    document.getElementById('togglePwd').addEventListener('click', function() {
+      const pwd  = document.getElementById('password');
+      const icon = this.querySelector('span');
+      if (pwd.type === 'password') { pwd.type = 'text';     icon.textContent = 'visibility_off'; }
+      else                         { pwd.type = 'password'; icon.textContent = 'visibility'; }
+    });
+
+    // ── Login ─────────────────────────────────────
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideError();
+
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+        showError('Preencha e-mail e senha.');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+
+        // Sucesso ✅
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        btnText.textContent = 'Sucesso!';
+        btnIcon.className   = 'material-symbols-outlined text-[20px]';
+        btnIcon.textContent = 'check_circle';
+        document.getElementById('loginBtn').classList.add('bg-green-600');
+
+        // Salva uid para uso nas outras páginas
+        localStorage.setItem('userLoggedIn', 'true');
+        localStorage.setItem('userEmail', cred.user.email);
+        localStorage.setItem('userUid',   cred.user.uid);
+
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+
+      } catch (err) {
+        setLoading(false);
+        showError(friendlyError(err.code));
+        console.error('Login error:', err.code, err.message);
+      }
+    });
+
+    // ── Recuperar senha ───────────────────────────
+    document.getElementById('btnRecuperar').addEventListener('click', async function() {
+      const email = document.getElementById('email').value.trim();
+      if (!email) {
+        showError('Digite seu e-mail acima antes de recuperar a senha.');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        hideError();
+        document.getElementById('resetSuccess').classList.remove('hidden');
+      } catch (err) {
+        showError(friendlyError(err.code));
+      }
+    });
+  </script>
+</body>
+</html>

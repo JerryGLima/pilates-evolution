@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Ficha de Avaliação — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#44664a","on-primary":"#ffffff","surface-container-lowest":"#ffffff","surface-container":"#f0eded","on-surface":"#1b1b1c","on-surface-variant":"#424842","outline":"#727971"}}}}</script>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#F8F6F2;}
+    .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);}
+
+    /* Critério row */
+    .criterio-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;}
+    .criterio-row:last-child{border-bottom:none;}
+
+    /* Mini nota buttons */
+    .mini-nota{width:32px;height:32px;border-radius:50%;border:2px solid #e5e7eb;font-size:12px;font-weight:700;
+      cursor:pointer;transition:all .18s;background:#f9fafb;color:#9ca3af;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .mini-nota:hover{transform:scale(1.1);}
+    .mini-nota.s1{background:#fee2e2;border-color:#ef4444;color:#dc2626;transform:scale(1.15);}
+    .mini-nota.s2{background:#ffedd5;border-color:#f97316;color:#ea580c;transform:scale(1.15);}
+    .mini-nota.s3{background:#fef9c3;border-color:#eab308;color:#ca8a04;transform:scale(1.15);}
+    .mini-nota.s4{background:#dcfce7;border-color:#22c55e;color:#16a34a;transform:scale(1.15);}
+    .mini-nota.s5{background:#166534;border-color:#166534;color:#fff;transform:scale(1.18);box-shadow:0 3px 10px rgba(22,101,52,.35);}
+
+    /* Nota final badge */
+    .nota-final-badge{width:52px;height:52px;border-radius:50%;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;font-weight:800;font-size:20px;
+      border:3px solid #44664a;background:#fff;color:#44664a;
+      box-shadow:0 4px 12px rgba(68,102,74,.2);transition:all .3s;flex-shrink:0;}
+
+    /* Variável accordion */
+    .var-accordion{border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;transition:all .2s;margin-bottom:12px;}
+    .var-accordion:hover{border-color:#44664a33;}
+    .var-header-btn{width:100%;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 18px;background:linear-gradient(135deg,#1a3020 0%,#44664a 100%);cursor:pointer;border:none;transition:all .2s;}
+    .var-header-btn:hover{filter:brightness(1.08);}
+    .var-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+    .var-body.open{max-height:600px;padding:16px 18px 20px;}
+
+    /* Prog bar */
+    .prog-bar{height:5px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:3px;}
+    .prog-fill{height:100%;border-radius:999px;transition:width .4s ease;}
+
+    /* Indice circle */
+    .indice-circle{width:90px;height:90px;border-radius:50%;border:4px solid #44664a;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:#fff;box-shadow:0 4px 16px rgba(68,102,74,.2);}
+
+    /* Obs field */
+    .obs-field{width:100%;border:none;border-bottom:1px solid #e5e7eb;background:transparent;
+      font-family:'Poppins',sans-serif;font-size:12px;color:#374151;resize:none;outline:none;padding:4px 0;line-height:1.6;}
+    .obs-field:focus{border-color:#44664a;}
+    .obs-field::placeholder{color:#d1d5db;}
+
+    /* Escala legend */
+    .escala-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+
+    /* Toast */
+    #toast{transition:all .35s cubic-bezier(.34,1.56,.64,1);}
+
+    @media print{
+      aside,header,nav,.no-print{display:none!important;}
+      main{margin-left:0!important;}
+      .card,.var-accordion{box-shadow:none!important;border:1px solid #e5e7eb!important;}
+      .var-body{max-height:none!important;padding:16px 18px 20px!important;}
+      body{background:#fff!important;}
+    }
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div>
+      <h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1>
+      <p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]" >map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center w-full px-6 md:px-10 py-4 border-b border-gray-100 no-print">
+    <h2 class="hidden md:block text-[16px] font-semibold">Ficha de Avaliação Mensal</h2>
+    <div class="md:hidden text-[16px] text-primary font-bold">Pilates Evolution</div>
+    <div class="flex items-center gap-3">
+      <button onclick="window.print()" class="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-full text-[13px] font-semibold hover:bg-gray-50 transition-all">
+        <span class="material-symbols-outlined text-[16px]">print</span>
+        <span class="hidden md:inline">Imprimir</span>
+      </button>
+      <button onclick="salvarAvaliacao()" id="btnSalvarTopo"
+        class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-full text-[13px] font-semibold hover:bg-primary/90 transition-all shadow-sm shadow-primary/20">
+        <span class="material-symbols-outlined text-[16px]">save</span>
+        <span class="hidden md:inline">Salvar Ficha</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="px-4 md:px-10 py-6 max-w-[1000px] mx-auto pb-28 md:pb-10 space-y-5">
+
+    <!-- CABEÇALHO DA FICHA -->
+    <div class="card overflow-hidden">
+      <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="fotos/fotolog.png" alt="Logo" class="w-14 h-14 rounded-xl object-cover border-2 border-white/30 shadow-lg" onerror="this.style.display='none'"/>
+          <div>
+            <h1 class="text-white text-[22px] font-extrabold tracking-tight leading-tight">FICHA DE EVOLUTION</h1>
+            <p class="text-white/70 text-[12px] font-medium tracking-widest uppercase">Avaliação Mensal do Aluno · Studio Pilates</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <div class="flex items-center gap-2 text-white/80 text-[12px]">
+            <span class="material-symbols-outlined text-[15px]">calendar_month</span>
+            <span class="font-semibold w-24">Mês / Ano:</span>
+            <input id="campoMes" type="month" class="bg-white/10 border border-white/30 rounded-lg px-3 py-1 text-white text-[12px] focus:outline-none focus:border-white w-36"/>
+          </div>
+          <div class="flex items-center gap-2 text-white/80 text-[12px]">
+            <span class="material-symbols-outlined text-[15px]">badge</span>
+            <span class="font-semibold w-24">Instrutora:</span>
+            <select id="campoInstrutora" class="bg-white/10 border border-white/30 rounded-lg px-3 py-1 text-white text-[12px] focus:outline-none focus:border-white">
+              <option class="text-gray-800">Inst. Principal</option>
+              <option class="text-gray-800">Inst. Ana</option>
+              <option class="text-gray-800">Inst. Clara</option>
+              <option class="text-gray-800">Inst. Carla</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2 text-white/80 text-[12px]">
+            <span class="material-symbols-outlined text-[15px]">event</span>
+            <span class="font-semibold w-24">Data:</span>
+            <input id="campoData" type="date" class="bg-white/10 border border-white/30 rounded-lg px-3 py-1 text-white text-[12px] focus:outline-none focus:border-white"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dados do aluno -->
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="border border-gray-200 rounded-xl p-4 space-y-3">
+          <p class="text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">person</span> Dados do Aluno
+          </p>
+          <div class="space-y-2">
+            <div class="flex gap-3 items-center">
+              <label class="text-[11px] font-semibold text-gray-400 w-16 flex-shrink-0">ALUNO</label>
+              <select id="campoAluno" onchange="carregarDadosAluno()" class="flex-1 border-b border-gray-200 bg-transparent text-[13px] font-semibold focus:outline-none focus:border-primary cursor-pointer pb-1">
+                <option value="">— Selecionar —</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex gap-2 items-center"><label class="text-[10px] text-gray-400 w-12">IDADE</label><span id="exibeIdade" class="text-[12px] text-gray-700">—</span></div>
+              <div class="flex gap-2 items-center"><label class="text-[10px] text-gray-400 w-12">NASC.</label><span id="exibeNasc" class="text-[12px] text-gray-700">—</span></div>
+              <div class="flex gap-2 items-center"><label class="text-[10px] text-gray-400 w-12">TEL.</label><span id="exibeTel" class="text-[12px] text-gray-700">—</span></div>
+              <div class="flex gap-2 items-center"><label class="text-[10px] text-gray-400 w-12">INÍCIO</label><span id="exibeInicio" class="text-[12px] text-gray-700">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escala + objetivos -->
+        <div class="space-y-3">
+          <div class="border border-gray-200 rounded-xl p-4">
+            <p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-3">Escala de Avaliação</p>
+            <div class="flex justify-between">
+              <div class="escala-item"><div class="w-8 h-8 rounded-full bg-red-100 border-2 border-red-400 text-red-600 text-[12px] font-bold flex items-center justify-center">1</div><p class="text-[9px] text-gray-400 text-center leading-tight">Grande<br/>Dific.</p></div>
+              <div class="escala-item"><div class="w-8 h-8 rounded-full bg-orange-100 border-2 border-orange-400 text-orange-600 text-[12px] font-bold flex items-center justify-center">2</div><p class="text-[9px] text-gray-400 text-center leading-tight">Em<br/>Desenv.</p></div>
+              <div class="escala-item"><div class="w-8 h-8 rounded-full bg-yellow-100 border-2 border-yellow-400 text-yellow-600 text-[12px] font-bold flex items-center justify-center">3</div><p class="text-[9px] text-gray-400 text-center leading-tight">Funcional</p></div>
+              <div class="escala-item"><div class="w-8 h-8 rounded-full bg-green-100 border-2 border-green-500 text-green-600 text-[12px] font-bold flex items-center justify-center">4</div><p class="text-[9px] text-gray-400 text-center leading-tight">Boa<br/>Evol.</p></div>
+              <div class="escala-item"><div class="w-8 h-8 rounded-full bg-[#166534] text-white text-[12px] font-bold flex items-center justify-center shadow">5</div><p class="text-[9px] text-gray-400 text-center leading-tight">Excelente<br/>Controle</p></div>
+            </div>
+          </div>
+          <div class="border border-gray-200 rounded-xl p-4">
+            <p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-2">Objetivo Principal</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Força"/><span class="text-[11px] text-gray-600">Força</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Flexibilidade"/><span class="text-[11px] text-gray-600">Flexibilidade</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Postura"/><span class="text-[11px] text-gray-600">Postura</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Qualidade de Vida"/><span class="text-[11px] text-gray-600">Qualidade de Vida</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Performance"/><span class="text-[11px] text-gray-600">Performance</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="obj-cb accent-primary" value="Reabilitação"/><span class="text-[11px] text-gray-600">Reabilitação</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS GERAL (barra de progresso de cada variável) -->
+    <div class="card p-5">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-[14px] font-bold text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings:'FILL' 1;">bar_chart</span>
+          Visão Geral das Notas
+        </h3>
+        <div class="flex items-center gap-2">
+          <span class="text-[12px] text-gray-400">Nota final:</span>
+          <span id="indiceSomaTopo" class="text-[18px] font-extrabold text-primary">—/40</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="visaoGeral"></div>
+    </div>
+
+    <!-- ACORDEÕES DE VARIÁVEIS -->
+    <div id="varContainer"></div>
+
+    <!-- RODAPÉ: Índice + Comparativo + Observações -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Índice Geral -->
+      <div class="card p-6">
+        <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] -mx-6 -mt-6 px-6 py-3 mb-5 rounded-t-[20px]">
+          <p class="text-white text-[11px] font-bold uppercase tracking-widest">Índice Geral de Evolução</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="indice-circle">
+            <span id="somaTotal" class="text-[28px] font-extrabold text-primary leading-none">—</span>
+            <span class="text-[11px] text-gray-400">/40</span>
+          </div>
+          <div class="flex-1">
+            <div class="prog-bar"><div id="barraIndice" class="prog-fill bg-primary" style="width:0%"></div></div>
+            <div class="mt-3 space-y-0.5">
+              <p class="text-[10px] text-gray-400"><span class="font-bold text-red-400">8–16</span> Iniciante</p>
+              <p class="text-[10px] text-gray-400"><span class="font-bold text-orange-400">17–24</span> Em Desenvolvimento</p>
+              <p class="text-[10px] text-gray-400"><span class="font-bold text-yellow-500">25–32</span> Funcional</p>
+              <p class="text-[10px] text-gray-400"><span class="font-bold text-green-600">33–40</span> Avançado</p>
+            </div>
+          </div>
+        </div>
+        <div id="classificacaoBox" class="mt-4 p-3 rounded-xl bg-gray-50 text-center hidden">
+          <p class="text-[10px] text-gray-400">Classificação</p>
+          <p id="classificacaoTexto" class="text-[15px] font-extrabold text-primary mt-0.5"></p>
+        </div>
+      </div>
+
+      <!-- Comparativo -->
+      <div class="card p-6">
+        <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] -mx-6 -mt-6 px-6 py-3 mb-5 rounded-t-[20px]">
+          <p class="text-white text-[11px] font-bold uppercase tracking-widest">Comparativo Mês Anterior</p>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <div class="text-center">
+            <p class="text-[9px] text-gray-400 font-semibold uppercase mb-2">Anterior</p>
+            <div class="indice-circle" style="width:65px;height:65px;border-color:#9ca3af;">
+              <span id="somaMesAnterior" class="text-[18px] font-extrabold text-gray-400">—</span>
+              <span class="text-[9px] text-gray-300">/40</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-[24px] text-primary">arrow_forward</span>
+            <div id="evolucaoBox" class="hidden text-center mt-1">
+              <p id="evolucaoPct" class="text-[13px] font-extrabold text-green-600"></p>
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="text-[9px] text-gray-400 font-semibold uppercase mb-2">Atual</p>
+            <div class="indice-circle" style="width:65px;height:65px;">
+              <span id="somaAtualComp" class="text-[18px] font-extrabold text-primary">—</span>
+              <span class="text-[9px] text-gray-300">/40</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex justify-center gap-4">
+          <label class="flex items-center gap-1 text-[11px] cursor-pointer"><input type="radio" name="evolucao" value="Regrediu" class="accent-red-500"/> Regrediu</label>
+          <label class="flex items-center gap-1 text-[11px] cursor-pointer"><input type="radio" name="evolucao" value="Manteve" class="accent-yellow-500"/> Manteve</label>
+          <label class="flex items-center gap-1 text-[11px] cursor-pointer"><input type="radio" name="evolucao" value="Evoluiu" class="accent-green-600" checked/> Evoluiu</label>
+        </div>
+        <div class="mt-2 text-center">
+          <span class="text-[11px] text-gray-400">% Evolução: </span>
+          <span id="pctEvolucaoDisplay" class="text-[13px] font-bold text-primary">—</span>
+        </div>
+      </div>
+
+      <!-- Observações Gerais -->
+      <div class="card p-6">
+        <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] -mx-6 -mt-6 px-6 py-3 mb-5 rounded-t-[20px]">
+          <p class="text-white text-[11px] font-bold uppercase tracking-widest">Observações e Plano</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <p class="text-[10px] font-bold text-green-700 uppercase tracking-wider mb-1">✅ Pontos Positivos</p>
+            <textarea id="pontosPositivos" class="obs-field" rows="2" placeholder="Ex: excelente evolução no core..."></textarea>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider mb-1">⚠️ Pontos de Atenção</p>
+            <textarea id="pontosAtencao" class="obs-field" rows="2" placeholder="Ex: restrição no ombro direito..."></textarea>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-1">📋 Orientações Próximo Mês</p>
+            <textarea id="orientacoes" class="obs-field" rows="2" placeholder="Ex: avançar para série B..."></textarea>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-purple-600 uppercase tracking-wider mb-1">🎯 Meta Principal</p>
+            <textarea id="metaPrincipal" class="obs-field" rows="1" placeholder="Meta do próximo ciclo..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assinaturas -->
+    <div class="card p-6 no-print-hide">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-center"><div class="w-48 border-b-2 border-gray-300 mb-2 h-8"></div><p class="text-[11px] text-gray-400 font-semibold">Assinatura da Instrutora</p></div>
+        <div class="text-center text-primary">
+          <p class="text-[12px] italic font-medium">"Cada momento te transforma."</p>
+          <p class="text-[10px] text-gray-400 mt-1">DISCIPLINA · CONSISTÊNCIA · CONSCIÊNCIA · EVOLUÇÃO</p>
+        </div>
+        <div class="text-center"><div class="w-48 border-b-2 border-gray-300 mb-2 h-8"></div><p class="text-[11px] text-gray-400 font-semibold">Assinatura do Aluno</p></div>
+      </div>
+    </div>
+
+    <!-- Botão salvar -->
+    <button onclick="salvarAvaliacao()" id="btnSalvarBottom"
+      class="w-full py-4 bg-primary text-white rounded-2xl font-bold text-[15px] hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-3 no-print">
+      <span class="material-symbols-outlined text-[20px]">save</span>
+      Salvar Ficha no Firebase
+    </button>
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium opacity-0 translate-y-4 pointer-events-none min-w-[240px] justify-center">
+  <span class="material-symbols-outlined text-[18px]" id="toastIcon">check_circle</span>
+  <span id="toastMsg">Salvo!</span>
+</div>
+
+<!-- SCRIPT PRINCIPAL -->
+<script type="module">
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, query, where, orderBy, limit, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB={apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"};
+const app=initializeApp(FB);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+// ─── DEFINIÇÃO DAS VARIÁVEIS COM CRITÉRIOS INDIVIDUAIS ─────────────────────
+const VARIAVEIS = [
+  {
+    key:'postura', num:1, label:'POSTURA', icon:'accessibility_new', emoji:'🧍',
+    descricao:'Alinhamento global do corpo em pé — vista frontal, lateral e posterior.',
+    criterios:[
+      { id:'pos_cabeca',   label:'Alinhamento da cabeça e cervical',           desc:'Orelha sobre o ombro, sem anteriorização.' },
+      { id:'pos_ombros',  label:'Nível e posição dos ombros',                  desc:'Ombros nivelados, sem elevação ou rotação.' },
+      { id:'pos_coluna',  label:'Curvatura da coluna (lordose/cifose)',         desc:'Curvas fisiológicas preservadas.' },
+      { id:'pos_pelve',   label:'Posição da pelve (anteversão/retroversão)',    desc:'Pelve neutra, EIAS alinhadas.' },
+      { id:'pos_joelhos', label:'Alinhamento de joelhos e tornozelos',          desc:'Sem valgo/varo acentuado.' },
+    ]
+  },
+  {
+    key:'equilibrio', num:2, label:'EQUILÍBRIO', icon:'balance', emoji:'🧘',
+    descricao:'Estabilidade em apoio unilateral e controle de tronco e pelve.',
+    criterios:[
+      { id:'eq_apoio',    label:'Equilíbrio em apoio unipodal (olhos abertos)', desc:'Manter >10s sem oscilação excessiva.' },
+      { id:'eq_olhosfec', label:'Equilíbrio unipodal (olhos fechados)',          desc:'Manter >5s com mínima oscilação.' },
+      { id:'eq_dinamico', label:'Equilíbrio dinâmico (marcha tandem)',           desc:'8 passos sem perda de equilíbrio.' },
+      { id:'eq_tronco',   label:'Controle de tronco em movimento',               desc:'Estabilidade na transição de posturas.' },
+    ]
+  },
+  {
+    key:'flexibilidade', num:3, label:'FLEXIBILIDADE', icon:'self_improvement', emoji:'🤸',
+    descricao:'Amplitude de movimento da cadeia posterior e flexão de tronco.',
+    criterios:[
+      { id:'fle_isquio',  label:'Flexibilidade de isquiotibiais (sentar-alcançar)', desc:'Distância das pontas dos dedos ao chão.' },
+      { id:'fle_tronco',  label:'Flexão anterior do tronco',                         desc:'Amplitude e qualidade do movimento.' },
+      { id:'fle_quadril', label:'Mobilidade de quadril (flexão/extensão)',            desc:'ROM funcional sem compensações.' },
+      { id:'fle_ombro',   label:'Amplitude de ombros (rotação interna/externa)',      desc:'Sem limitação dolorosa.' },
+    ]
+  },
+  {
+    key:'forca', num:4, label:'FORÇA', icon:'fitness_center', emoji:'💪',
+    descricao:'Resistência muscular global, força de membros superiores e inferiores.',
+    criterios:[
+      { id:'for_mmss',    label:'Força de membros superiores (apoio de braços)', desc:'Capacidade de sustentação e empurrar.' },
+      { id:'for_mmii',    label:'Força de membros inferiores (agachamento)',      desc:'Execução completa com controle.' },
+      { id:'for_resist',  label:'Resistência à fadiga (prancha)',                 desc:'Tempo em prancha com forma adequada.' },
+      { id:'for_excentr', label:'Controle excêntrico (ponte unilateral)',          desc:'Descer controlado sem colapso.' },
+    ]
+  },
+  {
+    key:'core', num:5, label:'CORE / ESTABILIDADE', icon:'crop_free', emoji:'🎯',
+    descricao:'Ativação e resistência da musculatura abdominal e estabilidade lombo-pélvica.',
+    criterios:[
+      { id:'cor_ativacao', label:'Ativação profunda (transverso abdominal)',     desc:'Imprint e hollowing corretos.' },
+      { id:'cor_prancha',  label:'Prancha frontal (segundos com forma)',          desc:'Alinhamento neutro e sem compensação.' },
+      { id:'cor_hundred',  label:'Hundred (respiração + contração abdominal)',    desc:'Coordenação respiratória e manutenção.' },
+      { id:'cor_lombar',   label:'Estabilidade lombo-pélvica (dead bug)',         desc:'Spine neutro durante extensão de membros.' },
+    ]
+  },
+  {
+    key:'mobilidade', num:6, label:'MOBILIDADE', icon:'rotate_right', emoji:'🔄',
+    descricao:'Mobilidade articular e fluidez dos movimentos.',
+    criterios:[
+      { id:'mob_coluna',  label:'Mobilidade de coluna (flexão/extensão/rotação)', desc:'Roll down e Roll up fluidos.' },
+      { id:'mob_toracica', label:'Rotação torácica',                               desc:'Amplitude e qualidade na rotação.' },
+      { id:'mob_catcow',  label:'Cat-Cow (mobilidade segmentar)',                  desc:'Cada vértebra movimentando individualmente.' },
+      { id:'mob_quadril', label:'Mobilidade de quadril (rotação)',                 desc:'ROM funcional em rotações interna/externa.' },
+    ]
+  },
+  {
+    key:'controle', num:7, label:'CONTROLE CORPORAL', icon:'psychology', emoji:'🧠',
+    descricao:'Coordenação, fluidez e precisão dos movimentos e consciência corporal.',
+    criterios:[
+      { id:'ctl_coordena', label:'Coordenação membro superior + inferior',        desc:'Movimentos dissociados com controle.' },
+      { id:'ctl_precisao', label:'Precisão dos movimentos no Pilates',            desc:'Movimento intencional e controlado.' },
+      { id:'ctl_fluido',   label:'Fluidez e transição entre exercícios',          desc:'Sem pausas desnecessárias ou rigidez.' },
+      { id:'ctl_conscien', label:'Consciência corporal e propriocepção',           desc:'Percepção e correção autônoma.' },
+    ]
+  },
+  {
+    key:'respiracao', num:8, label:'RESPIRAÇÃO', icon:'air', emoji:'🫁',
+    descricao:'Padrão respiratório, integração com o movimento e expansão torácica.',
+    criterios:[
+      { id:'res_padrao',   label:'Padrão respiratório (diafragmático)',           desc:'Expansão costal lateral e posterior.' },
+      { id:'res_integracao', label:'Integração respiração-movimento',             desc:'Expirar no esforço, inspirar no retorno.' },
+      { id:'res_toracica', label:'Expansão torácica (inspiração)',                desc:'Amplitude da caixa torácica.' },
+      { id:'res_controle', label:'Controle da expiração (hundred)',               desc:'Expiração em 5 tempos coordenada.' },
+    ]
+  },
+];
+
+// ─── Estado das notas ──────────────────────────────────────────────────────
+// notasCriterios[variavel][criterio] = 0..5
+// notasFinais[variavel] = media calculada (1 decimal, arredondado para int)
+const notasCriterios = {};
+const notasFinais    = {};
+VARIAVEIS.forEach(v => {
+  notasCriterios[v.key] = {};
+  v.criterios.forEach(c => { notasCriterios[v.key][c.id] = 0; });
+  notasFinais[v.key] = 0;
+});
+
+let STUDENTS = [];
+let ultimaAvaliacao = null;
+
+// ─── Auth guard ────────────────────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'index.html'; return; }
+  renderVisaoGeral();
+  renderVariaveis();
+  await carregarAlunos();
+  // defaults
+  const hoje = new Date();
+  document.getElementById('campoData').value = hoje.toISOString().split('T')[0];
+  document.getElementById('campoMes').value  = hoje.toISOString().slice(0,7);
+});
+
+// ─── Render visão geral ────────────────────────────────────────────────────
+function renderVisaoGeral() {
+  const el = document.getElementById('visaoGeral');
+  el.innerHTML = VARIAVEIS.map(v => `
+    <div class="flex items-center gap-3">
+      <span class="text-[13px] w-32 flex-shrink-0 font-semibold text-gray-600 flex items-center gap-1">
+        <span>${v.emoji}</span> ${v.label.split('/')[0].trim()}
+      </span>
+      <div class="flex-1">
+        <div class="prog-bar">
+          <div id="vg-bar-${v.key}" class="prog-fill bg-primary" style="width:0%"></div>
+        </div>
+      </div>
+      <span id="vg-nota-${v.key}" class="text-[13px] font-extrabold text-primary w-6 text-right">—</span>
+    </div>
+  `).join('');
+}
+
+// ─── Render acordeões das variáveis ───────────────────────────────────────
+function renderVariaveis() {
+  const container = document.getElementById('varContainer');
+  container.innerHTML = VARIAVEIS.map((v, vi) => `
+    <div class="var-accordion" id="accordion-${v.key}">
+
+      <!-- Header clicável -->
+      <button class="var-header-btn" onclick="toggleAccordion('${v.key}')">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">${v.icon}</span>
+          </div>
+          <div class="text-left">
+            <p class="text-white text-[13px] font-extrabold">${v.num}. ${v.label}</p>
+            <p class="text-white/60 text-[10px]">${v.criterios.length} critérios de avaliação</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- Nota final badge -->
+          <div class="nota-final-badge" id="badge-${v.key}" style="width:46px;height:46px;border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.15);color:white;border-width:2px;font-size:18px;">
+            —
+          </div>
+          <span class="material-symbols-outlined text-white/70 text-[20px] transition-transform" id="chevron-${v.key}">expand_more</span>
+        </div>
+      </button>
+
+      <!-- Body -->
+      <div class="var-body" id="body-${v.key}" ${vi === 0 ? 'style="max-height:600px;padding:16px 18px 20px;"' : ''}>
+
+        <!-- Descrição -->
+        <p class="text-[12px] text-gray-500 mb-4 italic border-l-2 border-primary/30 pl-3">${v.descricao}</p>
+
+        <!-- Critérios individuais -->
+        <div class="space-y-0 divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden mb-4">
+          ${v.criterios.map((c, ci) => `
+            <div class="criterio-row px-4 bg-white hover:bg-gray-50/50 transition-colors" style="grid-template-columns:1fr auto;gap:12px;padding:12px 16px;">
+              <div>
+                <p class="text-[12px] font-semibold text-on-surface">${ci+1}. ${c.label}</p>
+                <p class="text-[10px] text-gray-400 mt-0.5">${c.desc}</p>
+              </div>
+              <div class="flex gap-1.5 flex-shrink-0">
+                ${[1,2,3,4,5].map(n => `
+                  <button class="mini-nota" id="mn-${c.id}-${n}"
+                    onclick="selecionarCriterio('${v.key}','${c.id}',${n})">${n}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Nota final calculada -->
+        <div class="flex items-center justify-between bg-gradient-to-r from-[#f0fdf4] to-white border border-green-100 rounded-xl px-5 py-3 mb-4">
+          <div>
+            <p class="text-[11px] font-bold text-primary uppercase tracking-wider">Nota Final da Variável</p>
+            <p class="text-[10px] text-gray-400">Média dos ${v.criterios.length} critérios avaliados</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="prog-bar w-24"><div id="bar-${v.key}" class="prog-fill bg-primary" style="width:0%"></div></div>
+            <div class="text-center">
+              <span id="nota-final-display-${v.key}" class="text-[28px] font-extrabold text-primary leading-none">—</span>
+              <span class="text-[12px] text-gray-400">/5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Observação da variável -->
+        <div>
+          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Observações sobre ${v.label}</p>
+          <textarea id="obs-${v.key}" class="obs-field" rows="2"
+            placeholder="Pontos observados, evolução específica, restrições..."></textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Abrir primeiro accordion
+  const firstChev = document.getElementById(`chevron-${VARIAVEIS[0].key}`);
+  if (firstChev) firstChev.style.transform = 'rotate(180deg)';
+}
+
+// ─── Toggle accordion ──────────────────────────────────────────────────────
+window.toggleAccordion = function(key) {
+  const body  = document.getElementById(`body-${key}`);
+  const chev  = document.getElementById(`chevron-${key}`);
+  const isOpen = body.classList.contains('open') || body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+
+  // Fechar todos
+  VARIAVEIS.forEach(v => {
+    const b = document.getElementById(`body-${v.key}`);
+    const c = document.getElementById(`chevron-${v.key}`);
+    b.classList.remove('open');
+    b.style.maxHeight = '0px';
+    b.style.padding   = '0';
+    if (c) c.style.transform = 'rotate(0deg)';
+  });
+
+  // Abrir clicado (se estava fechado)
+  if (!isOpen) {
+    body.classList.add('open');
+    body.style.maxHeight = '600px';
+    body.style.padding   = '16px 18px 20px';
+    chev.style.transform = 'rotate(180deg)';
+  }
+};
+
+// ─── Selecionar nota de um critério ───────────────────────────────────────
+window.selecionarCriterio = function(varKey, criterioId, nota) {
+  // Limpar botões anteriores do critério
+  [1,2,3,4,5].forEach(n => {
+    const btn = document.getElementById(`mn-${criterioId}-${n}`);
+    if (btn) btn.className = 'mini-nota';
+  });
+  // Marcar selecionado
+  const btn = document.getElementById(`mn-${criterioId}-${nota}`);
+  if (btn) btn.className = `mini-nota s${nota}`;
+
+  // Salvar nota
+  notasCriterios[varKey][criterioId] = nota;
+
+  // Recalcular nota final da variável
+  recalcularVariavel(varKey);
+  atualizarIndiceGeral();
+};
+
+// ─── Recalcular nota final da variável ────────────────────────────────────
+function recalcularVariavel(varKey) {
+  const varDef   = VARIAVEIS.find(v => v.key === varKey);
+  const criteriosNotas = notasCriterios[varKey];
+  const preenchidas = varDef.criterios.filter(c => criteriosNotas[c.id] > 0);
+
+  if (preenchidas.length === 0) {
+    notasFinais[varKey] = 0;
+    atualizarDisplayVariavel(varKey, 0, false);
+    return;
+  }
+
+  const soma  = preenchidas.reduce((a, c) => a + criteriosNotas[c.id], 0);
+  const media = soma / varDef.criterios.length; // divide pelo total, não pelos preenchidos
+  const notaArredondada = Math.round(media * 10) / 10; // 1 casa decimal
+
+  notasFinais[varKey] = notaArredondada;
+  const todasPreenchidas = preenchidas.length === varDef.criterios.length;
+  atualizarDisplayVariavel(varKey, notaArredondada, todasPreenchidas);
+}
+
+function atualizarDisplayVariavel(varKey, nota, completa) {
+  const display = document.getElementById(`nota-final-display-${varKey}`);
+  const bar     = document.getElementById(`bar-${varKey}`);
+  const badge   = document.getElementById(`badge-${varKey}`);
+  const vgBar   = document.getElementById(`vg-bar-${varKey}`);
+  const vgNota  = document.getElementById(`vg-nota-${varKey}`);
+
+  const notaStr = nota > 0 ? nota.toFixed(1) : '—';
+  const pct     = (nota / 5) * 100;
+
+  if (display) display.textContent = notaStr;
+  if (bar)     bar.style.width = pct + '%';
+  if (vgBar)   vgBar.style.width = pct + '%';
+  if (vgNota)  vgNota.textContent = nota > 0 ? nota.toFixed(1) : '—';
+
+  // Badge no header do accordion
+  if (badge && nota > 0) {
+    const color = nota >= 4.5 ? '#166534' : nota >= 3.5 ? '#16a34a' : nota >= 2.5 ? '#ca8a04' : nota >= 1.5 ? '#ea580c' : '#dc2626';
+    const bg    = nota >= 4.5 ? '#dcfce7' : nota >= 3.5 ? '#f0fdf4' : nota >= 2.5 ? '#fef9c3' : nota >= 1.5 ? '#ffedd5' : '#fee2e2';
+    badge.style.background   = completa ? color : bg;
+    badge.style.color        = completa ? '#fff' : color;
+    badge.style.borderColor  = color;
+    badge.textContent        = nota.toFixed(1);
+  }
+
+  // Cor da barra
+  if (bar) bar.style.background = pct >= 80 ? '#166534' : pct >= 60 ? '#16a34a' : pct >= 40 ? '#ca8a04' : '#ea580c';
+  if (vgBar) vgBar.style.background = pct >= 80 ? '#166534' : pct >= 60 ? '#16a34a' : pct >= 40 ? '#ca8a04' : '#ea580c';
+}
+
+// ─── Atualizar índice geral ────────────────────────────────────────────────
+function atualizarIndiceGeral() {
+  const soma           = VARIAVEIS.reduce((a, v) => a + Math.round(notasFinais[v.key]), 0);
+  const qtdPreenchidas = VARIAVEIS.filter(v => notasFinais[v.key] > 0).length;
+
+  document.getElementById('somaTotal').textContent      = qtdPreenchidas > 0 ? soma : '—';
+  document.getElementById('somaAtualComp').textContent  = qtdPreenchidas > 0 ? soma : '—';
+  document.getElementById('indiceSomaTopo').textContent = qtdPreenchidas > 0 ? `${soma}/40` : '—/40';
+  document.getElementById('barraIndice').style.width    = qtdPreenchidas > 0 ? (soma/40*100) + '%' : '0%';
+
+  // Classificação
+  const classBox = document.getElementById('classificacaoBox');
+  const classTxt = document.getElementById('classificacaoTexto');
+  if (qtdPreenchidas === 8) {
+    classBox.classList.remove('hidden');
+    if      (soma >= 33) { classTxt.textContent = '🏆 Avançado';          classTxt.className='text-[15px] font-extrabold text-green-700 mt-0.5'; }
+    else if (soma >= 25) { classTxt.textContent = '⭐ Funcional';          classTxt.className='text-[15px] font-extrabold text-yellow-600 mt-0.5'; }
+    else if (soma >= 17) { classTxt.textContent = '📈 Em Desenvolvimento'; classTxt.className='text-[15px] font-extrabold text-orange-500 mt-0.5'; }
+    else                 { classTxt.textContent = '🌱 Iniciante';          classTxt.className='text-[15px] font-extrabold text-red-500 mt-0.5'; }
+  } else {
+    classBox.classList.add('hidden');
+  }
+
+  // % evolução — atualiza a qualquer momento, não só com 8 preenchidas
+  const antTexto = document.getElementById('somaMesAnterior').textContent;
+  const anterior = parseInt(antTexto) || 0;
+
+  if (anterior > 0 && qtdPreenchidas > 0) {
+    const pct  = (((soma - anterior) / anterior) * 100).toFixed(1);
+    const pctN = parseFloat(pct);
+
+    document.getElementById('pctEvolucaoDisplay').textContent = (pctN > 0 ? '+' : '') + pct + '%';
+    document.getElementById('pctEvolucaoDisplay').style.color = pctN > 0 ? '#16a34a' : pctN < 0 ? '#dc2626' : '#727971';
+
+    const evolBox = document.getElementById('evolucaoBox');
+    const pEl     = document.getElementById('evolucaoPct');
+    evolBox.classList.remove('hidden');
+    pEl.textContent = (pctN > 0 ? '+' : '') + pct + '%';
+    pEl.className   = `text-[13px] font-extrabold ${pctN >= 0 ? 'text-green-600' : 'text-red-500'}`;
+
+    if (qtdPreenchidas === 8) {
+      const radio   = pctN > 0 ? 'Evoluiu' : pctN < 0 ? 'Regrediu' : 'Manteve';
+      const radioEl = document.querySelector(`input[name="evolucao"][value="${radio}"]`);
+      if (radioEl) radioEl.checked = true;
+    }
+  } else if (anterior === 0 && qtdPreenchidas > 0) {
+    document.getElementById('pctEvolucaoDisplay').textContent = '1ª avaliação';
+    document.getElementById('pctEvolucaoDisplay').style.color = '#44664a';
+    document.getElementById('evolucaoBox').classList.add('hidden');
+  }
+}
+
+// ─── Carregar alunos ───────────────────────────────────────────────────────
+async function carregarAlunos() {
+  const snap = await getDocs(collection(db, 'students'));
+  STUDENTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const sel = document.getElementById('campoAluno');
+  sel.innerHTML = '<option value="">— Selecionar aluno —</option>' +
+    STUDENTS.map(s => `<option value="${s.id}">${s.nome}</option>`).join('');
+}
+
+// ─── Carregar dados do aluno ───────────────────────────────────────────────
+window.carregarDadosAluno = async function() {
+  const id = document.getElementById('campoAluno').value;
+  if (!id) return;
+  const aluno = STUDENTS.find(s => s.id === id);
+  if (!aluno) return;
+
+  document.getElementById('exibeIdade').textContent  = aluno.idade  ? aluno.idade + ' anos' : '—';
+  document.getElementById('exibeTel').textContent    = aluno.telefone || '—';
+  document.getElementById('exibeInicio').textContent = aluno.dataInicio
+    ? new Date(aluno.dataInicio+'T00:00').toLocaleDateString('pt-BR') : '—';
+  document.getElementById('exibeNasc').textContent   = aluno.dataNascimento
+    ? new Date(aluno.dataNascimento+'T00:00').toLocaleDateString('pt-BR') : '—';
+
+  // Pré-marcar objetivos
+  if (aluno.objetivo) {
+    document.querySelectorAll('.obj-cb').forEach(cb => {
+      if (aluno.objetivo.toLowerCase().includes(cb.value.toLowerCase())) cb.checked = true;
+    });
+  }
+
+  // Resetar comparativo
+  document.getElementById('somaMesAnterior').textContent = '—';
+  document.getElementById('somaAtualComp').textContent   = '—';
+  document.getElementById('pctEvolucaoDisplay').textContent = '—';
+  document.getElementById('evolucaoBox').classList.add('hidden');
+  ultimaAvaliacao = null;
+
+  // Buscar TODAS as avaliações do aluno (sem orderBy para evitar índice composto)
+  try {
+    const snap = await getDocs(query(collection(db,'assessments'), where('alunoId','==', id)));
+
+    if (!snap.empty) {
+      // Ordenar localmente pelo campo mes (ex: "2025-05")
+      const todas = snap.docs.map(d => d.data()).sort((a,b) => {
+        const ma = a.mes || (a.createdAt?.seconds ? new Date(a.createdAt.seconds*1000).toISOString().slice(0,7) : '');
+        const mb = b.mes || (b.createdAt?.seconds ? new Date(b.createdAt.seconds*1000).toISOString().slice(0,7) : '');
+        return mb.localeCompare(ma); // mais recente primeiro
+      });
+
+      const maisRecente = todas[0];
+      ultimaAvaliacao   = maisRecente;
+
+      // Calcular soma do mês anterior
+      const somaAnt = VARIAVEIS.reduce((acc, v) => acc + (Math.round(maisRecente[v.key]) || 0), 0);
+      document.getElementById('somaMesAnterior').textContent = somaAnt > 0 ? somaAnt : '—';
+
+      // Mostrar mês da última avaliação como referência
+      if (maisRecente.mes) {
+        const [y,m] = maisRecente.mes.split('-');
+        const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+        const mesLabel = `${MESES[parseInt(m)-1]}/${y.slice(2)}`;
+        document.getElementById('somaMesAnterior').title = `Ref: ${mesLabel}`;
+      }
+    }
+  } catch(e) {
+    console.warn('Erro ao buscar avaliações:', e.code, e.message);
+    // Se o erro for de índice, tenta sem o where
+    try {
+      const snap2 = await getDocs(collection(db,'assessments'));
+      const filtradas = snap2.docs
+        .map(d=>d.data())
+        .filter(d=>d.alunoId===id)
+        .sort((a,b)=>(b.mes||'').localeCompare(a.mes||''));
+      if (filtradas.length) {
+        ultimaAvaliacao = filtradas[0];
+        const somaAnt = VARIAVEIS.reduce((acc,v)=>acc+(Math.round(filtradas[0][v.key])||0),0);
+        document.getElementById('somaMesAnterior').textContent = somaAnt > 0 ? somaAnt : '—';
+      }
+    } catch(e2) { console.warn('Fallback falhou:', e2.message); }
+  }
+};
+
+// ─── Salvar avaliação ──────────────────────────────────────────────────────
+window.salvarAvaliacao = async function() {
+  const alunoId = document.getElementById('campoAluno').value;
+  if (!alunoId) { toast('Selecione um aluno!', 'warning'); return; }
+
+  const qtdCompletas = VARIAVEIS.filter(v => {
+    const criterios = notasCriterios[v.key];
+    return v.criterios.every(c => criterios[c.id] > 0);
+  }).length;
+
+  if (qtdCompletas < 8) {
+    toast(`Preencha todos os critérios! (${qtdCompletas}/8 variáveis completas)`, 'warning');
+    return;
+  }
+
+  const soma = VARIAVEIS.reduce((a,v) => a + Math.round(notasFinais[v.key]), 0);
+  const evRadio = document.querySelector('input[name="evolucao"]:checked');
+  const anteriorVal = parseInt(document.getElementById('somaMesAnterior').textContent) || 0;
+  const pctEvolucao = anteriorVal > 0 ? parseFloat((((soma-anteriorVal)/anteriorVal)*100).toFixed(1)) : null;
+
+  const payload = {
+    alunoId,
+    mes:              document.getElementById('campoMes').value,
+    data:             document.getElementById('campoData').value,
+    instrutora:       document.getElementById('campoInstrutora').value,
+    // Notas finais de cada variável
+    postura:          Math.round(notasFinais.postura),
+    equilibrio:       Math.round(notasFinais.equilibrio),
+    flexibilidade:    Math.round(notasFinais.flexibilidade),
+    forca:            Math.round(notasFinais.forca),
+    core:             Math.round(notasFinais.core),
+    mobilidade:       Math.round(notasFinais.mobilidade),
+    controle:         Math.round(notasFinais.controle),
+    respiracao:       Math.round(notasFinais.respiracao),
+    // Notas detalhadas por critério
+    criterios:        JSON.parse(JSON.stringify(notasCriterios)),
+    // Índice geral
+    indiceGeral:      soma,
+    // Demais campos
+    objetivos:        [...document.querySelectorAll('.obj-cb:checked')].map(el=>el.value),
+    evolucao:         evRadio?.value || 'Evoluiu',
+    pctEvolucao,
+    pontosPositivos:  document.getElementById('pontosPositivos').value,
+    pontosAtencao:    document.getElementById('pontosAtencao').value,
+    orientacoes:      document.getElementById('orientacoes').value,
+    metaPrincipal:    document.getElementById('metaPrincipal').value,
+    observacoes: Object.fromEntries(VARIAVEIS.map(v => [v.key, document.getElementById(`obs-${v.key}`).value])),
+    createdAt:        serverTimestamp(),
+  };
+
+  ['btnSalvarTopo','btnSalvarBottom'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) { b.disabled=true; b.innerHTML='<span class="loader"></span><span class="ml-2">Salvando...</span>'; }
+  });
+
+  try {
+    const ref = await addDoc(collection(db,'assessments'), payload);
+    console.log('✅ Avaliação salva:', ref.id);
+    toast('Ficha salva com sucesso! ✅', 'success');
+    ['btnSalvarTopo','btnSalvarBottom'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) { b.innerHTML='<span class="material-symbols-outlined text-[18px]" style="font-variation-settings:\'FILL\' 1;">check_circle</span><span class="ml-2">Ficha Salva!</span>'; b.classList.add('bg-green-600'); }
+    });
+    setTimeout(() => { window.location.href='progresso.html'; }, 2000);
+  } catch(err) {
+    console.error(err);
+    toast('Erro: '+err.message, 'warning');
+    ['btnSalvarTopo','btnSalvarBottom'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) { b.disabled=false; b.innerHTML='<span class="material-symbols-outlined text-[18px]">save</span><span class="ml-2">Salvar Ficha</span>'; }
+    });
+  }
+};
+
+// ─── Toast ─────────────────────────────────────────────────────────────────
+function toast(msg, tipo='success') {
+  const el=document.getElementById('toast');
+  const bg=tipo==='success'?'bg-gray-900':tipo==='warning'?'bg-amber-600':'bg-blue-600';
+  el.className=`fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[200] ${bg} text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium min-w-[240px] justify-center transition-all duration-300`;
+  document.getElementById('toastIcon').textContent=tipo==='success'?'check_circle':'warning';
+  document.getElementById('toastMsg').textContent=msg;
+  el.style.opacity='1'; el.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(-50%) translateY(16px)'; },3500);
+}
+</script>
+
+</body>
+</html>

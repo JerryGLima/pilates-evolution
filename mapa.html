@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Mapa do Estúdio — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>
+    tailwind.config = {
+      darkMode:"class",
+      theme:{ extend:{
+        colors:{
+          "primary":"#44664a","on-primary":"#ffffff","secondary":"#6c5c44",
+          "secondary-container":"#f6dfc0","on-secondary-container":"#726249",
+          "surface-container-lowest":"#ffffff","surface-container":"#f0eded",
+          "on-surface":"#1b1b1c","on-surface-variant":"#424842","outline":"#727971"
+        }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #F8F6F2; }
+    .card { background:#fff; border-radius:20px; border:1px solid rgba(0,0,0,0.04); box-shadow:0 4px 24px -4px rgba(0,0,0,0.05); }
+
+    /* Studio map SVG styles */
+    .equipment-slot {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .equipment-slot:hover rect, .equipment-slot:hover ellipse {
+      filter: brightness(0.9);
+    }
+    .equipment-slot.active rect { stroke: #44664a; stroke-width: 2.5; }
+    .tooltip-map {
+      position: absolute; background: white; border: 1px solid #e5e7eb;
+      border-radius: 12px; padding: 10px 14px; font-size: 12px; font-family: 'Poppins', sans-serif;
+      pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      z-index: 100; min-width: 160px; transition: opacity 0.15s;
+    }
+    .status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+    .status-available { background: #22c55e; }
+    .status-occupied { background: #f59e0b; }
+    .status-maintenance { background: #ef4444; }
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- Sidebar -->
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div>
+      <h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1>
+      <p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="mapa.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center w-full px-6 md:px-10 py-4 border-b border-gray-100">
+    <div class="md:hidden text-[16px] text-primary font-bold">Pilates Evolution</div>
+    <h2 class="hidden md:block text-[16px] font-semibold text-on-surface">Mapa do Estúdio</h2>
+    <div class="flex items-center gap-3">
+      <span id="clockEl" class="hidden md:flex items-center gap-1.5 text-[13px] text-gray-500 bg-white border border-gray-200 rounded-full px-3 py-1.5">
+        <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+        <span id="clockTime">09:30</span>
+      </span>
+      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all"><span class="material-symbols-outlined text-[15px]">logout</span> Sair</button>
+      <img alt="Perfil" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" src="fotos/perfil.png" onerror="this.src='https://ui-avatars.com/api/?name=P&background=44664a&color=fff'"/>
+    </div>
+  </header>
+
+  <div class="px-6 md:px-10 py-8 max-w-[1200px] mx-auto pb-28 md:pb-10 space-y-6">
+
+    <!-- Title + Legend -->
+    <div class="flex flex-wrap justify-between items-start gap-4 fade-in-up">
+      <div>
+        <h2 class="text-[28px] font-bold tracking-tight">Mapa do Estúdio 🗺️</h2>
+        <p class="text-gray-500 text-[14px] mt-1">Visualize a ocupação em tempo real dos equipamentos.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
+          <span class="status-dot status-available"></span> Disponível
+        </span>
+        <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
+          <span class="status-dot status-occupied"></span> Em uso
+        </span>
+        <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
+          <span class="status-dot status-maintenance"></span> Manutenção
+        </span>
+      </div>
+    </div>
+
+    <!-- Occupancy summary -->
+    <div class="grid grid-cols-3 gap-4 fade-in-up fade-in-up-delay-1">
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-bold text-green-600">5</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-1">Disponíveis</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-bold text-amber-500">3</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-1">Em Uso</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-bold text-red-500">1</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-1">Manutenção</div>
+      </div>
+    </div>
+
+    <!-- Studio Map -->
+    <div class="card p-4 md:p-8 fade-in-up fade-in-up-delay-2 relative">
+      <div class="mb-4 flex justify-between items-center">
+        <h3 class="text-[15px] font-bold text-on-surface">Planta do Estúdio</h3>
+        <div class="flex gap-2">
+          <button onclick="setView('map')" id="btnViewMap" class="text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold">Mapa</button>
+          <button onclick="setView('list')" id="btnViewList" class="text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors">Lista</button>
+        </div>
+      </div>
+
+      <!-- Tooltip -->
+      <div id="mapTooltip" class="tooltip-map opacity-0 hidden" style="top:0;left:0;">
+        <div class="font-bold text-[13px] text-primary" id="ttName">—</div>
+        <div class="text-[11px] text-gray-400 mt-0.5" id="ttStatus">—</div>
+        <div class="text-[11px] text-gray-600 mt-1" id="ttUser">—</div>
+      </div>
+
+      <!-- MAP VIEW -->
+      <div id="mapView" class="overflow-x-auto">
+        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[700px] mx-auto" style="min-width:360px;">
+          <!-- Studio walls -->
+          <rect x="10" y="10" width="680" height="400" rx="16" fill="#f8f6f2" stroke="#e5e7eb" stroke-width="2"/>
+          <!-- Mirror wall label -->
+          <rect x="10" y="10" width="680" height="28" rx="16" fill="#44664a" opacity="0.08"/>
+          <text x="350" y="29" text-anchor="middle" font-size="10" fill="#44664a" font-family="Poppins" font-weight="700">ESPELHOS ↑ PAREDE FRONTAL</text>
+
+          <!-- Floor sections -->
+          <rect x="20" y="42" width="330" height="180" rx="8" fill="#f0fdf4" opacity="0.6"/>
+          <text x="185" y="62" text-anchor="middle" font-size="9" fill="#44664a" font-family="Poppins" font-weight="600">ZONA REFORMER</text>
+
+          <rect x="360" y="42" width="320" height="180" rx="8" fill="#fff8f0" opacity="0.6"/>
+          <text x="520" y="62" text-anchor="middle" font-size="9" fill="#92400e" font-family="Poppins" font-weight="600">ZONA CADILLAC & BARREL</text>
+
+          <rect x="20" y="232" width="660" height="168" rx="8" fill="#f0f9ff" opacity="0.6"/>
+          <text x="350" y="252" text-anchor="middle" font-size="9" fill="#0369a1" font-family="Poppins" font-weight="600">ZONA SOLO & ACESSÓRIOS</text>
+
+          <!-- REFORMERS (4x) -->
+          <g class="equipment-slot" onclick="selectEquip('reformer1')" id="eq-reformer1">
+            <rect x="30" y="72" width="72" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="66" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="66" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#1</text>
+            <circle cx="66" cy="160" r="8" fill="#22c55e"/>
+            <text x="66" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('reformer2')" id="eq-reformer2">
+            <rect x="112" y="72" width="72" height="130" rx="8" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+            <text x="148" y="100" text-anchor="middle" font-size="8" fill="#92400e" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="148" y="113" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins">#2</text>
+            <circle cx="148" cy="160" r="8" fill="#f59e0b"/>
+            <text x="148" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">M.S</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('reformer3')" id="eq-reformer3">
+            <rect x="194" y="72" width="72" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="230" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="230" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#3</text>
+            <circle cx="230" cy="160" r="8" fill="#22c55e"/>
+            <text x="230" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('reformer4')" id="eq-reformer4">
+            <rect x="276" y="72" width="72" height="130" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="312" y="100" text-anchor="middle" font-size="8" fill="#dc2626" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="312" y="113" text-anchor="middle" font-size="7" fill="#dc2626" font-family="Poppins">#4</text>
+            <circle cx="312" cy="160" r="8" fill="#ef4444"/>
+            <text x="312" y="163" text-anchor="middle" font-size="6" fill="white" font-family="Poppins" font-weight="700">MAN</text>
+          </g>
+
+          <!-- CADILLAC -->
+          <g class="equipment-slot" onclick="selectEquip('cadillac1')" id="eq-cadillac1">
+            <rect x="370" y="72" width="100" height="130" rx="8" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+            <text x="420" y="100" text-anchor="middle" font-size="8" fill="#92400e" font-family="Poppins" font-weight="700">CADILLAC</text>
+            <text x="420" y="113" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins">#1</text>
+            <circle cx="420" cy="160" r="8" fill="#f59e0b"/>
+            <text x="420" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">C.M</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('cadillac2')" id="eq-cadillac2">
+            <rect x="480" y="72" width="100" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="530" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">CADILLAC</text>
+            <text x="530" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#2</text>
+            <circle cx="530" cy="160" r="8" fill="#22c55e"/>
+            <text x="530" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+
+          <!-- BARREL -->
+          <g class="equipment-slot" onclick="selectEquip('barrel1')" id="eq-barrel1">
+            <rect x="590" y="80" width="80" height="115" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="630" y="108" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">BARREL</text>
+            <text x="630" y="120" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#1</text>
+            <circle cx="630" cy="158" r="8" fill="#22c55e"/>
+            <text x="630" y="161" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+
+          <!-- SOLO MATS -->
+          <g class="equipment-slot" onclick="selectEquip('mat1')" id="eq-mat1">
+            <rect x="30" y="265" width="90" height="50" rx="6" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+            <text x="75" y="285" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins" font-weight="700">SOLO MAT #1</text>
+            <text x="75" y="297" text-anchor="middle" font-size="6" fill="#92400e" font-family="Poppins">J. Costa</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('mat2')" id="eq-mat2">
+            <rect x="130" y="265" width="90" height="50" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="175" y="285" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins" font-weight="700">SOLO MAT #2</text>
+            <text x="175" y="297" text-anchor="middle" font-size="6" fill="#16a34a" font-family="Poppins">Disponível</text>
+          </g>
+          <g class="equipment-slot" onclick="selectEquip('mat3')" id="eq-mat3">
+            <rect x="230" y="265" width="90" height="50" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="275" y="285" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins" font-weight="700">SOLO MAT #3</text>
+            <text x="275" y="297" text-anchor="middle" font-size="6" fill="#16a34a" font-family="Poppins">Disponível</text>
+          </g>
+
+          <!-- ACESSÓRIOS BOX -->
+          <rect x="350" y="260" width="320" height="120" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="510" y="316" text-anchor="middle" font-size="9" fill="#6b7280" font-family="Poppins" font-weight="600">ÁREA DE ACESSÓRIOS</text>
+          <text x="510" y="330" text-anchor="middle" font-size="7" fill="#9ca3af" font-family="Poppins">Bolas · Faixas · Rollers · Bosu</text>
+
+          <!-- Door -->
+          <rect x="300" y="392" width="100" height="18" rx="4" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+          <text x="350" y="404" text-anchor="middle" font-size="8" fill="#065f46" font-family="Poppins" font-weight="700">🚪 ENTRADA</text>
+        </svg>
+      </div>
+
+      <!-- LIST VIEW -->
+      <div id="listView" class="hidden space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Schedule for today -->
+    <div class="card p-6 fade-in-up">
+      <h3 class="text-[15px] font-bold text-on-surface mb-4 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings:'FILL' 1;">calendar_today</span>
+        Agenda de Hoje
+      </h3>
+      <div class="space-y-2" id="scheduleEl"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<script>
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clockTime').textContent =
+    now.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// Equipment data
+const equipments = [
+  { id:'reformer1', name:'Reformer #1', zone:'Zona Reformer', status:'available', user:'—', session:'—' },
+  { id:'reformer2', name:'Reformer #2', zone:'Zona Reformer', status:'occupied', user:'Maria Santos', session:'09:00 – 10:00' },
+  { id:'reformer3', name:'Reformer #3', zone:'Zona Reformer', status:'available', user:'—', session:'—' },
+  { id:'reformer4', name:'Reformer #4', zone:'Zona Reformer', status:'maintenance', user:'Em manutenção', session:'Retorno: amanhã' },
+  { id:'cadillac1', name:'Cadillac #1', zone:'Zona Cadillac', status:'occupied', user:'Carla Mendes', session:'09:30 – 10:30' },
+  { id:'cadillac2', name:'Cadillac #2', zone:'Zona Cadillac', status:'available', user:'—', session:'—' },
+  { id:'barrel1',  name:'Barrel #1',  zone:'Zona Cadillac', status:'available', user:'—', session:'—' },
+  { id:'mat1', name:'Solo Mat #1', zone:'Zona Solo', status:'occupied', user:'Juliana Costa', session:'09:15 – 10:00' },
+  { id:'mat2', name:'Solo Mat #2', zone:'Zona Solo', status:'available', user:'—', session:'—' },
+  { id:'mat3', name:'Solo Mat #3', zone:'Zona Solo', status:'available', user:'—', session:'—' },
+];
+
+const statusColors = {
+  available:  { bg:'bg-green-50', text:'text-green-700', dot:'bg-green-500', label:'Disponível' },
+  occupied:   { bg:'bg-amber-50', text:'text-amber-700', dot:'bg-amber-500', label:'Em Uso' },
+  maintenance:{ bg:'bg-red-50',   text:'text-red-700',   dot:'bg-red-500',   label:'Manutenção' },
+};
+
+function selectEquip(id) {
+  const eq = equipments.find(e => e.id === id);
+  if (!eq) return;
+  const sc = statusColors[eq.status];
+  // Simple alert-style info (could be a modal)
+  const msg = `${eq.name}\nStatus: ${sc.label}\n${eq.status !== 'available' ? 'Ocupante: ' + eq.user + '\n' + eq.session : 'Disponível para agendamento'}`;
+  alert(msg);
+}
+
+// List view
+const listEl = document.getElementById('listView');
+listEl.innerHTML = equipments.map(eq => {
+  const sc = statusColors[eq.status];
+  return `
+    <div class="flex items-center gap-4 p-3.5 ${sc.bg} rounded-xl cursor-pointer hover:opacity-90 transition-opacity" onclick="selectEquip('${eq.id}')">
+      <span class="status-dot ${sc.dot} flex-shrink-0" style="width:10px;height:10px;border-radius:50%;display:inline-block;"></span>
+      <div class="flex-1 min-w-0">
+        <p class="text-[13px] font-bold ${sc.text}">${eq.name}</p>
+        <p class="text-[11px] text-gray-500">${eq.zone}</p>
+      </div>
+      <div class="text-right flex-shrink-0">
+        <p class="text-[12px] font-semibold ${sc.text}">${sc.label}</p>
+        ${eq.user !== '—' ? `<p class="text-[10px] text-gray-400">${eq.user}</p>` : ''}
+      </div>
+    </div>`;
+}).join('');
+
+// View toggle
+function setView(v) {
+  document.getElementById('mapView').classList.toggle('hidden', v !== 'map');
+  document.getElementById('listView').classList.toggle('hidden', v !== 'list');
+  document.getElementById('btnViewMap').className = v === 'map'
+    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
+    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
+  document.getElementById('btnViewList').className = v === 'list'
+    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
+    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
+}
+
+// Schedule
+const schedule = [
+  { hora:'08:00', aluna:'Ana Ferreira',   equip:'Solo Mat #3',  instrutora:'Inst. Clara',  status:'done' },
+  { hora:'09:00', aluna:'Maria Santos',   equip:'Reformer #2',  instrutora:'Inst. Ana',    status:'active' },
+  { hora:'09:15', aluna:'Juliana Costa',  equip:'Solo Mat #1',  instrutora:'Inst. Carla',  status:'active' },
+  { hora:'09:30', aluna:'Carla Mendes',   equip:'Cadillac #1',  instrutora:'Inst. Ana',    status:'active' },
+  { hora:'10:30', aluna:'Paula Alves',    equip:'Reformer #1',  instrutora:'Inst. Clara',  status:'upcoming' },
+  { hora:'11:00', aluna:'Fernanda Lima',  equip:'Cadillac #2',  instrutora:'Inst. Carla',  status:'upcoming' },
+];
+const schedEl = document.getElementById('scheduleEl');
+schedEl.innerHTML = schedule.map(s => {
+  const colors = {
+    done:     { bg:'bg-gray-50', text:'text-gray-400', tag:'bg-gray-100 text-gray-500', label:'Concluída' },
+    active:   { bg:'bg-green-50', text:'text-green-700', tag:'bg-green-100 text-green-700', label:'Ativa ●' },
+    upcoming: { bg:'bg-blue-50', text:'text-blue-700', tag:'bg-blue-100 text-blue-700', label:'Próxima' },
+  }[s.status];
+  return `
+    <div class="flex items-center gap-4 p-3 ${colors.bg} rounded-xl">
+      <div class="w-14 flex-shrink-0 text-center">
+        <span class="text-[13px] font-bold ${colors.text}">${s.hora}</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-[13px] font-semibold text-on-surface">${s.aluna}</p>
+        <p class="text-[11px] text-gray-400">${s.equip} · ${s.instrutora}</p>
+      </div>
+      <span class="flex-shrink-0 text-[10px] font-bold px-2 py-1 rounded-full ${colors.tag}">${colors.label}</span>
+    </div>`;
+}).join('');
+</script>
+</body>
+</html>
+
+<!-- Firebase Auth Guard -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  const app  = initializeApp({apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"});
+  onAuthStateChanged(getAuth(app), user => { if (!user) window.location.href = 'index.html'; });
+</script>

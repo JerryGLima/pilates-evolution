@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Dashboard — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>
+    tailwind.config={darkMode:"class",theme:{extend:{colors:{
+      "primary":"#44664a","on-primary":"#ffffff","primary-fixed":"#c6ecc8",
+      "secondary":"#6c5c44","secondary-container":"#f6dfc0","on-secondary-container":"#726249",
+      "tertiary":"#79573a","surface-container-lowest":"#ffffff","surface-container-low":"#f6f3f2",
+      "surface-container":"#f0eded","on-surface":"#1b1b1c","on-surface-variant":"#424842",
+      "outline":"#727971","outline-variant":"#c2c8bf"
+    }}}}
+  </script>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#F8F6F2;}
+    .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);transition:all .3s;}
+    .card:hover{box-shadow:0 8px 32px -4px rgba(0,0,0,0.08);}
+    .kpi-card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);padding:20px;transition:all .3s;position:relative;overflow:hidden;}
+    .kpi-card:hover{transform:translateY(-2px);box-shadow:0 12px 32px -4px rgba(0,0,0,0.1);}
+    .prog-bar{height:4px;border-radius:999px;background:#e5e7eb;overflow:hidden;}
+    .prog-fill{height:100%;border-radius:999px;transition:width .6s ease;}
+    .skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .fade-up{animation:fadeUp .5s ease forwards;opacity:0;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .delay-1{animation-delay:.1s} .delay-2{animation-delay:.2s} .delay-3{animation-delay:.3s} .delay-4{animation-delay:.4s}
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div>
+      <h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1>
+      <p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]" >map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center w-full px-6 md:px-10 py-4 border-b border-gray-100">
+    <div class="md:hidden text-[16px] text-primary font-bold">Pilates Evolution</div>
+    <div class="hidden md:flex items-center gap-3">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">search</span>
+        <input id="searchInput" oninput="filtrarAlunos(this.value)" placeholder="Buscar aluno..."
+          class="pl-10 pr-4 py-2 bg-white border border-gray-200 rounded-full text-[13px] focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none w-56 transition-all"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="recarregarDados()" title="Atualizar dados" class="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all">
+        <span class="material-symbols-outlined text-[18px]" id="refreshIcon">refresh</span>
+      </button>
+      <button onclick="logout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-500 hover:text-red-500 transition-colors px-3 py-1.5 rounded-full hover:bg-red-50">
+        <span class="material-symbols-outlined text-[16px]">logout</span> Sair
+      </button>
+      <div class="flex flex-col items-end">
+        <span class="text-[12px] font-semibold text-on-surface" id="userEmail">—</span>
+        <span class="text-[10px] text-gray-400">Instrutora</span>
+      </div>
+      <img alt="Perfil" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" src="fotos/perfil.png"
+           onerror="this.src='https://ui-avatars.com/api/?name=P&background=44664a&color=fff'"/>
+    </div>
+  </header>
+
+  <div class="px-6 md:px-10 py-8 max-w-[1200px] mx-auto pb-28 md:pb-10 space-y-6">
+
+    <!-- Saudação -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 fade-up">
+      <div>
+        <h2 class="text-[30px] font-extrabold tracking-tight" id="saudacaoTitulo">Bom dia! 👋</h2>
+        <p class="text-gray-500 text-[14px] mt-1" id="saudacaoSub">Carregando dados do estúdio...</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="avaliacao.html" class="flex items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-full text-[13px] font-semibold hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+          <span class="material-symbols-outlined text-[16px]">add</span> Nova Avaliação
+        </a>
+        <a href="agendamento.html" class="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 px-4 py-2.5 rounded-full text-[13px] font-semibold hover:bg-gray-50 transition-all">
+          <span class="material-symbols-outlined text-[16px]">calendar_month</span> Agendar
+        </a>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-up delay-1">
+      <div class="kpi-card">
+        <div class="flex justify-between items-start mb-3">
+          <span class="text-[12px] font-medium text-gray-500">Alunos Ativos</span>
+          <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings:'FILL' 1;">group</span>
+          </div>
+        </div>
+        <div class="text-[34px] font-extrabold text-on-surface leading-none" id="kpiAlunos">
+          <div class="skeleton h-9 w-14 rounded-lg"></div>
+        </div>
+        <div class="flex items-center gap-1 mt-2" id="kpiAlunosTag"></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="flex justify-between items-start mb-3">
+          <span class="text-[12px] font-medium text-gray-500">Avaliações este Mês</span>
+          <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-blue-600" style="font-variation-settings:'FILL' 1;">assignment_turned_in</span>
+          </div>
+        </div>
+        <div class="text-[34px] font-extrabold text-on-surface leading-none" id="kpiAvaliacoes">
+          <div class="skeleton h-9 w-14 rounded-lg"></div>
+        </div>
+        <div class="flex items-center gap-1 mt-2" id="kpiAvaliacoesTag"></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="flex justify-between items-start mb-3">
+          <span class="text-[12px] font-medium text-gray-500">Índice Médio Geral</span>
+          <div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-amber-600" style="font-variation-settings:'FILL' 1;">star</span>
+          </div>
+        </div>
+        <div class="text-[34px] font-extrabold text-primary leading-none" id="kpiIndice">
+          <div class="skeleton h-9 w-20 rounded-lg"></div>
+        </div>
+        <div class="prog-bar mt-3" id="kpiIndiceProg">
+          <div class="skeleton h-full rounded-lg" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="flex justify-between items-start mb-3">
+          <span class="text-[12px] font-medium text-gray-500">Aulas Hoje</span>
+          <div class="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-green-600" style="font-variation-settings:'FILL' 1;">today</span>
+          </div>
+        </div>
+        <div class="text-[34px] font-extrabold text-on-surface leading-none" id="kpiAulasHoje">
+          <div class="skeleton h-9 w-14 rounded-lg"></div>
+        </div>
+        <div class="flex items-center gap-1 mt-2" id="kpiAulasHojeTag"></div>
+      </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 fade-up delay-2">
+
+      <!-- Evolução mensal - linha -->
+      <div class="card p-6 md:col-span-2">
+        <div class="flex justify-between items-center mb-5">
+          <div>
+            <h3 class="text-[15px] font-bold">Evolução do Índice Geral</h3>
+            <p class="text-[11px] text-gray-400 mt-0.5">Média mensal de todas as avaliações</p>
+          </div>
+          <div class="flex gap-1 bg-gray-100 rounded-full p-1">
+            <button onclick="mudarPeriodo(6)" id="btn6m" class="text-[11px] px-3 py-1 rounded-full bg-primary text-white font-semibold">6M</button>
+            <button onclick="mudarPeriodo(12)" id="btn12m" class="text-[11px] px-3 py-1 rounded-full text-gray-500 font-semibold hover:bg-white transition-all">12M</button>
+          </div>
+        </div>
+        <div id="chartEvLoader" class="flex items-center justify-center h-48">
+          <div class="skeleton h-48 w-full rounded-xl"></div>
+        </div>
+        <canvas id="chartEvolucao" class="hidden" height="180"></canvas>
+      </div>
+
+      <!-- Radar médio -->
+      <div class="card p-6">
+        <h3 class="text-[15px] font-bold mb-1">Habilidades Médias</h3>
+        <p class="text-[11px] text-gray-400 mb-3">Todas as avaliações</p>
+        <div id="chartRadarLoader" class="flex items-center justify-center h-52">
+          <div class="skeleton h-52 w-full rounded-xl"></div>
+        </div>
+        <canvas id="chartRadar" class="hidden" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Destaques + Ranking + Atividade -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 fade-up delay-3">
+
+      <!-- 🏆 Destaques -->
+      <div class="card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-[15px] font-bold flex items-center gap-2">🏆 Destaques</h3>
+          <a href="progresso.html" class="text-[12px] text-primary font-semibold hover:underline underline-offset-4">Ver todos</a>
+        </div>
+        <div id="listaDestaques" class="space-y-2">
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- 📅 Agendamentos de hoje -->
+      <div class="card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-[15px] font-bold flex items-center gap-2">📅 Aulas de Hoje</h3>
+          <a href="agendamento.html" class="text-[12px] text-primary font-semibold hover:underline underline-offset-4">Grade</a>
+        </div>
+        <div id="listaHoje" class="space-y-2">
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+        </div>
+      </div>
+
+      <!-- 🔔 Atividade recente -->
+      <div class="card p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-[15px] font-bold flex items-center gap-2">🔔 Atividade Recente</h3>
+        </div>
+        <div id="listaAtividade" class="space-y-2">
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+          <div class="skeleton h-12 rounded-xl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela de alunos -->
+    <div class="card p-6 fade-up delay-4">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="text-[15px] font-bold">📋 Todos os Alunos</h3>
+        <div class="flex gap-2">
+          <select id="filtroNivel" onchange="renderTabelaAlunos()" class="text-[12px] border border-gray-200 rounded-full px-3 py-1.5 focus:outline-none focus:border-primary cursor-pointer">
+            <option value="">Todos os níveis</option>
+            <option value="iniciante">Iniciante</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="avancado">Avançado</option>
+          </select>
+          <a href="cadastro.html" class="flex items-center gap-1.5 bg-primary text-white px-4 py-1.5 rounded-full text-[12px] font-semibold hover:bg-primary/90 transition-all">
+            <span class="material-symbols-outlined text-[14px]">add</span> Cadastrar
+          </a>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full" style="min-width:600px;">
+          <thead>
+            <tr class="border-b border-gray-100">
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Aluno</th>
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Nível</th>
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Início</th>
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Último Índice</th>
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Evolução</th>
+              <th class="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wider pb-3">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaAlunos">
+            <tr><td colspan="6" class="py-8 text-center"><div class="skeleton h-8 w-full rounded-xl mx-auto"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-gray-400 mt-3 text-right" id="tabelaContagem"></p>
+    </div>
+
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<script type="module">
+import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, orderBy, limit, where }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB = {
+  apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",
+  authDomain:"pilates-evolution-2.firebaseapp.com",
+  projectId:"pilates-evolution-2",
+  storageBucket:"pilates-evolution-2.firebasestorage.app",
+  messagingSenderId:"735527993294",
+  appId:"1:735527993294:web:cb67cba726a85be16e359f"
+};
+const app  = initializeApp(FB);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const VARS  = ['postura','equilibrio','flexibilidade','forca','core','mobilidade','controle','respiracao'];
+const VARS_LABEL = ['Postura','Equilíbrio','Flexib.','Força','Core','Mobilid.','Controle','Respiração'];
+
+let ALL_STUDENTS   = [];
+let ALL_ASSESSMENTS= [];
+let ALL_AGENDAMENTOS= [];
+let chartEv        = null;
+let chartRd        = null;
+let PERIODO        = 6;
+
+// ─── Auth ────────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'index.html'; return; }
+
+  // Saudação
+  const hora = new Date().getHours();
+  document.getElementById('saudacaoTitulo').textContent =
+    (hora < 12 ? 'Bom dia! 🌤️' : hora < 18 ? 'Boa tarde! ☀️' : 'Boa noite! 🌙');
+  document.getElementById('userEmail').textContent = user.email.split('@')[0];
+
+  await carregarTudo();
+});
+
+// ─── Carregar tudo ───────────────────────────────────────
+async function carregarTudo() {
+  const icon = document.getElementById('refreshIcon');
+  icon.style.animation = 'spin 1s linear infinite';
+
+  try {
+    await Promise.all([
+      carregarAlunos(),
+      carregarAvaliacoes(),
+      carregarAgendamentos(),
+    ]);
+    processarDados();
+  } catch(e) {
+    console.error('Erro ao carregar:', e);
+  }
+
+  icon.style.animation = '';
+}
+
+async function carregarAlunos() {
+  const snap = await getDocs(collection(db, 'students'));
+  ALL_STUDENTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+async function carregarAvaliacoes() {
+  const snap = await getDocs(query(collection(db, 'assessments'), orderBy('createdAt','desc')));
+  ALL_ASSESSMENTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+async function carregarAgendamentos() {
+  try {
+    const snap = await getDocs(collection(db, 'agendamentos'));
+    ALL_AGENDAMENTOS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch(e) { ALL_AGENDAMENTOS = []; }
+}
+
+window.recarregarDados = async function() {
+  await carregarTudo();
+};
+
+// ─── Processar e exibir ──────────────────────────────────
+function processarDados() {
+  const agora = new Date();
+  const mesAtual = `${agora.getFullYear()}-${String(agora.getMonth()+1).padStart(2,'0')}`;
+
+  // KPI: Alunos ativos
+  const ativos = ALL_STUDENTS.filter(s => s.ativo !== false).length;
+  document.getElementById('kpiAlunos').textContent = ativos;
+  document.getElementById('kpiAlunosTag').innerHTML =
+    `<span class="text-[11px] text-gray-400">${ALL_STUDENTS.length} cadastrados</span>`;
+
+  // KPI: Avaliações este mês
+  const avalMes = ALL_ASSESSMENTS.filter(a => (a.mes||'').startsWith(mesAtual));
+  document.getElementById('kpiAvaliacoes').textContent = avalMes.length;
+  document.getElementById('kpiAvaliacoesTag').innerHTML =
+    `<span class="text-[11px] text-gray-400">${ALL_ASSESSMENTS.length} no total</span>`;
+
+  // KPI: Índice médio geral (última avaliação de cada aluno)
+  const ultimasPorAluno = {};
+  ALL_ASSESSMENTS.forEach(a => {
+    if (!ultimasPorAluno[a.alunoId]) ultimasPorAluno[a.alunoId] = a;
+  });
+  const indices = Object.values(ultimasPorAluno).map(a => a.indiceGeral || 0).filter(v => v > 0);
+  const mediaIndice = indices.length ? (indices.reduce((a,b) => a+b,0) / indices.length).toFixed(1) : '—';
+  const mediaIndiceNum = parseFloat(mediaIndice) || 0;
+  document.getElementById('kpiIndice').textContent = mediaIndice !== '—' ? mediaIndice+'/40' : '—';
+  document.getElementById('kpiIndiceProg').innerHTML =
+    `<div class="prog-fill bg-primary" style="width:${(mediaIndiceNum/40*100).toFixed(0)}%"></div>`;
+
+  // KPI: Aulas hoje
+  const diaHoje = new Date().getDay(); // 0=Dom,1=Seg...
+  const diaIdx  = diaHoje === 0 ? null : diaHoje;
+  const aulasHoje = diaIdx ? ALL_AGENDAMENTOS.filter(ag => ag.diaIdx === diaIdx).length : 0;
+  document.getElementById('kpiAulasHoje').textContent = aulasHoje;
+  document.getElementById('kpiAulasHojeTag').innerHTML =
+    diaIdx ? `<span class="text-[11px] text-gray-400">agendamentos</span>` :
+    `<span class="text-[11px] text-gray-400">domingo — sem aulas</span>`;
+
+  document.getElementById('saudacaoSub').textContent =
+    `${ativos} alunos ativos · ${avalMes.length} avaliações este mês · índice médio ${mediaIndice}/40`;
+
+  // Gráficos
+  renderChartEvolucao();
+  renderChartRadar(ultimasPorAluno);
+
+  // Listas
+  renderDestaques(ultimasPorAluno);
+  renderHoje(diaIdx);
+  renderAtividade();
+
+  // Tabela
+  renderTabelaAlunos(ultimasPorAluno);
+}
+
+// ─── Chart: Evolução mensal ──────────────────────────────
+function renderChartEvolucao() {
+  document.getElementById('chartEvLoader').classList.add('hidden');
+  document.getElementById('chartEvolucao').classList.remove('hidden');
+
+  // Agrupar avaliações por mês → média do indiceGeral
+  const porMes = {};
+  ALL_ASSESSMENTS.forEach(a => {
+    const mes = a.mes || (a.createdAt?.toDate ? a.createdAt.toDate().toISOString().slice(0,7) : null);
+    if (!mes) return;
+    if (!porMes[mes]) porMes[mes] = [];
+    if (a.indiceGeral) porMes[mes].push(a.indiceGeral);
+  });
+
+  const mesesOrdenados = Object.keys(porMes).sort().slice(-PERIODO);
+  const labels  = mesesOrdenados.map(m => { const [y,mo] = m.split('-'); return `${MESES[parseInt(mo)-1]}/${y.slice(2)}`; });
+  const dados   = mesesOrdenados.map(m => {
+    const vals = porMes[m];
+    return vals.length ? parseFloat((vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)) : null;
+  });
+
+  if (chartEv) chartEv.destroy();
+  const ctx = document.getElementById('chartEvolucao').getContext('2d');
+  chartEv = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels: labels.length ? labels : ['Sem dados'],
+      datasets:[{
+        label:'Índice Médio /40',
+        data: dados.length ? dados : [null],
+        borderColor:'#44664a',
+        backgroundColor:'rgba(68,102,74,0.08)',
+        borderWidth:3,
+        pointBackgroundColor:'#44664a',
+        pointRadius:5,
+        pointHoverRadius:8,
+        fill:true,
+        tension:0.4,
+        spanGaps:true,
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#fff',titleColor:'#1b1b1c',bodyColor:'#424842',
+          borderColor:'#e5e7eb',borderWidth:1,padding:12,cornerRadius:12,
+          callbacks:{ label: ctx => ` Índice: ${ctx.raw}/40` }
+        }
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{family:'Poppins',size:11}}},
+        y:{min:0,max:40,grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:11},stepSize:8}}
+      }
+    }
+  });
+}
+
+window.mudarPeriodo = function(p) {
+  PERIODO = p;
+  document.getElementById('btn6m').className  = `text-[11px] px-3 py-1 rounded-full font-semibold ${p===6?'bg-primary text-white':'text-gray-500 hover:bg-white'}`;
+  document.getElementById('btn12m').className = `text-[11px] px-3 py-1 rounded-full font-semibold ${p===12?'bg-primary text-white':'text-gray-500 hover:bg-white'}`;
+  renderChartEvolucao();
+};
+
+// ─── Chart: Radar médio ──────────────────────────────────
+function renderChartRadar(ultimasPorAluno) {
+  document.getElementById('chartRadarLoader').classList.add('hidden');
+  document.getElementById('chartRadar').classList.remove('hidden');
+
+  const medias = VARS.map(v => {
+    const vals = Object.values(ultimasPorAluno).map(a => a[v] || 0).filter(x => x > 0);
+    return vals.length ? parseFloat((vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)) : 0;
+  });
+
+  if (chartRd) chartRd.destroy();
+  const ctx = document.getElementById('chartRadar').getContext('2d');
+  chartRd = new Chart(ctx, {
+    type:'radar',
+    data:{
+      labels: VARS_LABEL,
+      datasets:[{
+        label:'Média do Studio',
+        data: medias,
+        backgroundColor:'rgba(68,102,74,0.18)',
+        borderColor:'#44664a',
+        borderWidth:2.5,
+        pointBackgroundColor:'#44664a',
+        pointRadius:4,
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{r:{
+        min:0,max:5,
+        ticks:{stepSize:1,font:{size:9,family:'Poppins'},backdropColor:'transparent'},
+        pointLabels:{font:{size:9,family:'Poppins',weight:'600'}},
+        grid:{color:'rgba(0,0,0,0.06)'},
+        angleLines:{color:'rgba(0,0,0,0.06)'}
+      }}
+    }
+  });
+}
+
+// ─── Destaques ───────────────────────────────────────────
+function renderDestaques(ultimasPorAluno) {
+  const el = document.getElementById('listaDestaques');
+
+  const ranking = Object.entries(ultimasPorAluno)
+    .map(([id, a]) => ({
+      nome: ALL_STUDENTS.find(s=>s.id===id)?.nome || 'Aluno',
+      indice: a.indiceGeral || 0,
+      pct: a.pctEvolucao || null,
+    }))
+    .sort((a,b) => b.indice - a.indice)
+    .slice(0,5);
+
+  if (!ranking.length) {
+    el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-4">Nenhuma avaliação ainda.</p>`;
+    return;
+  }
+
+  const medals = ['🥇','🥈','🥉','4º','5º'];
+  el.innerHTML = ranking.map((r,i) => `
+    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-primary/5 transition-colors cursor-pointer" onclick="window.location='progresso.html'">
+      <span class="text-[16px] flex-shrink-0 w-6 text-center">${medals[i]}</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-[13px] font-semibold text-on-surface truncate">${r.nome}</p>
+        ${r.pct !== null ? `<p class="text-[10px] text-green-600 font-semibold">${r.pct > 0 ? '+' : ''}${r.pct}% evolução</p>` : ''}
+      </div>
+      <div class="text-right flex-shrink-0">
+        <div class="text-[14px] font-extrabold text-primary">${r.indice}/40</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── Aulas de hoje ───────────────────────────────────────
+function renderHoje(diaIdx) {
+  const el = document.getElementById('listaHoje');
+  if (!diaIdx) {
+    el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-4">Domingo — estúdio fechado. 🌿</p>`;
+    return;
+  }
+  const aulas = ALL_AGENDAMENTOS
+    .filter(ag => ag.diaIdx === diaIdx)
+    .sort((a,b) => a.hora - b.hora);
+
+  if (!aulas.length) {
+    el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-4">Nenhuma aula hoje.</p>
+      <a href="agendamento.html" class="block text-center text-[12px] text-primary font-semibold hover:underline">Agendar →</a>`;
+    return;
+  }
+
+  const horaAtual = new Date().getHours();
+  el.innerHTML = aulas.slice(0,5).map(ag => {
+    const passada = ag.hora < horaAtual;
+    const atual   = ag.hora === horaAtual;
+    const statusCls = atual ? 'bg-green-100 text-green-700' : passada ? 'bg-gray-100 text-gray-400' : 'bg-blue-50 text-blue-600';
+    const statusTxt = atual ? '● Agora' : passada ? 'Concluída' : `${String(ag.hora).padStart(2,'0')}:00`;
+    return `
+    <div class="flex items-center gap-3 p-2.5 rounded-xl ${atual ? 'bg-green-50 border border-green-100' : 'bg-gray-50'}">
+      <span class="text-[11px] font-bold ${atual?'text-green-700':'text-gray-400'} w-10 flex-shrink-0">${String(ag.hora).padStart(2,'0')}h</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-[12px] font-semibold text-on-surface truncate">${ag.nome}</p>
+        <p class="text-[10px] text-gray-400 truncate">${ag.instrutora||'—'}</p>
+      </div>
+      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${statusCls}">${statusTxt}</span>
+    </div>`;
+  }).join('');
+
+  if (aulas.length > 5) {
+    el.innerHTML += `<p class="text-[11px] text-gray-400 text-center mt-1">+${aulas.length-5} mais <a href="agendamento.html" class="text-primary font-semibold">ver tudo →</a></p>`;
+  }
+}
+
+// ─── Atividade recente ───────────────────────────────────
+function renderAtividade() {
+  const el = document.getElementById('listaAtividade');
+  const recentes = ALL_ASSESSMENTS.slice(0,6);
+
+  if (!recentes.length) {
+    el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-4">Nenhuma atividade ainda.</p>`;
+    return;
+  }
+
+  const studentMap = Object.fromEntries(ALL_STUDENTS.map(s => [s.id, s.nome]));
+  el.innerHTML = recentes.map(a => {
+    const nome = studentMap[a.alunoId] || 'Aluno';
+    const idx  = a.indiceGeral || 0;
+    const cor  = idx >= 33 ? 'text-green-600 bg-green-50' : idx >= 25 ? 'text-yellow-600 bg-yellow-50' : 'text-blue-600 bg-blue-50';
+    return `
+    <div class="flex items-center gap-3 p-2.5 bg-gray-50 rounded-xl">
+      <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">assignment_turned_in</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-[12px] font-semibold text-on-surface truncate">${nome}</p>
+        <p class="text-[10px] text-gray-400">${a.mes||'—'} · Índice: ${idx}/40</p>
+      </div>
+      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cor}">${idx}/40</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── Tabela de alunos ────────────────────────────────────
+let _ultimasPorAluno = {};
+
+window.renderTabelaAlunos = function(ultimasMap) {
+  if (ultimasMap) _ultimasPorAluno = ultimasMap;
+  const el      = document.getElementById('tabelaAlunos');
+  const filtro  = document.getElementById('filtroNivel').value;
+  const search  = document.getElementById('searchInput')?.value.toLowerCase() || '';
+
+  const nivelLabel = { iniciante:'🌱 Iniciante', intermediario:'⭐ Intermediário', avancado:'🏆 Avançado', '':'' };
+  const nivelColor = { iniciante:'bg-blue-50 text-blue-700', intermediario:'bg-amber-50 text-amber-700', avancado:'bg-green-50 text-green-700' };
+
+  let lista = ALL_STUDENTS
+    .filter(s => !filtro || (s.nivel||'').toLowerCase() === filtro)
+    .filter(s => !search || s.nome?.toLowerCase().includes(search));
+
+  document.getElementById('tabelaContagem').textContent = `${lista.length} aluno(s) exibido(s)`;
+
+  if (!lista.length) {
+    el.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-[13px] text-gray-400">Nenhum aluno encontrado.</td></tr>`;
+    return;
+  }
+
+  el.innerHTML = lista.map(s => {
+    const ultima  = _ultimasPorAluno[s.id];
+    const idx     = ultima?.indiceGeral || null;
+    const pct     = ultima?.pctEvolucao ?? null;
+    const nivel   = (s.nivel||'iniciante').toLowerCase();
+    const inicio  = s.dataInicio ? new Date(s.dataInicio+'T00:00').toLocaleDateString('pt-BR') : '—';
+    const idxPct  = idx ? (idx/40*100).toFixed(0) : 0;
+    const barCor  = idx >= 33 ? '#16a34a' : idx >= 25 ? '#ca8a04' : idx >= 17 ? '#f97316' : '#ef4444';
+
+    return `
+    <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
+      <td class="py-3 pr-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full ${s.fotoURL ? '' : 'bg-primary/10 flex items-center justify-center text-primary text-[12px] font-bold'} flex-shrink-0 overflow-hidden">
+            ${s.fotoURL
+              ? `<img src="${s.fotoURL}" class="w-full h-full object-cover"/>`
+              : s.nome?.charAt(0)?.toUpperCase() || '?'
+            }
+          </div>
+          <div>
+            <p class="text-[13px] font-semibold text-on-surface">${s.nome||'—'}</p>
+            <p class="text-[11px] text-gray-400">${s.telefone||'—'}</p>
+          </div>
+        </div>
+      </td>
+      <td class="py-3 pr-4">
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${nivelColor[nivel]||'bg-gray-100 text-gray-500'}">
+          ${nivelLabel[nivel]||nivel}
+        </span>
+      </td>
+      <td class="py-3 pr-4 text-[12px] text-gray-500">${inicio}</td>
+      <td class="py-3 pr-4">
+        ${idx !== null ? `
+          <div class="flex items-center gap-2">
+            <div class="prog-bar w-20"><div class="prog-fill" style="width:${idxPct}%;background:${barCor}"></div></div>
+            <span class="text-[12px] font-bold text-on-surface">${idx}/40</span>
+          </div>` : `<span class="text-[12px] text-gray-300">Sem avaliação</span>`
+        }
+      </td>
+      <td class="py-3 pr-4">
+        ${pct !== null ? `
+          <span class="text-[12px] font-bold ${pct >= 0 ? 'text-green-600' : 'text-red-500'}">
+            ${pct > 0 ? '+' : ''}${pct}%
+          </span>` : '<span class="text-[12px] text-gray-300">—</span>'
+        }
+      </td>
+      <td class="py-3">
+        <div class="flex gap-1.5">
+          <a href="avaliacao.html" title="Avaliar" class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-[14px]">assignment</span>
+          </a>
+          <a href="progresso.html" title="Perfil" class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-all">
+            <span class="material-symbols-outlined text-[14px]">person</span>
+          </a>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+};
+
+window.filtrarAlunos = function(val) {
+  renderTabelaAlunos();
+};
+
+// ─── Logout ──────────────────────────────────────────────
+window.logout = async function() {
+  await signOut(auth);
+  localStorage.clear();
+  window.location.href = 'index.html';
+};
+
+// Refresh icon keyframes
+const style = document.createElement('style');
+style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Meu Progresso — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#44664a","on-primary":"#ffffff","primary-fixed":"#c6ecc8","surface-container-lowest":"#ffffff","surface-container":"#f0eded","on-surface":"#1b1b1c","on-surface-variant":"#424842","outline":"#727971"}}}}</script>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#F8F6F2;}
+    .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);transition:all .3s;}
+    .card:hover{box-shadow:0 8px 32px -4px rgba(0,0,0,0.08);}
+    .timeline-line::before{content:'';position:absolute;left:19px;top:52px;bottom:-12px;width:2px;background:linear-gradient(to bottom,#44664a33,transparent);}
+    .timeline-line:last-child::before{display:none;}
+    .skel{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:10px;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    #toast{transition:all .35s cubic-bezier(.34,1.56,.64,1);}
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div><h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1><p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p></div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]">grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="progresso.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]">fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]">assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]">calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]">payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]">manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]">person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]">badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]">map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]">analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center w-full px-6 md:px-10 py-3.5 border-b border-gray-100">
+    <div class="md:hidden text-[15px] text-primary font-bold">Pilates Evolution</div>
+    <!-- Seletor de aluno -->
+    <div class="hidden md:flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 shadow-sm">
+      <span class="material-symbols-outlined text-primary text-[17px]" style="font-variation-settings:'FILL' 1;">person</span>
+      <select id="selAluno" onchange="trocarAluno()" class="text-[13px] bg-transparent border-0 focus:outline-none cursor-pointer font-medium text-on-surface min-w-[160px]">
+        <option value="">— Carregando... —</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="avaliacao.html" class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full text-[13px] font-semibold hover:bg-primary/90 transition-all shadow-sm shadow-primary/20">
+        <span class="material-symbols-outlined text-[15px]">add</span> Nova Avaliação
+      </a>
+      <a href="relatorios.html" class="hidden md:flex items-center gap-2 bg-white border border-gray-200 text-gray-600 px-3 py-2 rounded-full text-[13px] font-semibold hover:bg-gray-50 transition-all">
+        <span class="material-symbols-outlined text-[15px]">picture_as_pdf</span> PDF
+      </a>
+      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all">
+        <span class="material-symbols-outlined text-[15px]">logout</span> Sair
+      </button>
+      <img alt="Perfil" class="w-8 h-8 rounded-full object-cover border-2 border-white shadow-sm" src="fotos/perfil.png" onerror="this.src='https://ui-avatars.com/api/?name=P&background=44664a&color=fff'"/>
+    </div>
+  </header>
+
+  <div class="px-6 md:px-10 py-6 max-w-[1200px] mx-auto pb-28 md:pb-10 space-y-5">
+
+    <!-- Loading -->
+    <div id="loadingState" class="flex flex-col items-center justify-center py-24 gap-4">
+      <div class="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+      <p class="text-[13px] text-gray-400">Carregando dados...</p>
+    </div>
+
+    <!-- Empty: sem alunos -->
+    <div id="emptyAlunos" class="hidden text-center py-24">
+      <span class="material-symbols-outlined text-[64px] text-gray-200" style="font-variation-settings:'FILL' 1;">group</span>
+      <p class="text-[16px] font-semibold text-gray-400 mt-4">Nenhum aluno cadastrado</p>
+      <a href="cadastro.html" class="mt-4 inline-block bg-primary text-white px-6 py-3 rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all">+ Cadastrar Primeiro Aluno</a>
+    </div>
+
+    <!-- Empty: sem avaliações -->
+    <div id="emptyAvaliacoes" class="hidden">
+      <!-- Hero com dados do aluno mas sem avaliações -->
+      <div class="card p-6 mb-5" id="heroSemAval"></div>
+      <div class="card p-16 text-center">
+        <span class="material-symbols-outlined text-[56px] text-gray-200" style="font-variation-settings:'FILL' 1;">assignment</span>
+        <p class="text-[16px] font-semibold text-gray-400 mt-4">Nenhuma avaliação ainda</p>
+        <p class="text-[13px] text-gray-300 mt-1">Crie a primeira avaliação para ver o progresso</p>
+        <a href="avaliacao.html" class="mt-5 inline-block bg-primary text-white px-6 py-3 rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all">+ Criar Avaliação</a>
+      </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div id="mainContent" class="hidden space-y-5">
+
+      <!-- Hero Profile -->
+      <div class="card p-6">
+        <div class="flex flex-col md:flex-row gap-5 items-start md:items-center">
+          <!-- Avatar -->
+          <div class="relative flex-shrink-0">
+            <div id="heroAvatar" class="w-20 h-20 rounded-2xl overflow-hidden bg-primary/10 flex items-center justify-center shadow-md border-2 border-white text-[28px] font-bold text-primary"></div>
+            <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-500 border-2 border-white flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-[11px]" style="font-variation-settings:'FILL' 1;">check</span>
+            </div>
+          </div>
+          <!-- Info -->
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="text-[22px] font-bold text-on-surface" id="heroNome">—</h3>
+              <span id="heroNivel" class="px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-700 hidden"></span>
+              <span id="heroStatus" class="px-3 py-0.5 rounded-full text-[11px] font-semibold bg-green-100 text-green-700">Ativa ✓</span>
+            </div>
+            <p class="text-[12px] text-gray-500 mb-0.5" id="heroInfo">—</p>
+            <p class="text-[12px] text-gray-500 mb-1" id="heroObjetivo"></p>
+            <p class="text-[11px] text-amber-700 bg-amber-50 inline-block px-3 py-1 rounded-full hidden" id="heroObs"></p>
+            <p class="text-[11px] text-primary font-semibold mt-1" id="heroPlano"></p>
+          </div>
+          <!-- KPIs -->
+          <div class="grid grid-cols-3 gap-3 w-full md:w-auto flex-shrink-0">
+            <div class="text-center p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div class="text-[26px] font-extrabold text-primary leading-none" id="kpiIndice">—</div>
+              <div class="text-[10px] text-gray-400 font-medium mt-1">Índice /40</div>
+            </div>
+            <div class="text-center p-4 bg-green-50 rounded-2xl border border-green-100">
+              <div class="text-[26px] font-extrabold text-green-600 leading-none" id="kpiEvolucao">—</div>
+              <div class="text-[10px] text-gray-400 font-medium mt-1">Evolução</div>
+            </div>
+            <div class="text-center p-4 bg-gray-50 rounded-2xl border border-gray-100">
+              <div class="text-[26px] font-extrabold text-on-surface leading-none" id="kpiAvaliacoes">—</div>
+              <div class="text-[10px] text-gray-400 font-medium mt-1">Avaliações</div>
+            </div>
+          </div>
+        </div>
+        <!-- Barra de progresso da meta -->
+        <div class="mt-5 pt-4 border-t border-gray-100">
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="text-[12px] font-semibold text-gray-500">Progresso Geral (em relação ao máximo /40)</span>
+            <span class="text-[12px] font-bold text-primary" id="kpiPct">0%</span>
+          </div>
+          <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-primary to-primary/70 rounded-full transition-all duration-700" id="heroBar" style="width:0%"></div>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-1" id="heroBarLabel">—</p>
+        </div>
+      </div>
+
+      <!-- Gráficos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card p-6 md:col-span-2">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="text-[15px] font-bold">Evolução do Índice Geral</h3>
+              <p class="text-[11px] text-gray-400 mt-0.5">Histórico real de avaliações</p>
+            </div>
+            <div class="flex gap-1 bg-gray-100 rounded-full p-1">
+              <button id="btn6m" onclick="setRange(6)" class="text-[11px] px-3 py-1 rounded-full bg-primary text-white font-semibold">6M</button>
+              <button id="btn12m" onclick="setRange(12)" class="text-[11px] px-3 py-1 rounded-full text-gray-500 font-semibold hover:bg-white transition-all">12M</button>
+              <button id="btnAll" onclick="setRange(0)" class="text-[11px] px-3 py-1 rounded-full text-gray-500 font-semibold hover:bg-white transition-all">Tudo</button>
+            </div>
+          </div>
+          <canvas id="chartLine" height="180"></canvas>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-[15px] font-bold mb-1">Habilidades</h3>
+          <p class="text-[11px] text-gray-400 mb-3" id="radarLabel">Última vs. Anterior</p>
+          <canvas id="chartRadar" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Barras comparativas -->
+      <div class="card p-6">
+        <div class="flex flex-wrap justify-between items-center mb-4 gap-3">
+          <h3 class="text-[15px] font-bold">Comparativo por Categoria</h3>
+          <div class="flex gap-4 text-[11px]" id="legendaCompar">
+            <span class="flex items-center gap-1.5 font-medium text-gray-600"><span class="w-3 h-3 rounded-full bg-primary inline-block"></span><span id="legAtual">Atual</span></span>
+            <span class="flex items-center gap-1.5 font-medium text-gray-600"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span><span id="legAnterior">Anterior</span></span>
+          </div>
+        </div>
+        <div class="space-y-4" id="barrasCompar"></div>
+      </div>
+
+      <!-- Timeline + Metas + Comentários -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Timeline de avaliações -->
+        <div class="card p-6">
+          <h3 class="text-[15px] font-bold mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings:'FILL' 1;">timeline</span>
+            Histórico de Avaliações
+          </h3>
+          <div class="space-y-1" id="timeline"></div>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Metas -->
+          <div class="card p-6">
+            <h3 class="text-[15px] font-bold mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings:'FILL' 1;">flag</span>
+              Metas e Objetivos
+            </h3>
+            <div id="metas" class="space-y-3"></div>
+          </div>
+
+          <!-- Comentários -->
+          <div class="card p-6">
+            <h3 class="text-[15px] font-bold mb-3 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings:'FILL' 1;">comment</span>
+              Comentários das Instrutoras
+            </h3>
+            <div id="comentarios" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            <textarea id="novoComentario" placeholder="Adicionar comentário..." rows="2"
+              class="w-full mt-3 px-3 py-2.5 bg-gray-50 rounded-xl text-[13px] border-2 border-transparent focus:border-primary focus:outline-none resize-none transition-all placeholder:text-gray-300"></textarea>
+            <button onclick="salvarComentario()" id="btnComent"
+              class="mt-2 w-full py-2.5 bg-primary text-white rounded-xl text-[13px] font-semibold hover:bg-primary/90 transition-all">
+              Salvar comentário
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end mainContent -->
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="progresso.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">trending_up</span><span class="text-[9px] font-semibold">Progresso</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium opacity-0 translate-y-4 pointer-events-none min-w-[220px] justify-center transition-all duration-300">
+  <span class="material-symbols-outlined text-[18px]" id="toastIcon">check_circle</span>
+  <span id="toastMsg">OK</span>
+</div>
+
+<script type="module">
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, query, where, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB={apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"};
+const app=initializeApp(FB); const auth=getAuth(app); const db=getFirestore(app);
+
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const VARS=[
+  {key:'postura',      label:'Postura'},
+  {key:'equilibrio',   label:'Equilíbrio'},
+  {key:'flexibilidade',label:'Flexibilidade'},
+  {key:'forca',        label:'Força'},
+  {key:'core',         label:'Core / Estabilidade'},
+  {key:'mobilidade',   label:'Mobilidade'},
+  {key:'controle',     label:'Controle Corporal'},
+  {key:'respiracao',   label:'Respiração'},
+];
+
+let ALL_STUDENTS=[], ALL_ASSESSMENTS=[];
+let alunoAtual=null, avaliacoesAluno=[];
+let chartLine=null, chartRadar=null;
+
+// ── Auth ──────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href='index.html'; return; }
+  await Promise.all([carregarAlunos(), carregarAvaliacoes()]);
+  document.getElementById('loadingState').classList.add('hidden');
+  if (!ALL_STUDENTS.length) { document.getElementById('emptyAlunos').classList.remove('hidden'); return; }
+  preencherSelectAluno();
+  // Verificar se veio com ?aluno=ID na URL
+  const urlId = new URLSearchParams(window.location.search).get('aluno');
+  const idInicial = (urlId && ALL_STUDENTS.find(s=>s.id===urlId)) ? urlId : ALL_STUDENTS[0].id;
+  document.getElementById('selAluno').value = idInicial;
+  trocarAluno();
+});
+
+window.fazerLogout = async()=>{ await signOut(auth); window.location.href='index.html'; };
+
+// ── Carregar dados ─────────────────────────────────────
+async function carregarAlunos() {
+  const snap = await getDocs(collection(db,'students'));
+  ALL_STUDENTS = snap.docs.map(d=>({id:d.id,...d.data()})).filter(s=>s.ativo!==false);
+}
+
+async function carregarAvaliacoes() {
+  try {
+    const q = query(collection(db,'assessments'), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
+    ALL_ASSESSMENTS = snap.docs.map(d=>({id:d.id,...d.data()}));
+  } catch(e) { ALL_ASSESSMENTS=[]; }
+}
+
+// ── Select de aluno ───────────────────────────────────
+function preencherSelectAluno() {
+  const sel = document.getElementById('selAluno');
+  sel.innerHTML = ALL_STUDENTS.map(s=>`<option value="${s.id}">${s.nome||'Sem nome'}</option>`).join('');
+}
+
+window.trocarAluno = function() {
+  const id = document.getElementById('selAluno').value;
+  alunoAtual = ALL_STUDENTS.find(s=>s.id===id);
+  if (!alunoAtual) return;
+
+  // Avaliações deste aluno, do mais antigo para o mais recente
+  avaliacoesAluno = ALL_ASSESSMENTS
+    .filter(a=>a.alunoId===id)
+    .sort((a,b)=>(a.mes||'').localeCompare(b.mes||''));
+
+  if (!avaliacoesAluno.length) {
+    document.getElementById('mainContent').classList.add('hidden');
+    document.getElementById('emptyAvaliacoes').classList.remove('hidden');
+    renderHeroSemAval();
+    return;
+  }
+
+  document.getElementById('emptyAvaliacoes').classList.add('hidden');
+  document.getElementById('mainContent').classList.remove('hidden');
+  renderTudo();
+};
+
+// ── Hero sem avaliações ───────────────────────────────
+function renderHeroSemAval() {
+  const s = alunoAtual;
+  document.getElementById('heroSemAval').innerHTML = `
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-2xl overflow-hidden bg-primary/10 flex items-center justify-center text-primary font-bold text-[22px] flex-shrink-0">
+        ${s.fotoURL?`<img src="${s.fotoURL}" class="w-full h-full object-cover"/>`:(s.nome||'?').charAt(0).toUpperCase()}
+      </div>
+      <div>
+        <h3 class="text-[18px] font-bold">${s.nome||'—'}</h3>
+        <p class="text-[12px] text-gray-400">${s.telefone||'—'} · ${s.nivel||'—'}</p>
+        ${s.planoLabel?`<p class="text-[11px] text-primary font-semibold mt-0.5">📋 ${s.planoLabel}</p>`:''}
+      </div>
+    </div>`;
+}
+
+// ── Render tudo ───────────────────────────────────────
+function renderTudo() {
+  const atual    = avaliacoesAluno[avaliacoesAluno.length - 1];
+  const anterior = avaliacoesAluno.length > 1 ? avaliacoesAluno[avaliacoesAluno.length - 2] : null;
+  const s        = alunoAtual;
+
+  // ── Hero ──
+  const avatar = document.getElementById('heroAvatar');
+  if (s.fotoURL) {
+    avatar.innerHTML = `<img src="${s.fotoURL}" class="w-full h-full object-cover"/>`;
+  } else {
+    avatar.textContent = (s.nome||'?').charAt(0).toUpperCase();
+  }
+
+  document.getElementById('heroNome').textContent = s.nome||'—';
+
+  const nivelEl = document.getElementById('heroNivel');
+  if (s.nivel) { nivelEl.textContent = s.nivel; nivelEl.classList.remove('hidden'); }
+
+  const nivelCls = { iniciante:'bg-blue-100 text-blue-700', intermediario:'bg-amber-100 text-amber-700', avancado:'bg-green-100 text-green-700' };
+  nivelEl.className = `px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider ${nivelCls[(s.nivel||'').toLowerCase()]||'bg-gray-100 text-gray-500'}`;
+
+  const infoParts = [];
+  if (s.telefone) infoParts.push(`📞 ${s.telefone}`);
+  if (s.idade || s.dataNascimento) {
+    const idade = s.idade || calcularIdade(s.dataNascimento);
+    infoParts.push(`🎂 ${idade} anos`);
+  }
+  if (s.dataInicio) infoParts.push(`📅 Início: ${new Date(s.dataInicio+'T00:00').toLocaleDateString('pt-BR')}`);
+  document.getElementById('heroInfo').textContent = infoParts.join(' · ');
+
+  if (s.objetivo) document.getElementById('heroObjetivo').textContent = `🎯 ${s.objetivo}`;
+
+  const obsEl = document.getElementById('heroObs');
+  if (s.observacoes) { obsEl.textContent = `⚠️ ${s.observacoes}`; obsEl.classList.remove('hidden'); }
+
+  if (s.planoLabel) document.getElementById('heroPlano').textContent = `📋 Plano: ${s.planoLabel}`;
+
+  // KPIs
+  const somaAtual = atual.indiceGeral || VARS.reduce((a,v)=>a+(atual[v.key]||0),0);
+  document.getElementById('kpiIndice').textContent = somaAtual;
+  document.getElementById('kpiAvaliacoes').textContent = avaliacoesAluno.length;
+
+  const evEl = document.getElementById('kpiEvolucao');
+  if (anterior) {
+    const somaAnt = anterior.indiceGeral || VARS.reduce((a,v)=>a+(anterior[v.key]||0),0);
+    const pct = somaAnt > 0 ? (((somaAtual-somaAnt)/somaAnt)*100).toFixed(1) : 0;
+    evEl.textContent = (pct>0?'+':'')+pct+'%';
+    evEl.style.color = pct>=0?'#16a34a':'#dc2626';
+  } else {
+    evEl.textContent = '—';
+  }
+
+  const pct40 = Math.round((somaAtual/40)*100);
+  document.getElementById('kpiPct').textContent = pct40+'%';
+  document.getElementById('heroBar').style.width = pct40+'%';
+  document.getElementById('heroBarLabel').textContent =
+    `${s.nome?.split(' ')[0]||'Aluno'} está em ${somaAtual}/40 · ${avaliacoesAluno.length} avaliação(ões) registrada(s)`;
+
+  // ── Gráfico de linha ──
+  const labels = avaliacoesAluno.map(a=>formatarMesAbrev(a.mes));
+  const dados  = avaliacoesAluno.map(a=>a.indiceGeral||VARS.reduce((ac,v)=>ac+(a[v.key]||0),0));
+  if (chartLine) chartLine.destroy();
+  chartLine = new Chart(document.getElementById('chartLine').getContext('2d'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:'Índice Geral /40', data:dados,
+        borderColor:'#44664a', backgroundColor:'rgba(68,102,74,0.08)',
+        borderWidth:3, pointBackgroundColor:'#44664a', pointRadius:5, pointHoverRadius:8,
+        fill:true, tension:0.4, spanGaps:true,
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{backgroundColor:'#fff',titleColor:'#1b1b1c',bodyColor:'#424842',borderColor:'#e5e7eb',borderWidth:1,padding:10,cornerRadius:10,
+          callbacks:{label:c=>` Índice: ${c.raw}/40`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{family:'Poppins',size:11}}},
+        y:{min:0,max:40,grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:11},stepSize:8}}
+      }
+    }
+  });
+
+  // ── Radar ──
+  const mesAtualLabel    = formatarMesAbrev(atual.mes);
+  const mesAnteriorLabel = anterior ? formatarMesAbrev(anterior.mes) : '';
+  document.getElementById('radarLabel').textContent = anterior
+    ? `${mesAtualLabel} vs. ${mesAnteriorLabel}` : mesAtualLabel;
+  document.getElementById('legAtual').textContent    = mesAtualLabel;
+  document.getElementById('legAnterior').textContent = mesAnteriorLabel||'—';
+
+  const datasetsRadar = [{
+    label: mesAtualLabel,
+    data: VARS.map(v=>atual[v.key]||0),
+    backgroundColor:'rgba(68,102,74,0.18)', borderColor:'#44664a', borderWidth:2.5,
+    pointBackgroundColor:'#44664a', pointRadius:4,
+  }];
+  if (anterior) datasetsRadar.push({
+    label: mesAnteriorLabel,
+    data: VARS.map(v=>anterior[v.key]||0),
+    backgroundColor:'rgba(245,158,11,0.1)', borderColor:'#f59e0b', borderWidth:2,
+    borderDash:[4,4], pointBackgroundColor:'#f59e0b', pointRadius:3,
+  });
+
+  if (chartRadar) chartRadar.destroy();
+  chartRadar = new Chart(document.getElementById('chartRadar').getContext('2d'), {
+    type:'radar',
+    data:{ labels:VARS.map(v=>v.label), datasets:datasetsRadar },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:datasetsRadar.length>1,position:'bottom',labels:{font:{family:'Poppins',size:10},boxWidth:10,padding:8}}},
+      scales:{r:{min:0,max:5,ticks:{stepSize:1,font:{size:9,family:'Poppins'},backdropColor:'transparent'},pointLabels:{font:{size:9,family:'Poppins',weight:'600'}},grid:{color:'rgba(0,0,0,0.06)'},angleLines:{color:'rgba(0,0,0,0.06)'}}}
+    }
+  });
+
+  // ── Barras comparativas ──
+  document.getElementById('barrasCompar').innerHTML = VARS.map(v => {
+    const va  = atual[v.key]    || 0;
+    const vp  = anterior ? (anterior[v.key]||0) : 0;
+    const delta   = va - vp;
+    const pctA    = (va/5)*100;
+    const pctP    = anterior ? (vp/5)*100 : 0;
+    const dStr    = delta>0?`<span class="text-green-600">+${delta} ↑</span>`:delta<0?`<span class="text-red-500">${delta} ↓</span>`:`<span class="text-gray-400">±0</span>`;
+    return `<div>
+      <div class="flex justify-between items-center mb-1.5">
+        <span class="text-[13px] font-semibold">${v.label}</span>
+        <div class="flex items-center gap-3 text-[12px]">
+          ${anterior?`<span class="text-gray-400">${vp}/5</span>`:''}
+          <span class="font-bold text-primary">${va>0?va+'/5':'—'}</span>
+          ${anterior?`<span class="text-[11px] font-bold">${dStr}</span>`:''}
+        </div>
+      </div>
+      <div class="relative h-2 bg-gray-100 rounded-full overflow-hidden">
+        ${anterior?`<div class="absolute top-0 left-0 h-full bg-amber-300 rounded-full transition-all duration-700" style="width:${pctP}%"></div>`:''}
+        <div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-700 opacity-80" style="width:${pctA}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // ── Timeline ──
+  document.getElementById('timeline').innerHTML = [...avaliacoesAluno].reverse().map((a,i) => {
+    const isFirst  = i===0;
+    const somaA    = a.indiceGeral||VARS.reduce((ac,v)=>ac+(a[v.key]||0),0);
+    const miniVars = VARS.map(v=>a[v.key]||0);
+    const obsTexto = a.pontosPositivos || a.observacoes || '';
+    return `<div class="relative timeline-line flex gap-3">
+      <div class="flex-shrink-0 w-10 h-10 rounded-full ${isFirst?'bg-primary':'bg-gray-100'} flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-[15px] ${isFirst?'text-white':'text-gray-400'}" style="font-variation-settings:'FILL' 1;">assignment_turned_in</span>
+      </div>
+      <div class="flex-1 pb-4 min-w-0">
+        <div class="flex justify-between items-start">
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-bold">${formatarMes(a.mes)}</p>
+            ${obsTexto?`<p class="text-[11px] text-gray-400 truncate">${obsTexto.slice(0,60)}${obsTexto.length>60?'…':''}</p>`:''}
+            ${a.instrutora?`<p class="text-[10px] text-gray-300">${a.instrutora}</p>`:''}
+          </div>
+          <div class="flex-shrink-0 ml-2 text-right">
+            <div class="text-[15px] font-extrabold ${isFirst?'text-primary':'text-gray-600'}">${somaA}</div>
+            <div class="text-[10px] text-gray-400">/40</div>
+          </div>
+        </div>
+        <div class="flex gap-0.5 mt-2">
+          ${miniVars.map(v=>`<div class="flex-1 h-1 rounded-full ${v>=4?'bg-primary':v>=3?'bg-amber-300':v>0?'bg-red-300':'bg-gray-200'}"></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // ── Metas ──
+  const metas = [];
+  if (s.metas) metas.push({label:s.metas, pct:calcularPctMeta(s.metas, somaAtual), done:false});
+  if (s.objetivo) metas.push({label:s.objetivo, pct:Math.min(100,pct40), done:pct40>=80});
+  if (atual.metaPrincipal) metas.push({label:atual.metaPrincipal, pct:pct40, done:false});
+  if (atual.orientacoes) metas.push({label:atual.orientacoes, pct:null, done:false});
+
+  document.getElementById('metas').innerHTML = metas.length ? metas.map(m=>`
+    <div class="flex items-start gap-3">
+      <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5 ${m.done?'bg-green-500':'bg-gray-200'}">
+        ${m.done?'<span class="material-symbols-outlined text-white text-[11px]" style="font-variation-settings:\'FILL\' 1;">check</span>':''}
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-[12px] font-medium ${m.done?'line-through text-gray-400':'text-on-surface'}">${m.label}</p>
+        ${m.pct!==null?`
+          <div class="flex items-center gap-2 mt-1">
+            <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full ${m.done?'bg-green-500':'bg-primary'} rounded-full" style="width:${m.pct}%"></div>
+            </div>
+            <span class="text-[10px] font-bold text-primary">${m.pct}%</span>
+          </div>`:''
+        }
+      </div>
+    </div>`).join('') :
+    `<p class="text-[12px] text-gray-400">Nenhuma meta definida ainda.</p>
+     <a href="usuarios.html" class="text-[12px] text-primary font-semibold hover:underline">Editar perfil para adicionar metas →</a>`;
+
+  // ── Comentários ──
+  renderComentarios(a=>a.alunoId===alunoAtual.id);
+};
+
+// ── Comentários ───────────────────────────────────────
+function renderComentarios(filtro) {
+  const el = document.getElementById('comentarios');
+  const comentarios = ALL_ASSESSMENTS
+    .filter(filtro)
+    .flatMap(a => {
+      const obs = [];
+      if (a.pontosPositivos) obs.push({ texto:'✅ '+a.pontosPositivos, instrut:a.instrutora||'Instrutora', mes:a.mes });
+      if (a.pontosAtencao)   obs.push({ texto:'⚠️ '+a.pontosAtencao,   instrut:a.instrutora||'Instrutora', mes:a.mes });
+      if (a.orientacoes)     obs.push({ texto:'📋 '+a.orientacoes,     instrut:a.instrutora||'Instrutora', mes:a.mes });
+      return obs;
+    });
+
+  if (!comentarios.length) {
+    el.innerHTML = '<p class="text-[12px] text-gray-400">Nenhum comentário ainda.</p>';
+    return;
+  }
+
+  el.innerHTML = comentarios.slice(0,6).map(c=>`
+    <div class="p-3 bg-gray-50 rounded-xl">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-[11px] font-bold text-primary">${c.instrut}</span>
+        <span class="text-[10px] text-gray-400">${formatarMesAbrev(c.mes)}</span>
+      </div>
+      <p class="text-[12px] text-gray-600 leading-relaxed">${c.texto}</p>
+    </div>`).join('');
+}
+
+window.salvarComentario = async function() {
+  const val = document.getElementById('novoComentario').value.trim();
+  if (!val || !alunoAtual) { toast('Escreva um comentário e selecione um aluno!','warning'); return; }
+  const btn = document.getElementById('btnComent');
+  btn.disabled=true; btn.textContent='Salvando...';
+  try {
+    // Salvar como um documento de comentário
+    await addDoc(collection(db,'comentarios'), {
+      alunoId:   alunoAtual.id,
+      alunoNome: alunoAtual.nome,
+      texto:     val,
+      createdAt: serverTimestamp(),
+    });
+    // Mostrar localmente
+    const el = document.getElementById('comentarios');
+    const novo = document.createElement('div');
+    novo.className = 'p-3 bg-primary/5 rounded-xl border border-primary/10';
+    novo.innerHTML = `<div class="flex justify-between items-center mb-1"><span class="text-[11px] font-bold text-primary">Instrutora</span><span class="text-[10px] text-gray-400">agora</span></div><p class="text-[12px] text-gray-600">${val}</p>`;
+    el.prepend(novo);
+    document.getElementById('novoComentario').value='';
+    toast('Comentário salvo! ✅','success');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+  finally { btn.disabled=false; btn.textContent='Salvar comentário'; }
+};
+
+// ── Range do gráfico ──────────────────────────────────
+window.setRange = function(months) {
+  if (!chartLine) return;
+  const lista = months===0 ? avaliacoesAluno : avaliacoesAluno.slice(-months);
+  chartLine.data.labels   = lista.map(a=>formatarMesAbrev(a.mes));
+  chartLine.data.datasets[0].data = lista.map(a=>a.indiceGeral||VARS.reduce((ac,v)=>ac+(a[v.key]||0),0));
+  chartLine.update();
+  ['btn6m','btn12m','btnAll'].forEach(id => {
+    const active = (id==='btn6m'&&months===6)||(id==='btn12m'&&months===12)||(id==='btnAll'&&months===0);
+    document.getElementById(id).className = `text-[11px] px-3 py-1 rounded-full font-semibold transition-all ${active?'bg-primary text-white':'text-gray-500 hover:bg-white'}`;
+  });
+};
+
+// ── Helpers ───────────────────────────────────────────
+function formatarMes(mes) {
+  if (!mes) return '—';
+  const [y,m] = mes.split('-');
+  return `${MESES[parseInt(m)-1]} / ${y}`;
+}
+function formatarMesAbrev(mes) {
+  if (!mes) return '—';
+  const [y,m] = mes.split('-');
+  return `${MESES[parseInt(m)-1]}/${y.slice(2)}`;
+}
+function calcularIdade(dataNasc) {
+  if (!dataNasc) return '—';
+  const hoje=new Date(), nasc=new Date(dataNasc+'T00:00');
+  let idade=hoje.getFullYear()-nasc.getFullYear();
+  if(hoje.getMonth()<nasc.getMonth()||(hoje.getMonth()===nasc.getMonth()&&hoje.getDate()<nasc.getDate()))idade--;
+  return idade;
+}
+function calcularPctMeta(meta, indiceAtual) {
+  // Heurística: se a meta mencionar um número, usar proporção
+  const match = meta.match(/(\d+(\.\d+)?)/);
+  if (match) {
+    const alvo = parseFloat(match[1]);
+    if (alvo > 0 && alvo <= 40) return Math.min(100, Math.round((indiceAtual/alvo)*100));
+  }
+  return Math.min(100, Math.round((indiceAtual/40)*100));
+}
+function toast(msg, tipo='success') {
+  const el=document.getElementById('toast');
+  const bg=tipo==='success'?'bg-gray-900':tipo==='warning'?'bg-amber-600':'bg-blue-600';
+  el.className=`fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] ${bg} text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium min-w-[220px] justify-center transition-all duration-300`;
+  document.getElementById('toastIcon').textContent=tipo==='success'?'check_circle':'warning';
+  document.getElementById('toastMsg').textContent=msg;
+  el.style.opacity='1'; el.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(-50%) translateY(12px)'; },3500);
+}
+</script>
+</body>
+</html>

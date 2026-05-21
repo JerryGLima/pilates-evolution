@@ -1,0 +1,113 @@
+/* ============================================================
+   PILATES EVOLUTION — Shared Styles
+   ============================================================ */
+
+/* Autofill Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #f0eded inset !important;
+  -webkit-text-fill-color: #1b1b1c !important;
+}
+
+/* Loading spinner */
+.loader {
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top: 3px solid #ffffff;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Cards premium */
+.card-premium {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 4px 24px -4px rgba(0,0,0,0.04);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+.card-premium:hover {
+  box-shadow: 0 12px 32px -4px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+/* Nav link ativo */
+.nav-active {
+  color: #44664a !important;
+  font-weight: 600;
+  background-color: rgba(196,236,200,0.2);
+  border-right: 4px solid #44664a;
+}
+
+/* Scrollbar oculta */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Input wellness */
+.input-wellness {
+  background-color: #fcf9f8;
+  border: none;
+  border-bottom: 2px solid #e5e2e1;
+  transition: border-color 0.3s ease;
+}
+.input-wellness:focus {
+  outline: none;
+  border-color: #44664a;
+  box-shadow: none;
+  background-color: #ffffff;
+}
+
+/* Range slider custom */
+input[type="range"].slider-wellness {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e0e0e0;
+  outline: none;
+  transition: background 0.3s;
+}
+input[type="range"].slider-wellness::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #44664a;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(68,102,74,0.4);
+  transition: transform 0.2s;
+}
+input[type="range"].slider-wellness::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+.fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* Radar chart canvas */
+#radarChart { max-width: 280px; }
+
+/* Dark mode base (toggle via .dark na <html>) */
+.dark body { background-color: #1a1c1a; color: #e2e3dd; }
+.dark .card-premium { background: #2a2d2a; border-color: rgba(255,255,255,0.06); }
+.dark .input-wellness { background-color: #2a2d2a; border-color: #3d403d; color: #e2e3dd; }
+.dark aside { background-color: #1f221f !important; }

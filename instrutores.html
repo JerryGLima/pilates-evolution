@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Instrutores — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#44664a","on-surface":"#1b1b1c"}}}}</script>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#F8F6F2;}
+    .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);}
+    .modal-pop{animation:popIn .25s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
+    .lbl{display:block;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+    .inp{width:100%;padding:10px 14px;background:#f9fafb;border:2px solid transparent;border-radius:12px;font-size:13px;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;}
+    .inp:focus{border-color:#44664a;}
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div>
+      <h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1>
+      <p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]" >map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center px-6 md:px-10 py-3.5 border-b border-gray-100">
+    <div class="md:hidden text-[15px] text-primary font-bold">Pilates Evolution</div>
+    <h2 class="hidden md:block text-[15px] font-semibold">Instrutores</h2>
+    <div class="flex items-center gap-3">
+      <button onclick="abrirModal(null)" class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full text-[13px] font-semibold hover:bg-primary/90 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-[16px]">add</span> Novo Instrutor
+      </button>
+      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all">
+        <span class="material-symbols-outlined text-[15px]">logout</span> Sair
+      </button>
+    </div>
+  </header>
+
+  <div class="px-6 md:px-10 py-6 max-w-[1000px] mx-auto pb-28 md:pb-10 space-y-5">
+
+    <!-- Loading -->
+    <div id="loadingState" class="flex flex-col items-center justify-center py-20 gap-4">
+      <div class="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+      <p class="text-[13px] text-gray-400">Carregando instrutores...</p>
+    </div>
+
+    <!-- Grid de instrutores -->
+    <div id="gridInstrutores" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <span class="material-symbols-outlined text-[64px] text-gray-200" style="font-variation-settings:'FILL' 1;">badge</span>
+      <p class="text-[16px] font-semibold text-gray-400 mt-4">Nenhum instrutor cadastrado</p>
+      <button onclick="abrirModal(null)" class="mt-4 bg-primary text-white px-6 py-3 rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all">
+        + Cadastrar Primeiro Instrutor
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<!-- MODAL -->
+<div id="overlay" class="fixed inset-0 z-[100] bg-black/40 hidden items-center justify-center p-4">
+  <div class="modal-pop bg-white rounded-2xl shadow-2xl w-full max-w-[520px] max-h-[90vh] overflow-y-auto">
+    <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] px-6 py-4 flex justify-between items-center sticky top-0 z-10 rounded-t-2xl">
+      <h3 class="text-white font-bold text-[16px]" id="modalTitulo">Novo Instrutor</h3>
+      <button onclick="fecharModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+    <div class="p-6 grid grid-cols-2 gap-4">
+      <!-- Foto -->
+      <div class="col-span-2 flex items-center gap-4">
+        <div id="fotoPreview" class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-[24px] border-2 border-primary/20 overflow-hidden flex-shrink-0">
+          <span class="material-symbols-outlined text-[28px]">person</span>
+        </div>
+        <div>
+          <label class="cursor-pointer">
+            <span class="text-[12px] text-primary font-semibold hover:underline">Escolher foto</span>
+            <input type="file" id="fotoInput" accept="image/*" class="hidden" onchange="previewFoto(this)"/>
+          </label>
+          <p class="text-[10px] text-gray-400 mt-0.5">JPG, PNG. Máx. 2MB</p>
+        </div>
+      </div>
+      <div class="col-span-2"><label class="lbl">Nome Completo *</label><input id="iNome" class="inp" placeholder="Nome do instrutor"/></div>
+      <div><label class="lbl">Telefone</label><input id="iTel" class="inp" placeholder="(11) 99999-9999"/></div>
+      <div><label class="lbl">E-mail</label><input id="iEmail" class="inp" type="email" placeholder="email@email.com"/></div>
+      <div><label class="lbl">CPF</label><input id="iCpf" class="inp" placeholder="000.000.000-00"/></div>
+      <div><label class="lbl">CREF</label><input id="iCref" class="inp" placeholder="000000-G/SP"/></div>
+      <div class="col-span-2"><label class="lbl">Especialidade(s)</label><input id="iEsp" class="inp" placeholder="Ex: Pilates Clínico, Reformer, Mat..."/></div>
+      <div><label class="lbl">Data de Admissão</label><input id="iAdmissao" class="inp" type="date"/></div>
+      <div><label class="lbl">Carga Horária</label><input id="iCarga" class="inp" placeholder="Ex: 20h/semana"/></div>
+      <div class="col-span-2"><label class="lbl">Observações</label><textarea id="iObs" class="inp resize-none" rows="2" placeholder="Informações adicionais..."></textarea></div>
+      <div class="col-span-2 flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+        <input type="checkbox" id="iAtivo" checked class="accent-primary w-4 h-4"/>
+        <label for="iAtivo" class="text-[13px] font-semibold cursor-pointer">Instrutor ativo</label>
+      </div>
+    </div>
+    <div class="px-6 pb-6 flex justify-between items-center">
+      <button id="btnExcluirInst" onclick="excluirInstrutor()" class="hidden flex items-center gap-2 text-[12px] text-red-500 hover:text-red-700 font-semibold">
+        <span class="material-symbols-outlined text-[16px]">delete</span> Excluir
+      </button>
+      <div class="flex gap-3 ml-auto">
+        <button onclick="fecharModal()" class="px-5 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-semibold text-[13px]">Cancelar</button>
+        <button onclick="salvarInstrutor()" id="btnSalvarInst" class="px-8 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] hover:bg-primary/90 shadow-md shadow-primary/20">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium opacity-0 translate-y-4 pointer-events-none min-w-[220px] justify-center transition-all duration-300">
+  <span class="material-symbols-outlined text-[18px]" id="toastIcon">check_circle</span>
+  <span id="toastMsg">Salvo!</span>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+const FB={apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"};
+const app=initializeApp(FB); const auth=getAuth(app); const db=getFirestore(app); const storage=getStorage(app);
+
+let INSTRUTORES=[], editandoId=null;
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href='index.html'; return; }
+  await carregarInstrutores();
+});
+
+window.fazerLogout = async()=>{ await signOut(auth); window.location.href='index.html'; };
+
+async function carregarInstrutores() {
+  try {
+    const snap = await getDocs(collection(db,'instrutores'));
+    INSTRUTORES = snap.docs.map(d=>({id:d.id,...d.data()}));
+  } catch(e) { INSTRUTORES=[]; }
+  document.getElementById('loadingState').classList.add('hidden');
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid  = document.getElementById('gridInstrutores');
+  const empty = document.getElementById('emptyState');
+
+  if (!INSTRUTORES.length) { empty.classList.remove('hidden'); grid.classList.add('hidden'); return; }
+  empty.classList.add('hidden');
+  grid.classList.remove('hidden');
+
+  grid.innerHTML = INSTRUTORES.map(inst => `
+    <div class="card p-5 flex flex-col gap-3 hover:shadow-lg transition-all group">
+      <div class="flex items-start gap-3">
+        <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-gray-100 flex-shrink-0 bg-primary/10 flex items-center justify-center text-primary font-bold text-[20px]">
+          ${inst.fotoURL ? `<img src="${inst.fotoURL}" class="w-full h-full object-cover"/>` : (inst.nome||'?').charAt(0).toUpperCase()}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[14px] font-bold text-on-surface truncate">${inst.nome||'—'}</p>
+          <p class="text-[11px] text-gray-400 truncate">${inst.especialidade||'Pilates'}</p>
+          ${inst.ativo===false ? `<span class="text-[10px] bg-gray-100 text-gray-400 px-2 py-0.5 rounded-full font-semibold">Inativo</span>` : `<span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold">Ativo</span>`}
+        </div>
+      </div>
+      <div class="space-y-1 border-t border-gray-50 pt-3">
+        ${inst.cref ? `<p class="text-[11px] text-gray-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-primary">verified</span> CREF: ${inst.cref}</p>` : ''}
+        ${inst.telefone ? `<p class="text-[11px] text-gray-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px]">phone</span> ${inst.telefone}</p>` : ''}
+        ${inst.email ? `<p class="text-[11px] text-gray-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px]">mail</span> ${inst.email}</p>` : ''}
+        ${inst.cargaHoraria ? `<p class="text-[11px] text-gray-500 flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px]">schedule</span> ${inst.cargaHoraria}</p>` : ''}
+      </div>
+      <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity pt-1">
+        <button onclick="abrirModal('${inst.id}')" class="flex-1 flex items-center justify-center gap-1.5 text-[12px] font-semibold text-primary bg-primary/10 hover:bg-primary hover:text-white py-2 rounded-xl transition-all">
+          <span class="material-symbols-outlined text-[14px]">edit</span> Editar
+        </button>
+        <button onclick="excluirDireto('${inst.id}')" class="w-9 h-9 rounded-xl bg-red-50 text-red-400 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">delete</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.abrirModal = function(id) {
+  editandoId = id;
+  const inst = id ? INSTRUTORES.find(x=>x.id===id) : null;
+  document.getElementById('modalTitulo').textContent = inst ? 'Editar: '+inst.nome : 'Novo Instrutor';
+  document.getElementById('btnExcluirInst').classList.toggle('hidden', !inst);
+
+  // Reset fields
+  ['iNome','iTel','iEmail','iCpf','iCref','iEsp','iCarga','iObs'].forEach(id => {
+    document.getElementById(id).value = inst ? (inst[id.replace('i','').toLowerCase()]||inst[{iNome:'nome',iTel:'telefone',iEmail:'email',iCpf:'cpf',iCref:'cref',iEsp:'especialidade',iCarga:'cargaHoraria',iObs:'observacoes'}[id]]||'') : '';
+  });
+  document.getElementById('iNome').value     = inst?.nome||'';
+  document.getElementById('iTel').value      = inst?.telefone||'';
+  document.getElementById('iEmail').value    = inst?.email||'';
+  document.getElementById('iCpf').value      = inst?.cpf||'';
+  document.getElementById('iCref').value     = inst?.cref||'';
+  document.getElementById('iEsp').value      = inst?.especialidade||'';
+  document.getElementById('iAdmissao').value = inst?.admissao||'';
+  document.getElementById('iCarga').value    = inst?.cargaHoraria||'';
+  document.getElementById('iObs').value      = inst?.observacoes||'';
+  document.getElementById('iAtivo').checked  = inst?.ativo !== false;
+
+  // Foto preview
+  const prev = document.getElementById('fotoPreview');
+  prev.innerHTML = inst?.fotoURL
+    ? `<img src="${inst.fotoURL}" class="w-full h-full object-cover"/>`
+    : `<span class="material-symbols-outlined text-[28px]">person</span>`;
+
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('overlay').classList.add('flex');
+};
+
+window.fecharModal = function() {
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('overlay').classList.remove('flex');
+  editandoId=null;
+};
+
+window.previewFoto = function(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('fotoPreview').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover"/>`;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.salvarInstrutor = async function() {
+  const nome = document.getElementById('iNome').value.trim();
+  if (!nome) { toast('Nome é obrigatório!','warning'); return; }
+
+  const btn = document.getElementById('btnSalvarInst');
+  btn.disabled=true; btn.textContent='Salvando...';
+
+  try {
+    let fotoURL = editandoId ? (INSTRUTORES.find(x=>x.id===editandoId)?.fotoURL||'') : '';
+    const fotoFile = document.getElementById('fotoInput').files[0];
+    if (fotoFile) {
+      try {
+        const sRef = ref(storage, `instrutores/${Date.now()}_${fotoFile.name}`);
+        const snap = await uploadBytes(sRef, fotoFile);
+        fotoURL = await getDownloadURL(snap.ref);
+      } catch(e) { console.warn('Foto não enviada:', e.message); }
+    }
+
+    const payload = {
+      nome, fotoURL,
+      telefone:     document.getElementById('iTel').value,
+      email:        document.getElementById('iEmail').value,
+      cpf:          document.getElementById('iCpf').value,
+      cref:         document.getElementById('iCref').value,
+      especialidade:document.getElementById('iEsp').value,
+      admissao:     document.getElementById('iAdmissao').value,
+      cargaHoraria: document.getElementById('iCarga').value,
+      observacoes:  document.getElementById('iObs').value,
+      ativo:        document.getElementById('iAtivo').checked,
+    };
+
+    if (editandoId) {
+      await updateDoc(doc(db,'instrutores',editandoId), payload);
+      const idx = INSTRUTORES.findIndex(x=>x.id===editandoId);
+      if (idx>=0) INSTRUTORES[idx]={...INSTRUTORES[idx],...payload};
+    } else {
+      payload.createdAt = serverTimestamp();
+      const docRef = await addDoc(collection(db,'instrutores'), payload);
+      INSTRUTORES.push({id:docRef.id,...payload});
+    }
+
+    fecharModal(); renderGrid();
+    toast('Instrutor salvo! ✅','success');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+  finally { btn.disabled=false; btn.textContent='Salvar'; }
+};
+
+window.excluirInstrutor = async function() {
+  if (!editandoId||!confirm('Excluir este instrutor?')) return;
+  try {
+    await deleteDoc(doc(db,'instrutores',editandoId));
+    INSTRUTORES = INSTRUTORES.filter(x=>x.id!==editandoId);
+    fecharModal(); renderGrid();
+    toast('Instrutor excluído.','info');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+};
+
+window.excluirDireto = function(id) { editandoId=id; excluirInstrutor(); };
+
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)fecharModal();});
+
+function toast(msg,tipo='success'){
+  const el=document.getElementById('toast');
+  const bg=tipo==='success'?'bg-gray-900':tipo==='warning'?'bg-amber-600':'bg-blue-600';
+  el.className=`fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] ${bg} text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium min-w-[220px] justify-center transition-all duration-300`;
+  document.getElementById('toastIcon').textContent=tipo==='success'?'check_circle':'warning';
+  document.getElementById('toastMsg').textContent=msg;
+  el.style.opacity='1';el.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-50%) translateY(12px)';},3500);
+}
+</script>
+</body>
+</html>

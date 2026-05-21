@@ -1,0 +1,20 @@
+{
+  "name": "Pilates Evolution",
+  "short_name": "PilatesEvo",
+  "description": "Sistema Premium de Gestão de Alunos de Pilates",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fcf9f8",
+  "theme_color": "#44664a",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "fotos/fotolog.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "fotos/fotolog.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "categories": ["health", "fitness", "productivity"],
+  "shortcuts": [
+    { "name": "Nova Avaliação", "url": "/avaliacao.html", "description": "Registrar avaliação mensal" },
+    { "name": "Novo Aluno",    "url": "/cadastro.html",  "description": "Cadastrar novo aluno" },
+    { "name": "Dashboard",     "url": "/dashboard.html", "description": "Painel principal" }
+  ]
+}

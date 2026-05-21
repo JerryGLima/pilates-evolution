@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Usuários — Pilates Evolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script>tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#44664a","on-surface":"#1b1b1c","on-surface-variant":"#424842","outline":"#727971"}}}}</script>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#F8F6F2;}
+    .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);}
+    .modal-pop{animation:popIn .25s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
+    .tab-active{background:#44664a;color:#fff;}
+    .user-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e5e7eb;flex-shrink:0;}
+    .nivel-badge{padding:2px 10px;border-radius:999px;font-size:10px;font-weight:700;}
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
+  <div class="flex items-center gap-3 mb-8">
+    <img alt="Logo" class="w-10 h-10 rounded-xl object-cover shadow-sm" src="fotos/fotolog.png"
+         onerror="this.src='https://ui-avatars.com/api/?name=PE&background=44664a&color=fff&size=40'"/>
+    <div>
+      <h1 class="text-[15px] font-bold text-primary leading-tight">Pilates Evolution</h1>
+      <p class="text-[9px] text-gray-400 tracking-wider uppercase font-medium">Premium Studio</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-0.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]" >map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+  </nav>
+  <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
+    <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
+      <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
+    </a>
+    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+      <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
+    </button>
+  </div>
+</aside>
+
+<main class="flex-1 md:ml-64 w-full">
+  <header class="sticky top-0 z-40 bg-[#F8F6F2]/90 backdrop-blur-md flex justify-between items-center px-6 md:px-10 py-3.5 border-b border-gray-100">
+    <div class="md:hidden text-[15px] text-primary font-bold">Pilates Evolution</div>
+    <h2 class="hidden md:block text-[15px] font-semibold">Gerenciar Usuários</h2>
+    <div class="flex items-center gap-3">
+      <div class="relative hidden md:block">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[17px]">search</span>
+        <input id="searchInput" oninput="filtrar()" placeholder="Buscar usuário..." class="pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-full text-[13px] focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none w-52"/>
+      </div>
+      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all">
+        <span class="material-symbols-outlined text-[15px]">logout</span> Sair
+      </button>
+    </div>
+  </header>
+
+  <div class="px-6 md:px-10 py-6 max-w-[1100px] mx-auto pb-28 md:pb-10 space-y-5">
+
+    <!-- KPIs -->
+    <div class="grid grid-cols-3 gap-4">
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-extrabold text-primary" id="kpiTotal">—</div>
+        <div class="text-[11px] text-gray-400 mt-0.5">Total de Alunos</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-extrabold text-green-600" id="kpiAtivos">—</div>
+        <div class="text-[11px] text-gray-400 mt-0.5">Ativos</div>
+      </div>
+      <div class="card p-5 text-center">
+        <div class="text-[28px] font-extrabold text-gray-400" id="kpiInativos">—</div>
+        <div class="text-[11px] text-gray-400 mt-0.5">Inativos</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full p-1 w-fit">
+      <button onclick="setTab('alunos')" id="tabAlunos" class="tab-active px-5 py-2 rounded-full text-[12px] font-semibold transition-all">
+        👤 Alunos
+      </button>
+      <button onclick="setTab('instrutores')" id="tabInstrutores" class="px-5 py-2 rounded-full text-[12px] font-semibold text-gray-500 hover:bg-gray-50 transition-all">
+        🏋️ Instrutores
+      </button>
+    </div>
+
+    <!-- Lista -->
+    <div class="card p-6">
+      <div class="flex justify-between items-center mb-5">
+        <div class="flex items-center gap-3">
+          <h3 class="text-[14px] font-bold" id="listaTitulo">Todos os Alunos</h3>
+          <span id="listaContagem" class="text-[11px] text-gray-400 bg-gray-100 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <div class="flex gap-2">
+          <select id="filtroNivel" onchange="filtrar()" class="text-[12px] border border-gray-200 rounded-full px-3 py-1.5 focus:outline-none focus:border-primary cursor-pointer hidden" id="filtroNivelSelect">
+            <option value="">Todos os níveis</option>
+            <option value="iniciante">Iniciante</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="avancado">Avançado</option>
+          </select>
+          <button onclick="abrirModalEdicao(null)" class="flex items-center gap-1.5 bg-primary text-white px-4 py-1.5 rounded-full text-[12px] font-semibold hover:bg-primary/90 transition-all">
+            <span class="material-symbols-outlined text-[14px]">add</span>
+            <span id="btnAddLabel">Novo Aluno</span>
+          </button>
+        </div>
+      </div>
+      <div id="listaUsuarios" class="space-y-2"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Mobile Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+</nav>
+
+<!-- MODAL EDITAR ALUNO/INSTRUTOR -->
+<div id="overlay" class="fixed inset-0 z-[100] bg-black/40 hidden items-center justify-center p-4">
+  <div class="modal-pop bg-white rounded-2xl shadow-2xl w-full max-w-[540px] max-h-[90vh] overflow-y-auto">
+    <div class="bg-gradient-to-r from-[#1a3020] to-[#44664a] px-6 py-4 flex justify-between items-center sticky top-0 z-10 rounded-t-2xl">
+      <h3 class="text-white font-bold text-[16px]" id="modalTitulo">Editar Usuário</h3>
+      <button onclick="fecharModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+    <div class="p-6 space-y-4" id="modalBody"></div>
+    <div class="px-6 pb-6 flex justify-between items-center">
+      <button id="btnExcluir" onclick="excluirUsuario()" class="flex items-center gap-2 text-[12px] text-red-500 hover:text-red-700 font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[16px]">delete</span> Excluir
+      </button>
+      <div class="flex gap-3">
+        <button onclick="fecharModal()" class="px-5 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-semibold text-[13px]">Cancelar</button>
+        <button onclick="salvarEdicao()" id="btnSalvarEd" class="px-8 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] hover:bg-primary/90 shadow-md shadow-primary/20 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[15px]">save</span> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium opacity-0 translate-y-4 pointer-events-none min-w-[220px] justify-center transition-all duration-300">
+  <span class="material-symbols-outlined text-[18px]" id="toastIcon">check_circle</span>
+  <span id="toastMsg">Salvo!</span>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB={apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"};
+const app=initializeApp(FB); const auth=getAuth(app); const db=getFirestore(app);
+
+let ALUNOS=[], INSTRUTORES=[], TAB='alunos', editandoId=null, editandoCol='students';
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href='index.html'; return; }
+  await Promise.all([carregarAlunos(), carregarInstrutores()]);
+  renderLista();
+});
+
+window.fazerLogout = async()=>{ await signOut(auth); window.location.href='index.html'; };
+
+async function carregarAlunos() {
+  const snap = await getDocs(collection(db,'students'));
+  ALUNOS = snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById('kpiTotal').textContent   = ALUNOS.length;
+  document.getElementById('kpiAtivos').textContent  = ALUNOS.filter(a=>a.ativo!==false).length;
+  document.getElementById('kpiInativos').textContent= ALUNOS.filter(a=>a.ativo===false).length;
+}
+
+async function carregarInstrutores() {
+  try {
+    const snap = await getDocs(collection(db,'instrutores'));
+    INSTRUTORES = snap.docs.map(d=>({id:d.id,...d.data()}));
+  } catch(e) { INSTRUTORES=[]; }
+}
+
+window.setTab = function(tab) {
+  TAB = tab;
+  document.getElementById('tabAlunos').className      = tab==='alunos'     ? 'tab-active px-5 py-2 rounded-full text-[12px] font-semibold transition-all' : 'px-5 py-2 rounded-full text-[12px] font-semibold text-gray-500 hover:bg-gray-50 transition-all';
+  document.getElementById('tabInstrutores').className = tab==='instrutores' ? 'tab-active px-5 py-2 rounded-full text-[12px] font-semibold transition-all' : 'px-5 py-2 rounded-full text-[12px] font-semibold text-gray-500 hover:bg-gray-50 transition-all';
+  document.getElementById('listaTitulo').textContent  = tab==='alunos' ? 'Todos os Alunos' : 'Todos os Instrutores';
+  document.getElementById('btnAddLabel').textContent  = tab==='alunos' ? 'Novo Aluno' : 'Novo Instrutor';
+  renderLista();
+};
+
+window.filtrar = function() { renderLista(); };
+
+function renderLista() {
+  const el     = document.getElementById('listaUsuarios');
+  const search = (document.getElementById('searchInput')?.value||'').toLowerCase();
+  const nivel  = document.getElementById('filtroNivel')?.value||'';
+  const lista  = TAB==='alunos' ? ALUNOS : INSTRUTORES;
+
+  let filtrada = lista.filter(u =>
+    (!search || (u.nome||'').toLowerCase().includes(search) || (u.email||'').toLowerCase().includes(search)) &&
+    (!nivel  || (u.nivel||'').toLowerCase()===nivel)
+  );
+
+  document.getElementById('listaContagem').textContent = `${filtrada.length} ${TAB==='alunos'?'aluno(s)':'instrutor(es)'}`;
+
+  if (!filtrada.length) {
+    el.innerHTML = `<div class="text-center py-10">
+      <span class="material-symbols-outlined text-[48px] text-gray-200" style="font-variation-settings:'FILL' 1;">${TAB==='alunos'?'group':'badge'}</span>
+      <p class="text-[14px] text-gray-400 mt-3">Nenhum ${TAB==='alunos'?'aluno':'instrutor'} encontrado.</p>
+      <button onclick="abrirModalEdicao(null)" class="mt-3 text-[13px] text-primary font-semibold hover:underline">+ Cadastrar agora</button>
+    </div>`;
+    return;
+  }
+
+  const nivelCls = { iniciante:'bg-blue-50 text-blue-700', intermediario:'bg-amber-50 text-amber-700', avancado:'bg-green-50 text-green-700' };
+
+  el.innerHTML = filtrada.map(u => `
+    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl hover:bg-primary/5 transition-colors group">
+      <!-- Avatar -->
+      <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-sm flex-shrink-0 bg-primary/10 flex items-center justify-center text-primary font-bold text-[15px]">
+        ${u.fotoURL ? `<img src="${u.fotoURL}" class="w-full h-full object-cover"/>` : (u.nome||'?').charAt(0).toUpperCase()}
+      </div>
+      <!-- Info -->
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <p class="text-[14px] font-semibold text-on-surface">${u.nome||'—'}</p>
+          ${u.nivel ? `<span class="nivel-badge ${nivelCls[(u.nivel||'').toLowerCase()]||'bg-gray-100 text-gray-500'}">${u.nivel}</span>` : ''}
+          ${u.especialidade ? `<span class="nivel-badge bg-primary/10 text-primary">${u.especialidade}</span>` : ''}
+          ${u.ativo===false ? `<span class="nivel-badge bg-gray-100 text-gray-400">Inativo</span>` : ''}
+        </div>
+        <p class="text-[12px] text-gray-400 mt-0.5">${u.email||'—'} · ${u.telefone||'—'}</p>
+        ${TAB==='alunos' && u.planoLabel ? `<p class="text-[11px] text-primary font-semibold mt-0.5">📋 ${u.planoLabel}</p>` : ''}
+        ${TAB==='instrutores' && u.cref ? `<p class="text-[11px] text-gray-400 mt-0.5">CREF: ${u.cref}</p>` : ''}
+      </div>
+      <!-- Ações -->
+      <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+        <button onclick="toggleAtivo('${u.id}')" title="${u.ativo===false?'Ativar':'Desativar'}"
+          class="w-8 h-8 rounded-lg ${u.ativo===false?'bg-green-100 text-green-600':'bg-gray-100 text-gray-500'} flex items-center justify-center hover:scale-110 transition-all">
+          <span class="material-symbols-outlined text-[15px]">${u.ativo===false?'person_add':'person_off'}</span>
+        </button>
+        <button onclick="abrirModalEdicao('${u.id}')"
+          class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+          <span class="material-symbols-outlined text-[15px]">edit</span>
+        </button>
+        <button onclick="excluirDireto('${u.id}')"
+          class="w-8 h-8 rounded-lg bg-red-50 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+          <span class="material-symbols-outlined text-[15px]">delete</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Modal Edição ──
+window.abrirModalEdicao = function(id) {
+  editandoId  = id;
+  editandoCol = TAB==='alunos' ? 'students' : 'instrutores';
+  const lista = TAB==='alunos' ? ALUNOS : INSTRUTORES;
+  const u     = id ? lista.find(x=>x.id===id) : null;
+  const novo  = !u;
+
+  document.getElementById('modalTitulo').textContent = novo ? (TAB==='alunos'?'Novo Aluno':'Novo Instrutor') : 'Editar '+u.nome;
+  document.getElementById('btnExcluir').classList.toggle('hidden', novo);
+
+  if (TAB==='alunos') {
+    document.getElementById('modalBody').innerHTML = `
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-2"><label class="lbl">Nome Completo *</label><input id="edNome" class="inp" value="${u?.nome||''}" placeholder="Nome da aluna"/></div>
+        <div><label class="lbl">Telefone</label><input id="edTel" class="inp" value="${u?.telefone||''}" placeholder="(11) 99999-9999"/></div>
+        <div><label class="lbl">E-mail</label><input id="edEmail" class="inp" type="email" value="${u?.email||''}" placeholder="email@email.com"/></div>
+        <div><label class="lbl">CPF</label><input id="edCpf" class="inp" value="${u?.cpf||''}" placeholder="000.000.000-00"/></div>
+        <div><label class="lbl">Data de Nascimento</label><input id="edNasc" class="inp" type="date" value="${u?.dataNascimento||''}"/></div>
+        <div><label class="lbl">Data de Início</label><input id="edInicio" class="inp" type="date" value="${u?.dataInicio||''}"/></div>
+        <div><label class="lbl">Nível</label>
+          <select id="edNivel" class="inp cursor-pointer">
+            <option value="iniciante" ${u?.nivel==='iniciante'?'selected':''}>Iniciante</option>
+            <option value="intermediario" ${u?.nivel==='intermediario'?'selected':''}>Intermediário</option>
+            <option value="avancado" ${u?.nivel==='avancado'?'selected':''}>Avançado</option>
+          </select>
+        </div>
+        <div><label class="lbl">Frequência</label>
+          <select id="edFreq" class="inp cursor-pointer">
+            <option value="2x" ${u?.frequencia==='2x'?'selected':''}>2x por semana</option>
+            <option value="3x" ${u?.frequencia==='3x'?'selected':''}>3x por semana</option>
+            <option value="4x" ${u?.frequencia==='4x'?'selected':''}>4x por semana</option>
+            <option value="5x" ${u?.frequencia==='5x'?'selected':''}>5x por semana</option>
+          </select>
+        </div>
+        <div><label class="lbl">Plano Atual</label><input id="edPlano" class="inp" value="${u?.planoLabel||''}" placeholder="Ex: Mensal 3x/semana"/></div>
+        <div><label class="lbl">Cidade</label><input id="edCidade" class="inp" value="${u?.cidade||''}" placeholder="Sua cidade"/></div>
+        <div class="col-span-2"><label class="lbl">Endereço</label><input id="edEnd" class="inp" value="${u?.endereco||''}" placeholder="Rua, número, bairro"/></div>
+        <div class="col-span-2"><label class="lbl">Objetivo</label><textarea id="edObj" class="inp resize-none" rows="2" placeholder="Objetivo principal...">${u?.objetivo||''}</textarea></div>
+        <div class="col-span-2"><label class="lbl">Observações Clínicas</label><textarea id="edObs" class="inp resize-none" rows="2" placeholder="Restrições, condições de saúde...">${u?.observacoes||''}</textarea></div>
+        <div class="col-span-2 flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          <input type="checkbox" id="edAtivo" ${u?.ativo!==false?'checked':''} class="accent-primary w-4 h-4"/>
+          <label for="edAtivo" class="text-[13px] font-semibold cursor-pointer">Aluno ativo</label>
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('modalBody').innerHTML = `
+      <div class="grid grid-cols-2 gap-4">
+        <div class="col-span-2"><label class="lbl">Nome Completo *</label><input id="edNome" class="inp" value="${u?.nome||''}" placeholder="Nome do instrutor"/></div>
+        <div><label class="lbl">Telefone</label><input id="edTel" class="inp" value="${u?.telefone||''}" placeholder="(11) 99999-9999"/></div>
+        <div><label class="lbl">E-mail</label><input id="edEmail" class="inp" type="email" value="${u?.email||''}" placeholder="email@email.com"/></div>
+        <div><label class="lbl">CREF</label><input id="edCref" class="inp" value="${u?.cref||''}" placeholder="000000-G/SP"/></div>
+        <div><label class="lbl">CPF</label><input id="edCpf" class="inp" value="${u?.cpf||''}" placeholder="000.000.000-00"/></div>
+        <div class="col-span-2"><label class="lbl">Especialidade</label><input id="edEsp" class="inp" value="${u?.especialidade||''}" placeholder="Ex: Pilates Clínico, Reformer..."/></div>
+        <div><label class="lbl">Data de Admissão</label><input id="edAdmissao" class="inp" type="date" value="${u?.admissao||''}"/></div>
+        <div><label class="lbl">Carga Horária</label><input id="edCarga" class="inp" value="${u?.cargaHoraria||''}" placeholder="Ex: 20h/semana"/></div>
+        <div class="col-span-2"><label class="lbl">Observações</label><textarea id="edObs" class="inp resize-none" rows="2" placeholder="Informações adicionais...">${u?.observacoes||''}</textarea></div>
+        <div class="col-span-2 flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          <input type="checkbox" id="edAtivo" ${u?.ativo!==false?'checked':''} class="accent-primary w-4 h-4"/>
+          <label for="edAtivo" class="text-[13px] font-semibold cursor-pointer">Instrutor ativo</label>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('overlay').classList.add('flex');
+};
+
+window.fecharModal = function() {
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('overlay').classList.remove('flex');
+  editandoId=null;
+};
+
+window.salvarEdicao = async function() {
+  const nome = document.getElementById('edNome')?.value?.trim();
+  if (!nome) { toast('Nome é obrigatório!','warning'); return; }
+
+  let payload = { nome, ativo: document.getElementById('edAtivo')?.checked !== false };
+
+  if (TAB==='alunos') {
+    payload = { ...payload,
+      telefone:       document.getElementById('edTel')?.value||'',
+      email:          document.getElementById('edEmail')?.value||'',
+      cpf:            document.getElementById('edCpf')?.value||'',
+      dataNascimento: document.getElementById('edNasc')?.value||'',
+      dataInicio:     document.getElementById('edInicio')?.value||'',
+      nivel:          document.getElementById('edNivel')?.value||'iniciante',
+      frequencia:     document.getElementById('edFreq')?.value||'',
+      planoLabel:     document.getElementById('edPlano')?.value||'',
+      cidade:         document.getElementById('edCidade')?.value||'',
+      endereco:       document.getElementById('edEnd')?.value||'',
+      objetivo:       document.getElementById('edObj')?.value||'',
+      observacoes:    document.getElementById('edObs')?.value||'',
+    };
+  } else {
+    payload = { ...payload,
+      telefone:     document.getElementById('edTel')?.value||'',
+      email:        document.getElementById('edEmail')?.value||'',
+      cref:         document.getElementById('edCref')?.value||'',
+      cpf:          document.getElementById('edCpf')?.value||'',
+      especialidade:document.getElementById('edEsp')?.value||'',
+      admissao:     document.getElementById('edAdmissao')?.value||'',
+      cargaHoraria: document.getElementById('edCarga')?.value||'',
+      observacoes:  document.getElementById('edObs')?.value||'',
+    };
+  }
+
+  const btn = document.getElementById('btnSalvarEd');
+  btn.disabled=true; btn.textContent='Salvando...';
+
+  try {
+    if (editandoId) {
+      await updateDoc(doc(db, editandoCol, editandoId), payload);
+      const lista = TAB==='alunos'?ALUNOS:INSTRUTORES;
+      const idx   = lista.findIndex(x=>x.id===editandoId);
+      if (idx>=0) lista[idx]={...lista[idx],...payload};
+    } else {
+      payload.createdAt = serverTimestamp();
+      const ref = await addDoc(collection(db, editandoCol), payload);
+      const lista = TAB==='alunos'?ALUNOS:INSTRUTORES;
+      lista.push({id:ref.id,...payload});
+    }
+
+    if (TAB==='alunos') {
+      document.getElementById('kpiTotal').textContent   = ALUNOS.length;
+      document.getElementById('kpiAtivos').textContent  = ALUNOS.filter(a=>a.ativo!==false).length;
+      document.getElementById('kpiInativos').textContent= ALUNOS.filter(a=>a.ativo===false).length;
+    }
+
+    fecharModal();
+    renderLista();
+    toast('Salvo com sucesso! ✅','success');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+  finally { btn.disabled=false; btn.innerHTML='<span class="material-symbols-outlined text-[15px]">save</span> Salvar'; }
+};
+
+window.excluirUsuario = async function() {
+  if (!editandoId||!confirm('Excluir este usuário permanentemente?')) return;
+  try {
+    await deleteDoc(doc(db, editandoCol, editandoId));
+    if (TAB==='alunos') ALUNOS = ALUNOS.filter(x=>x.id!==editandoId);
+    else INSTRUTORES = INSTRUTORES.filter(x=>x.id!==editandoId);
+    fecharModal(); renderLista();
+    toast('Usuário excluído.','info');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+};
+
+window.excluirDireto = async function(id) {
+  editandoId  = id;
+  editandoCol = TAB==='alunos'?'students':'instrutores';
+  await excluirUsuario();
+};
+
+window.toggleAtivo = async function(id) {
+  const lista = TAB==='alunos'?ALUNOS:INSTRUTORES;
+  const u = lista.find(x=>x.id===id);
+  if (!u) return;
+  const novoAtivo = u.ativo===false;
+  try {
+    await updateDoc(doc(db, TAB==='alunos'?'students':'instrutores', id), { ativo: novoAtivo });
+    u.ativo = novoAtivo;
+    renderLista();
+    toast(novoAtivo?'Usuário ativado!':'Usuário desativado.', novoAtivo?'success':'info');
+  } catch(e) { toast('Erro: '+e.message,'warning'); }
+};
+
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)fecharModal();});
+
+function toast(msg,tipo='success'){
+  const el=document.getElementById('toast');
+  const bg=tipo==='success'?'bg-gray-900':tipo==='warning'?'bg-amber-600':'bg-blue-600';
+  el.className=`fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] ${bg} text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-[13px] font-medium min-w-[220px] justify-center transition-all duration-300`;
+  document.getElementById('toastIcon').textContent=tipo==='success'?'check_circle':'warning';
+  document.getElementById('toastMsg').textContent=msg;
+  el.style.opacity='1';el.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-50%) translateY(12px)';},3500);
+}
+</script>
+
+<style>
+  .lbl{display:block;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  .inp{width:100%;padding:10px 14px;background:#f9fafb;border:2px solid transparent;border-radius:12px;font-size:13px;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;}
+  .inp:focus{border-color:#44664a;}
+  select.inp{cursor:pointer;}
+</style>
+</body>
+</html>

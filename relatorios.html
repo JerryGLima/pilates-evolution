@@ -17,15 +17,30 @@
     .card{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 4px 24px -4px rgba(0,0,0,0.05);}
 
     /* ── PDF PREVIEW ── */
+    /* ── Container PDF isolado ── */
+    #pdfWrapper{
+      position:relative;
+      background:#f0f0f0;
+      padding:0;
+      overflow:hidden;
+    }
     #pdfPreview{
-      font-family:'Poppins',sans-serif;background:#fff;
-      width:794px;padding:52px 56px 64px 56px;color:#1b1b1c;
+      font-family:'Poppins',sans-serif;
+      background:#fff;
+      width:794px;
+      /* 1cm = 37.8px → usamos 38px de margem em todos os lados */
+      padding:38px 38px 120px 38px;
+      color:#1b1b1c;
       box-sizing:border-box;
+      position:relative;
+      z-index:1;
+      margin:0 auto;
+      isolation:isolate;
     }
     /* Evitar corte em quebras de página */
     .pdf-no-break{page-break-inside:avoid;break-inside:avoid;}
     .pdf-break-before{page-break-before:always;break-before:page;}
-    .ph{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:2px solid #44664a;margin-bottom:28px;}
+    .ph{display:flex;justify-content:center;align-items:flex-start;padding-bottom:24px;border-bottom:2px solid #44664a;margin-bottom:28px;position:relative;}
     .ph h1{font-size:20px;font-weight:700;color:#44664a;}
     .ph p{font-size:10px;color:#727971;margin-top:2px;}
     .pbadge{background:#44664a;color:#fff;padding:5px 14px;border-radius:999px;font-size:10px;font-weight:600;}
@@ -176,15 +191,23 @@
 
         <!-- PDF Content -->
         <div id="previewWrapper" class="hidden overflow-x-auto rounded-2xl shadow-xl border border-gray-100">
-          <div id="pdfPreview">
+          <div id="pdfWrapper">
+        <div id="pdfPreview">
 
             <!-- HEADER -->
             <div class="ph pdf-no-break">
-              <div>
-                <h1>🌿 Pilates Evolution</h1>
-                <p>Sistema Premium de Gestão Wellness · Estúdio Clínico</p>
+              <!-- Logo centralizada + título -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;">
+                <img id="pdf-logo" src="fotos/studio.png" alt="Logo"
+                     style="width:90px;height:90px;object-fit:contain;border-radius:16px;"
+                     onerror="this.style.display='none'"/>
+                <div>
+                  <h1 style="font-size:22px;font-weight:800;color:#1a3020;letter-spacing:-0.5px;margin:0;">AVALIAÇÃO MENSAL</h1>
+                  <p style="font-size:11px;color:#727971;margin:2px 0 0;letter-spacing:1px;text-transform:uppercase;">Ficha de Evolução do Aluno</p>
+                </div>
               </div>
-              <div style="text-align:right;">
+              <!-- Badge + data (canto direito) -->
+              <div style="position:absolute;top:0;right:0;text-align:right;">
                 <div class="pbadge">RELATÓRIO OFICIAL</div>
                 <p style="font-size:10px;color:#727971;margin-top:8px;" id="pdf-data-gerado"></p>
               </div>
@@ -232,10 +255,16 @@
             <div class="psec pdf-no-break">Evolução do Índice Geral</div>
             <canvas id="pdfChart" height="90" style="width:100%;max-height:110px;"></canvas>
 
-            <!-- Observações -->
-            <div id="pdf-obs-section" style="display:none;">
+            <!-- Observações Instrutora -->
+            <div id="pdf-obs-section" style="display:none;" class="pdf-no-break">
               <div class="psec pdf-no-break">Observações da Instrutora</div>
-              <div class="pobs" id="pdf-obs-texto"></div>
+              <div class="pobs" id="pdf-obs-texto" style="line-height:1.8;font-size:11px;"></div>
+            </div>
+
+            <!-- Observações por variável -->
+            <div id="pdf-obs-var-section" style="display:none;" class="pdf-no-break">
+              <div class="psec pdf-no-break">Observações por Variável</div>
+              <div id="pdf-obs-var-texto" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;"></div>
             </div>
 
             <!-- Plano de ação -->
@@ -265,6 +294,7 @@
             </div>
 
           </div><!-- end pdfPreview -->
+          </div><!-- end pdfWrapper -->
         </div>
       </div>
 
@@ -573,6 +603,32 @@ function renderPreview() {
     }
   });
 
+  // ── Observações por variável (objeto {postura:'...', ...}) ──
+  const obsVarSec = document.getElementById('pdf-obs-var-section');
+  const obsVarEl  = document.getElementById('pdf-obs-var-texto');
+  const varLabels = {
+    postura:'Postura', equilibrio:'Equilíbrio', flexibilidade:'Flexibilidade',
+    forca:'Força', core:'Core / Estabilidade', mobilidade:'Mobilidade',
+    controle:'Controle Corporal', respiracao:'Respiração'
+  };
+  if (a.observacoes && typeof a.observacoes === 'object') {
+    const varObs = Object.entries(a.observacoes)
+      .filter(([k,v]) => v && v.trim())
+      .map(([k,v]) => `
+        <div style="padding:8px 10px;background:#f8f9f8;border-radius:8px;border-left:3px solid #44664a;">
+          <p style="font-size:9px;font-weight:700;color:#44664a;margin-bottom:3px;text-transform:uppercase;">${varLabels[k]||k}</p>
+          <p style="font-size:10px;color:#374151;line-height:1.5;">${v}</p>
+        </div>`);
+    if (varObs.length > 0) {
+      obsVarSec.style.display = 'block';
+      obsVarEl.innerHTML = varObs.join('');
+    } else {
+      obsVarSec.style.display = 'none';
+    }
+  } else {
+    obsVarSec.style.display = 'none';
+  }
+
   // Observações da instrutora
   const obsSection = document.getElementById('pdf-obs-section');
   const obsTexto   = document.getElementById('pdf-obs-texto');
@@ -589,11 +645,31 @@ function renderPreview() {
   if (obsPartes.length > 0) {
     obsSection.style.display = 'block';
     obsTexto.innerHTML = obsPartes.join('');
-  } else if (a.observacoes && typeof a.observacoes === 'string' && a.observacoes.trim()) {
-    obsSection.style.display = 'block';
-    obsTexto.textContent = a.observacoes;
+  } else if (a.observacoes) {
+    // observacoes pode ser objeto {postura:'...', equilibrio:'...'} ou string
+    if (typeof a.observacoes === 'string' && a.observacoes.trim()) {
+      obsSection.style.display = 'block';
+      obsTexto.textContent = a.observacoes;
+    } else if (typeof a.observacoes === 'object') {
+      const varLabels = {
+        postura:'Postura', equilibrio:'Equilíbrio', flexibilidade:'Flexibilidade',
+        forca:'Força', core:'Core / Estabilidade', mobilidade:'Mobilidade',
+        controle:'Controle Corporal', respiracao:'Respiração'
+      };
+      const partes = Object.entries(a.observacoes)
+        .filter(([k,v]) => v && v.trim())
+        .map(([k,v]) => `<div style="margin-bottom:5px;"><strong style="color:#44664a;">${varLabels[k]||k}:</strong> ${v}</div>`);
+      if (partes.length > 0) {
+        obsSection.style.display = 'block';
+        obsTexto.innerHTML = (obsPartes.length > 0 ? '<hr style="border:none;border-top:1px solid #e5e7eb;margin:8px 0;"/>' : '') + partes.join('');
+      } else {
+        obsSection.style.display = obsPartes.length > 0 ? 'block' : 'none';
+      }
+    } else {
+      obsSection.style.display = obsPartes.length > 0 ? 'block' : 'none';
+    }
   } else {
-    obsSection.style.display = 'none';
+    obsSection.style.display = obsPartes.length > 0 ? 'block' : 'none';
   }
 
   // Meta principal → plano de ação (separado de orientações)
@@ -691,16 +767,37 @@ window.gerarPDF = async function() {
     const { jsPDF } = window.jspdf;
     const preview   = document.getElementById('pdfPreview');
 
+    // Rola para o topo para garantir captura correta
+    window.scrollTo(0, 0);
+    preview.scrollIntoView({ block: 'start' });
+
     const canvas = await html2canvas(preview, {
       scale: 2,
       useCORS: true,
       backgroundColor: '#ffffff',
       logging: false,
+      width: 794,
       windowWidth: 794,
       scrollX: 0,
-      scrollY: 0,
+      scrollY: -window.scrollY,
       allowTaint: true,
-      removeContainer: true,
+      removeContainer: false,
+      ignoreElements: (el) => {
+        // Ignorar nav mobile, header, sidebar, toast
+        const id = el.id || '';
+        const tag = el.tagName || '';
+        const cls = (el.className || '').toString();
+        return (
+          tag === 'NAV' ||
+          tag === 'HEADER' ||
+          tag === 'ASIDE' ||
+          id === 'toast' ||
+          id === 'loadingState' ||
+          cls.includes('md:hidden fixed bottom') ||
+          cls.includes('sticky top-0') ||
+          cls.includes('fixed left-0')
+        );
+      }
     });
 
     const imgData  = canvas.toDataURL('image/jpeg', 0.95);

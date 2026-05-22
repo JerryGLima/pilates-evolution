@@ -542,61 +542,20 @@ window._salvarNoFirebase = async function() {
   btn.innerHTML = '<span class="loader"></span><span class="ml-2">Salvando...</span>';
 
   try {
-    // 1. Foto — upload com timeout de 15s para não travar
+    // 1. Foto — tenta upload mas não bloqueia se falhar (CORS em localhost)
     let fotoURL = '';
     const photoFile = document.getElementById('photoInput').files[0];
     if (photoFile) {
-      btn.innerHTML = '<span class="loader"></span><span class="ml-2">Enviando foto...</span>';
-      console.log('📸 Iniciando upload da foto...', photoFile.name, photoFile.size);
-
-      // Função com timeout para não travar infinitamente
-      const uploadComTimeout = (file, timeoutMs = 15000) => {
-        return new Promise(async (resolve) => {
-          const timer = setTimeout(() => {
-            console.warn('⏱️ Upload da foto demorou demais — continuando sem foto');
-            resolve('');
-          }, timeoutMs);
-
-          try {
-            // Redimensionar/comprimir imagem antes do upload
-            const base64 = await new Promise((res, rej) => {
-              const reader = new FileReader();
-              reader.onload = e => res(e.target.result);
-              reader.onerror = rej;
-              reader.readAsDataURL(file);
-            });
-
-            // Comprimir via canvas
-            const img = new Image();
-            img.src = base64;
-            await new Promise(res => { img.onload = res; });
-
-            const canvas = document.createElement('canvas');
-            const MAX = 400; // max 400px
-            const ratio = Math.min(MAX/img.width, MAX/img.height, 1);
-            canvas.width  = img.width * ratio;
-            canvas.height = img.height * ratio;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            // Converter para Blob
-            const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.75));
-
-            const storageRef = ref(storage, `students/${Date.now()}.jpg`);
-            const snap = await uploadBytes(storageRef, blob);
-            const url  = await getDownloadURL(snap.ref);
-            clearTimeout(timer);
-            console.log('✅ Foto salva:', url);
-            resolve(url);
-          } catch (err) {
-            clearTimeout(timer);
-            console.warn('⚠️ Erro no upload da foto:', err.message);
-            resolve('');
-          }
-        });
-      };
-
-      fotoURL = await uploadComTimeout(photoFile, 20000);
-      btn.innerHTML = '<span class="loader"></span><span class="ml-2">Salvando aluno...</span>';
+      try {
+        const storageRef = ref(storage, `students/${Date.now()}_${photoFile.name}`);
+        const snap = await uploadBytes(storageRef, photoFile);
+        fotoURL = await getDownloadURL(snap.ref);
+        console.log('✅ Foto salva:', fotoURL);
+      } catch (fotoErr) {
+        // CORS em localhost — ignora e salva sem foto
+        console.warn('⚠️ Foto não enviada (normal em localhost):', fotoErr.message);
+        fotoURL = '';
+      }
     }
 
     // 2. Coletar dados do formulário

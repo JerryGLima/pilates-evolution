@@ -24,7 +24,12 @@
   </script>
   <style>
     body { font-family: 'Poppins', sans-serif; }
-    .studio-bg { background: linear-gradient(135deg, #44664a 0%, #2d4e33 50%, #1a3020 100%); }
+    /* Atualizado para usar a imagem de fundo com um overlay elegante nas cores da marca */
+    .studio-bg { 
+      background-image: linear-gradient(135deg, rgba(68, 102, 74, 0.85) 0%, rgba(45, 78, 51, 0.90) 50%, rgba(26, 48, 32, 0.95) 100%), url('studio.png');
+      background-size: cover;
+      background-position: center;
+    }
     .glass-card { background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); box-shadow: 0 32px 64px rgba(0,0,0,0.15); }
   </style>
 </head>
@@ -32,26 +37,26 @@
 
   <!-- Left Panel -->
   <div class="hidden md:flex md:w-1/2 studio-bg flex-col items-center justify-center p-12 relative overflow-hidden">
-    <div class="absolute w-96 h-96 rounded-full bg-white/5 -top-20 -left-20"></div>
-    <div class="absolute w-64 h-64 rounded-full bg-white/5 bottom-20 -right-16"></div>
+    <div class="absolute w-96 h-96 rounded-full bg-white/5 -top-20 -left-20 backdrop-blur-sm"></div>
+    <div class="absolute w-64 h-64 rounded-full bg-white/5 bottom-20 -right-16 backdrop-blur-sm"></div>
     <div class="relative z-10 text-center text-white space-y-6 max-w-sm">
-      <div class="w-24 h-24 mx-auto rounded-2xl bg-white/20 flex items-center justify-center shadow-2xl">
+      <div class="w-24 h-24 mx-auto rounded-2xl bg-white/20 flex items-center justify-center shadow-2xl backdrop-blur-md">
         <span class="material-symbols-outlined text-[52px] text-white" style="font-variation-settings:'FILL' 1;">self_improvement</span>
       </div>
       <div>
-        <h1 class="text-[36px] font-bold tracking-tight leading-tight">Pilates Evolution</h1>
-        <p class="text-white/70 text-[15px] mt-2">Sistema Premium de Gestão de Alunos</p>
+        <h1 class="text-[36px] font-bold tracking-tight leading-tight drop-shadow-md">Pilates Evolution</h1>
+        <p class="text-white/80 text-[15px] mt-2 drop-shadow">Sistema Premium de Gestão de Alunos</p>
       </div>
       <div class="space-y-3 text-left">
-        <div class="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
           <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">analytics</span>
           <span class="text-[14px]">Acompanhe a evolução de cada aluna</span>
         </div>
-        <div class="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
           <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">calendar_month</span>
           <span class="text-[14px]">Agendamento inteligente de aulas</span>
         </div>
-        <div class="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/10">
           <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">picture_as_pdf</span>
           <span class="text-[14px]">Relatórios PDF automáticos</span>
         </div>
@@ -70,8 +75,12 @@
         <h1 class="text-[28px] font-bold text-primary">Pilates Evolution</h1>
       </div>
 
-      <div>
-        <h2 class="text-[28px] font-bold text-on-surface">Bem-vinda de volta 👋</h2>
+      <div class="text-center">
+        <!-- Logo Adicionada Aqui -->
+        <img src="fotos/logo2.png" alt="Logo Nathália Ervelyn Studio Pilates" class="h-16 md:h-20 w-auto mx-auto mb-6 object-contain" />
+        
+        <!-- Texto Alterado e Centralizado -->
+        <h2 class="text-[28px] font-bold text-on-surface">Bem-vinda de volta</h2>
         <p class="text-on-surface-variant text-[15px] mt-1">Entre com sua conta para continuar.</p>
       </div>
 

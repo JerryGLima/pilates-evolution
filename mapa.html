@@ -25,30 +25,32 @@
     body { font-family: 'Poppins', sans-serif; background-color: #F8F6F2; }
     .card { background:#fff; border-radius:20px; border:1px solid rgba(0,0,0,0.04); box-shadow:0 4px 24px -4px rgba(0,0,0,0.05); }
 
-    /* Studio map SVG styles */
-    .equipment-slot {
-      cursor: pointer;
-      transition: all 0.2s;
+    .equipment-slot { cursor:pointer; transition:all 0.2s; }
+    .equipment-slot:hover { filter: brightness(0.93); }
+    .equipment-slot.selected rect,
+    .equipment-slot.selected ellipse { stroke:#44664a !important; stroke-width:3 !important; }
+
+    /* pulse para equipamentos em uso */
+    @keyframes pulse-dot { 0%,100%{r:7} 50%{r:9} }
+    .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+    .modal-overlay { backdrop-filter:blur(4px); }
+    .modal-card { animation:slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+    @keyframes slideUp {
+      from{opacity:0;transform:translateY(30px) scale(0.97)}
+      to{opacity:1;transform:translateY(0) scale(1)}
     }
-    .equipment-slot:hover rect, .equipment-slot:hover ellipse {
-      filter: brightness(0.9);
-    }
-    .equipment-slot.active rect { stroke: #44664a; stroke-width: 2.5; }
-    .tooltip-map {
-      position: absolute; background: white; border: 1px solid #e5e7eb;
-      border-radius: 12px; padding: 10px 14px; font-size: 12px; font-family: 'Poppins', sans-serif;
-      pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-      z-index: 100; min-width: 160px; transition: opacity 0.15s;
-    }
-    .status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
-    .status-available { background: #22c55e; }
-    .status-occupied { background: #f59e0b; }
-    .status-maintenance { background: #ef4444; }
+    .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
+      z-index:9999; padding:12px 20px; border-radius:14px; font-size:13px; font-weight:600;
+      box-shadow:0 8px 24px rgba(0,0,0,0.15); font-family:'Poppins',sans-serif;
+      transition:opacity 0.4s,transform 0.4s; white-space:nowrap; }
+    .skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);
+      background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:12px;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
   </style>
 </head>
 <body class="text-on-surface min-h-screen flex">
 
-<!-- Sidebar -->
 <!-- SIDEBAR -->
 <aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
   <div class="flex items-center gap-3 mb-8">
@@ -60,23 +62,23 @@
     </div>
   </div>
   <nav class="flex-1 space-y-0.5">
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]" >fitness_center</span><span>Treinos</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]">grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]">trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="treinos.html"><span class="material-symbols-outlined text-[19px]">fitness_center</span><span>Treinos</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]">assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]">calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]">payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]">manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]">person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]">badge</span><span>Instrutores</span></a>
     <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="mapa.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">map</span><span>Mapa do Estúdio</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]">analytics</span><span>Relatórios</span></a>
   </nav>
   <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
     <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
       <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
     </a>
-    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+    <button id="btnLogout" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
       <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
     </button>
   </div>
@@ -87,184 +89,203 @@
     <div class="md:hidden text-[16px] text-primary font-bold">Pilates Evolution</div>
     <h2 class="hidden md:block text-[16px] font-semibold text-on-surface">Mapa do Estúdio</h2>
     <div class="flex items-center gap-3">
-      <span id="clockEl" class="hidden md:flex items-center gap-1.5 text-[13px] text-gray-500 bg-white border border-gray-200 rounded-full px-3 py-1.5">
+      <span class="hidden md:flex items-center gap-1.5 text-[13px] text-gray-500 bg-white border border-gray-200 rounded-full px-3 py-1.5">
         <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
-        <span id="clockTime">09:30</span>
+        <span id="clockTime">--:--</span>
       </span>
-      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all"><span class="material-symbols-outlined text-[15px]">logout</span> Sair</button>
-      <img alt="Perfil" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" src="fotos/perfil.png" onerror="this.src='https://ui-avatars.com/api/?name=P&background=44664a&color=fff'"/>
+      <div class="flex items-center gap-1.5 text-[12px] text-green-600 bg-green-50 border border-green-200 rounded-full px-3 py-1.5">
+        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+        <span>Ao vivo</span>
+      </div>
+      <button id="btnLogoutHeader" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all">
+        <span class="material-symbols-outlined text-[15px]">logout</span> Sair
+      </button>
     </div>
   </header>
 
   <div class="px-6 md:px-10 py-8 max-w-[1200px] mx-auto pb-28 md:pb-10 space-y-6">
 
     <!-- Title + Legend -->
-    <div class="flex flex-wrap justify-between items-start gap-4 fade-in-up">
+    <div class="flex flex-wrap justify-between items-start gap-4">
       <div>
         <h2 class="text-[28px] font-bold tracking-tight">Mapa do Estúdio 🗺️</h2>
-        <p class="text-gray-500 text-[14px] mt-1">Visualize a ocupação em tempo real dos equipamentos.</p>
+        <p class="text-gray-500 text-[14px] mt-1">Clique em um equipamento para gerenciar sua ocupação.</p>
       </div>
-      <div class="flex flex-wrap gap-3">
+      <div class="flex flex-wrap gap-4 items-center">
         <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
-          <span class="status-dot status-available"></span> Disponível
+          <span class="w-3 h-3 rounded-full bg-green-500"></span> Disponível
         </span>
         <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
-          <span class="status-dot status-occupied"></span> Em uso
+          <span class="w-3 h-3 rounded-full bg-amber-500"></span> Em uso
         </span>
         <span class="flex items-center gap-2 text-[12px] font-medium text-gray-600">
-          <span class="status-dot status-maintenance"></span> Manutenção
+          <span class="w-3 h-3 rounded-full bg-red-500"></span> Manutenção
         </span>
       </div>
     </div>
 
-    <!-- Occupancy summary -->
-    <div class="grid grid-cols-3 gap-4 fade-in-up fade-in-up-delay-1">
+    <!-- KPIs -->
+    <div class="grid grid-cols-3 gap-4">
       <div class="card p-5 text-center">
-        <div class="text-[28px] font-bold text-green-600">5</div>
+        <div class="text-[28px] font-bold text-green-600" id="kpiDisponivel">—</div>
         <div class="text-[11px] text-gray-400 font-medium mt-1">Disponíveis</div>
       </div>
       <div class="card p-5 text-center">
-        <div class="text-[28px] font-bold text-amber-500">3</div>
+        <div class="text-[28px] font-bold text-amber-500" id="kpiEmUso">—</div>
         <div class="text-[11px] text-gray-400 font-medium mt-1">Em Uso</div>
       </div>
       <div class="card p-5 text-center">
-        <div class="text-[28px] font-bold text-red-500">1</div>
+        <div class="text-[28px] font-bold text-red-500" id="kpiManutencao">—</div>
         <div class="text-[11px] text-gray-400 font-medium mt-1">Manutenção</div>
       </div>
     </div>
 
-    <!-- Studio Map -->
-    <div class="card p-4 md:p-8 fade-in-up fade-in-up-delay-2 relative">
+    <!-- Map Card -->
+    <div class="card p-4 md:p-8 relative">
       <div class="mb-4 flex justify-between items-center">
         <h3 class="text-[15px] font-bold text-on-surface">Planta do Estúdio</h3>
         <div class="flex gap-2">
-          <button onclick="setView('map')" id="btnViewMap" class="text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold">Mapa</button>
-          <button onclick="setView('list')" id="btnViewList" class="text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors">Lista</button>
+          <button onclick="setView('map')" id="btnViewMap"
+            class="text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold">Mapa</button>
+          <button onclick="setView('list')" id="btnViewList"
+            class="text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors">Lista</button>
         </div>
       </div>
 
-      <!-- Tooltip -->
-      <div id="mapTooltip" class="tooltip-map opacity-0 hidden" style="top:0;left:0;">
-        <div class="font-bold text-[13px] text-primary" id="ttName">—</div>
-        <div class="text-[11px] text-gray-400 mt-0.5" id="ttStatus">—</div>
-        <div class="text-[11px] text-gray-600 mt-1" id="ttUser">—</div>
-      </div>
+      <!-- skeleton -->
+      <div id="mapSkeleton" class="skeleton h-72 w-full"></div>
 
       <!-- MAP VIEW -->
-      <div id="mapView" class="overflow-x-auto">
-        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[700px] mx-auto" style="min-width:360px;">
-          <!-- Studio walls -->
-          <rect x="10" y="10" width="680" height="400" rx="16" fill="#f8f6f2" stroke="#e5e7eb" stroke-width="2"/>
-          <!-- Mirror wall label -->
-          <rect x="10" y="10" width="680" height="28" rx="16" fill="#44664a" opacity="0.08"/>
-          <text x="350" y="29" text-anchor="middle" font-size="10" fill="#44664a" font-family="Poppins" font-weight="700">ESPELHOS ↑ PAREDE FRONTAL</text>
+      <div id="mapView" class="overflow-x-auto hidden">
+        <svg id="studioSvg" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg"
+             class="w-full max-w-[720px] mx-auto" style="min-width:340px;">
 
-          <!-- Floor sections -->
-          <rect x="20" y="42" width="330" height="180" rx="8" fill="#f0fdf4" opacity="0.6"/>
-          <text x="185" y="62" text-anchor="middle" font-size="9" fill="#44664a" font-family="Poppins" font-weight="600">ZONA REFORMER</text>
+          <!-- Walls -->
+          <rect x="8" y="8" width="704" height="424" rx="18" fill="#f8f6f2" stroke="#e5e7eb" stroke-width="2"/>
 
-          <rect x="360" y="42" width="320" height="180" rx="8" fill="#fff8f0" opacity="0.6"/>
-          <text x="520" y="62" text-anchor="middle" font-size="9" fill="#92400e" font-family="Poppins" font-weight="600">ZONA CADILLAC & BARREL</text>
+          <!-- Mirror wall -->
+          <rect x="8" y="8" width="704" height="30" rx="18" fill="#44664a" opacity="0.1"/>
+          <text x="360" y="27" text-anchor="middle" font-size="10" fill="#44664a" font-family="Poppins" font-weight="700">▲ ESPELHOS — PAREDE FRONTAL</text>
 
-          <rect x="20" y="232" width="660" height="168" rx="8" fill="#f0f9ff" opacity="0.6"/>
-          <text x="350" y="252" text-anchor="middle" font-size="9" fill="#0369a1" font-family="Poppins" font-weight="600">ZONA SOLO & ACESSÓRIOS</text>
+          <!-- Zone: Reformer -->
+          <rect x="18" y="44" width="340" height="190" rx="10" fill="#f0fdf4" opacity="0.7"/>
+          <text x="188" y="63" text-anchor="middle" font-size="9" fill="#15803d" font-family="Poppins" font-weight="700">ZONA REFORMER</text>
 
-          <!-- REFORMERS (4x) -->
-          <g class="equipment-slot" onclick="selectEquip('reformer1')" id="eq-reformer1">
-            <rect x="30" y="72" width="72" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="66" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">REFORMER</text>
-            <text x="66" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#1</text>
-            <circle cx="66" cy="160" r="8" fill="#22c55e"/>
-            <text x="66" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          <!-- Zone: Cadillac & Barrel -->
+          <rect x="368" y="44" width="344" height="190" rx="10" fill="#fff8f0" opacity="0.7"/>
+          <text x="540" y="63" text-anchor="middle" font-size="9" fill="#92400e" font-family="Poppins" font-weight="700">ZONA CADILLAC &amp; BARREL</text>
+
+          <!-- Zone: Solo -->
+          <rect x="18" y="244" width="694" height="178" rx="10" fill="#eff6ff" opacity="0.7"/>
+          <text x="365" y="263" text-anchor="middle" font-size="9" fill="#1d4ed8" font-family="Poppins" font-weight="700">ZONA SOLO &amp; ACESSÓRIOS</text>
+
+          <!-- REFORMERS -->
+          <g class="equipment-slot" id="eq-reformer1" data-id="reformer1" onclick="handleEquipClick('reformer1')">
+            <rect x="26" y="72" width="74" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="63" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="63" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#1</text>
+            <circle id="dot-reformer1" cx="63" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-reformer1" x="63" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
-          <g class="equipment-slot" onclick="selectEquip('reformer2')" id="eq-reformer2">
-            <rect x="112" y="72" width="72" height="130" rx="8" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
-            <text x="148" y="100" text-anchor="middle" font-size="8" fill="#92400e" font-family="Poppins" font-weight="700">REFORMER</text>
-            <text x="148" y="113" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins">#2</text>
-            <circle cx="148" cy="160" r="8" fill="#f59e0b"/>
-            <text x="148" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">M.S</text>
+
+          <g class="equipment-slot" id="eq-reformer2" data-id="reformer2" onclick="handleEquipClick('reformer2')">
+            <rect x="108" y="72" width="74" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="145" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="145" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#2</text>
+            <circle id="dot-reformer2" cx="145" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-reformer2" x="145" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
-          <g class="equipment-slot" onclick="selectEquip('reformer3')" id="eq-reformer3">
-            <rect x="194" y="72" width="72" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="230" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">REFORMER</text>
-            <text x="230" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#3</text>
-            <circle cx="230" cy="160" r="8" fill="#22c55e"/>
-            <text x="230" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+
+          <g class="equipment-slot" id="eq-reformer3" data-id="reformer3" onclick="handleEquipClick('reformer3')">
+            <rect x="190" y="72" width="74" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="227" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="227" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#3</text>
+            <circle id="dot-reformer3" cx="227" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-reformer3" x="227" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
-          <g class="equipment-slot" onclick="selectEquip('reformer4')" id="eq-reformer4">
-            <rect x="276" y="72" width="72" height="130" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
-            <text x="312" y="100" text-anchor="middle" font-size="8" fill="#dc2626" font-family="Poppins" font-weight="700">REFORMER</text>
-            <text x="312" y="113" text-anchor="middle" font-size="7" fill="#dc2626" font-family="Poppins">#4</text>
-            <circle cx="312" cy="160" r="8" fill="#ef4444"/>
-            <text x="312" y="163" text-anchor="middle" font-size="6" fill="white" font-family="Poppins" font-weight="700">MAN</text>
+
+          <g class="equipment-slot" id="eq-reformer4" data-id="reformer4" onclick="handleEquipClick('reformer4')">
+            <rect x="272" y="72" width="74" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="309" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">REFORMER</text>
+            <text x="309" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#4</text>
+            <circle id="dot-reformer4" cx="309" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-reformer4" x="309" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
 
           <!-- CADILLAC -->
-          <g class="equipment-slot" onclick="selectEquip('cadillac1')" id="eq-cadillac1">
-            <rect x="370" y="72" width="100" height="130" rx="8" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
-            <text x="420" y="100" text-anchor="middle" font-size="8" fill="#92400e" font-family="Poppins" font-weight="700">CADILLAC</text>
-            <text x="420" y="113" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins">#1</text>
-            <circle cx="420" cy="160" r="8" fill="#f59e0b"/>
-            <text x="420" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">C.M</text>
+          <g class="equipment-slot" id="eq-cadillac1" data-id="cadillac1" onclick="handleEquipClick('cadillac1')">
+            <rect x="378" y="72" width="110" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="433" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">CADILLAC</text>
+            <text x="433" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#1</text>
+            <circle id="dot-cadillac1" cx="433" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-cadillac1" x="433" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
-          <g class="equipment-slot" onclick="selectEquip('cadillac2')" id="eq-cadillac2">
-            <rect x="480" y="72" width="100" height="130" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="530" y="100" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">CADILLAC</text>
-            <text x="530" y="113" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#2</text>
-            <circle cx="530" cy="160" r="8" fill="#22c55e"/>
-            <text x="530" y="163" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+
+          <g class="equipment-slot" id="eq-cadillac2" data-id="cadillac2" onclick="handleEquipClick('cadillac2')">
+            <rect x="498" y="72" width="110" height="150" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="553" y="100" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">CADILLAC</text>
+            <text x="553" y="114" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#2</text>
+            <circle id="dot-cadillac2" cx="553" cy="185" r="8" fill="#22c55e"/>
+            <text id="dotlabel-cadillac2" x="553" y="189" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
 
           <!-- BARREL -->
-          <g class="equipment-slot" onclick="selectEquip('barrel1')" id="eq-barrel1">
-            <rect x="590" y="80" width="80" height="115" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="630" y="108" text-anchor="middle" font-size="8" fill="#16a34a" font-family="Poppins" font-weight="700">BARREL</text>
-            <text x="630" y="120" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins">#1</text>
-            <circle cx="630" cy="158" r="8" fill="#22c55e"/>
-            <text x="630" y="161" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          <g class="equipment-slot" id="eq-barrel1" data-id="barrel1" onclick="handleEquipClick('barrel1')">
+            <rect x="618" y="78" width="82" height="138" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="659" y="108" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">BARREL</text>
+            <text x="659" y="122" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins">#1</text>
+            <circle id="dot-barrel1" cx="659" cy="183" r="8" fill="#22c55e"/>
+            <text id="dotlabel-barrel1" x="659" y="187" text-anchor="middle" font-size="7" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
 
           <!-- SOLO MATS -->
-          <g class="equipment-slot" onclick="selectEquip('mat1')" id="eq-mat1">
-            <rect x="30" y="265" width="90" height="50" rx="6" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
-            <text x="75" y="285" text-anchor="middle" font-size="7" fill="#92400e" font-family="Poppins" font-weight="700">SOLO MAT #1</text>
-            <text x="75" y="297" text-anchor="middle" font-size="6" fill="#92400e" font-family="Poppins">J. Costa</text>
-          </g>
-          <g class="equipment-slot" onclick="selectEquip('mat2')" id="eq-mat2">
-            <rect x="130" y="265" width="90" height="50" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="175" y="285" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins" font-weight="700">SOLO MAT #2</text>
-            <text x="175" y="297" text-anchor="middle" font-size="6" fill="#16a34a" font-family="Poppins">Disponível</text>
-          </g>
-          <g class="equipment-slot" onclick="selectEquip('mat3')" id="eq-mat3">
-            <rect x="230" y="265" width="90" height="50" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
-            <text x="275" y="285" text-anchor="middle" font-size="7" fill="#16a34a" font-family="Poppins" font-weight="700">SOLO MAT #3</text>
-            <text x="275" y="297" text-anchor="middle" font-size="6" fill="#16a34a" font-family="Poppins">Disponível</text>
+          <g class="equipment-slot" id="eq-mat1" data-id="mat1" onclick="handleEquipClick('mat1')">
+            <rect x="26" y="276" width="100" height="56" rx="7" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="76" y="297" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">SOLO MAT #1</text>
+            <circle id="dot-mat1" cx="76" cy="316" r="6" fill="#22c55e"/>
+            <text id="dotlabel-mat1" x="76" y="320" text-anchor="middle" font-size="6" fill="white" font-family="Poppins" font-weight="700">✓</text>
           </g>
 
-          <!-- ACESSÓRIOS BOX -->
-          <rect x="350" y="260" width="320" height="120" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>
-          <text x="510" y="316" text-anchor="middle" font-size="9" fill="#6b7280" font-family="Poppins" font-weight="600">ÁREA DE ACESSÓRIOS</text>
-          <text x="510" y="330" text-anchor="middle" font-size="7" fill="#9ca3af" font-family="Poppins">Bolas · Faixas · Rollers · Bosu</text>
+          <g class="equipment-slot" id="eq-mat2" data-id="mat2" onclick="handleEquipClick('mat2')">
+            <rect x="136" y="276" width="100" height="56" rx="7" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="186" y="297" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">SOLO MAT #2</text>
+            <circle id="dot-mat2" cx="186" cy="316" r="6" fill="#22c55e"/>
+            <text id="dotlabel-mat2" x="186" y="320" text-anchor="middle" font-size="6" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+
+          <g class="equipment-slot" id="eq-mat3" data-id="mat3" onclick="handleEquipClick('mat3')">
+            <rect x="246" y="276" width="100" height="56" rx="7" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+            <text x="296" y="297" text-anchor="middle" font-size="8" fill="#15803d" font-family="Poppins" font-weight="700">SOLO MAT #3</text>
+            <circle id="dot-mat3" cx="296" cy="316" r="6" fill="#22c55e"/>
+            <text id="dotlabel-mat3" x="296" y="320" text-anchor="middle" font-size="6" fill="white" font-family="Poppins" font-weight="700">✓</text>
+          </g>
+
+          <!-- Acessórios -->
+          <rect x="370" y="270" width="340" height="140" rx="10" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="540" y="336" text-anchor="middle" font-size="10" fill="#6b7280" font-family="Poppins" font-weight="600">ÁREA DE ACESSÓRIOS</text>
+          <text x="540" y="351" text-anchor="middle" font-size="8" fill="#9ca3af" font-family="Poppins">Bolas · Faixas · Rollers · Bosu · Ring</text>
 
           <!-- Door -->
-          <rect x="300" y="392" width="100" height="18" rx="4" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
-          <text x="350" y="404" text-anchor="middle" font-size="8" fill="#065f46" font-family="Poppins" font-weight="700">🚪 ENTRADA</text>
+          <rect x="305" y="416" width="110" height="16" rx="5" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+          <text x="360" y="428" text-anchor="middle" font-size="8" fill="#065f46" font-family="Poppins" font-weight="700">🚪 ENTRADA / SAÍDA</text>
         </svg>
       </div>
 
       <!-- LIST VIEW -->
-      <div id="listView" class="hidden space-y-3">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="listView" class="hidden space-y-3"></div>
     </div>
 
-    <!-- Schedule for today -->
-    <div class="card p-6 fade-in-up">
+    <!-- Schedule Today -->
+    <div class="card p-6">
       <h3 class="text-[15px] font-bold text-on-surface mb-4 flex items-center gap-2">
         <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings:'FILL' 1;">calendar_today</span>
         Agenda de Hoje
       </h3>
-      <div class="space-y-2" id="scheduleEl"></div>
+      <div id="scheduleEl" class="space-y-2">
+        <div class="skeleton h-12"></div>
+        <div class="skeleton h-12"></div>
+        <div class="skeleton h-12"></div>
+      </div>
     </div>
 
   </div>
@@ -272,117 +293,418 @@
 
 <!-- Mobile Nav -->
 <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
-  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
-  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
-  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
-  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
-  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="mapa.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">map</span><span class="text-[9px] font-semibold">Mapa</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
 </nav>
 
-<script>
-// Clock
-function updateClock() {
-  const now = new Date();
-  document.getElementById('clockTime').textContent =
-    now.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
-}
-updateClock(); setInterval(updateClock, 1000);
+<!-- Modal: Gerenciar Equipamento -->
+<div id="equipModal" class="modal-overlay fixed inset-0 z-[100] bg-black/40 hidden items-center justify-center p-4">
+  <div class="modal-card bg-white rounded-2xl shadow-2xl w-full max-w-[480px]">
+    <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center">
+      <div>
+        <h3 class="text-[17px] font-bold text-on-surface" id="modalEquipName">—</h3>
+        <p class="text-[12px] text-gray-400 mt-0.5" id="modalEquipZone">—</p>
+      </div>
+      <button onclick="closeEquipModal()" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <!-- Status atual -->
+      <div class="flex items-center gap-3 p-3 rounded-xl" id="modalStatusBadge">
+        <span class="w-3 h-3 rounded-full" id="modalStatusDot"></span>
+        <span class="text-[13px] font-semibold" id="modalStatusLabel">—</span>
+        <span class="ml-auto text-[11px] text-gray-400" id="modalStatusUser">—</span>
+      </div>
 
-// Equipment data
-const equipments = [
-  { id:'reformer1', name:'Reformer #1', zone:'Zona Reformer', status:'available', user:'—', session:'—' },
-  { id:'reformer2', name:'Reformer #2', zone:'Zona Reformer', status:'occupied', user:'Maria Santos', session:'09:00 – 10:00' },
-  { id:'reformer3', name:'Reformer #3', zone:'Zona Reformer', status:'available', user:'—', session:'—' },
-  { id:'reformer4', name:'Reformer #4', zone:'Zona Reformer', status:'maintenance', user:'Em manutenção', session:'Retorno: amanhã' },
-  { id:'cadillac1', name:'Cadillac #1', zone:'Zona Cadillac', status:'occupied', user:'Carla Mendes', session:'09:30 – 10:30' },
-  { id:'cadillac2', name:'Cadillac #2', zone:'Zona Cadillac', status:'available', user:'—', session:'—' },
-  { id:'barrel1',  name:'Barrel #1',  zone:'Zona Cadillac', status:'available', user:'—', session:'—' },
-  { id:'mat1', name:'Solo Mat #1', zone:'Zona Solo', status:'occupied', user:'Juliana Costa', session:'09:15 – 10:00' },
-  { id:'mat2', name:'Solo Mat #2', zone:'Zona Solo', status:'available', user:'—', session:'—' },
-  { id:'mat3', name:'Solo Mat #3', zone:'Zona Solo', status:'available', user:'—', session:'—' },
+      <!-- Alterar status -->
+      <div>
+        <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-2">Alterar Status</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setEquipStatus('available')"
+            class="py-2.5 rounded-xl text-[12px] font-semibold border-2 border-green-200 text-green-700 bg-green-50 hover:bg-green-100 transition-all flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            Disponível
+          </button>
+          <button onclick="setEquipStatus('occupied')"
+            class="py-2.5 rounded-xl text-[12px] font-semibold border-2 border-amber-200 text-amber-700 bg-amber-50 hover:bg-amber-100 transition-all flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+            Em Uso
+          </button>
+          <button onclick="setEquipStatus('maintenance')"
+            class="py-2.5 rounded-xl text-[12px] font-semibold border-2 border-red-200 text-red-700 bg-red-50 hover:bg-red-100 transition-all flex flex-col items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">build</span>
+            Manutenção
+          </button>
+        </div>
+      </div>
+
+      <!-- Quem está usando -->
+      <div id="occupiedFields">
+        <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Aluna em uso (opcional)</label>
+        <input id="modalUserInput" type="text" placeholder="Nome da aluna..."
+          class="w-full px-4 py-3 bg-gray-50 border-2 border-transparent rounded-xl focus:border-primary focus:outline-none text-[14px]"/>
+        <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5 mt-3">Horário da sessão</label>
+        <input id="modalSessionInput" type="text" placeholder="Ex: 09:00 – 10:00"
+          class="w-full px-4 py-3 bg-gray-50 border-2 border-transparent rounded-xl focus:border-primary focus:outline-none text-[14px]"/>
+      </div>
+
+      <!-- Obs manutenção -->
+      <div id="maintenanceFields" class="hidden">
+        <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Motivo / Observação</label>
+        <input id="modalObsInput" type="text" placeholder="Ex: Troca de mola..."
+          class="w-full px-4 py-3 bg-gray-50 border-2 border-transparent rounded-xl focus:border-primary focus:outline-none text-[14px]"/>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-100 flex gap-3 justify-end">
+      <button onclick="closeEquipModal()" class="px-5 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-semibold text-[13px] hover:bg-gray-200 transition-all">Cancelar</button>
+      <button onclick="saveEquipStatus()" id="btnSaveEquip"
+        class="px-7 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px]">save</span> Salvar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, doc, setDoc, onSnapshot,
+  serverTimestamp, query, where, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB = {
+  apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",
+  authDomain:"pilates-evolution-2.firebaseapp.com",
+  projectId:"pilates-evolution-2",
+  storageBucket:"pilates-evolution-2.firebasestorage.app",
+  messagingSenderId:"735527993294",
+  appId:"1:735527993294:web:cb67cba726a85be16e359f"
+};
+const app  = initializeApp(FB);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ── Auth ───────────────────────────────────────────────────
+onAuthStateChanged(auth, user => {
+  if (!user) { window.location.href='index.html'; return; }
+  initMap();
+  loadTodaySchedule();
+});
+document.getElementById('btnLogout').onclick =
+document.getElementById('btnLogoutHeader').onclick = () =>
+  signOut(auth).then(() => window.location.href='index.html');
+
+// ── Clock ──────────────────────────────────────────────────
+function tick() {
+  document.getElementById('clockTime').textContent =
+    new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+tick(); setInterval(tick, 1000);
+
+// ── Equipment definitions ──────────────────────────────────
+const EQUIP_DEFS = [
+  { id:'reformer1', name:'Reformer #1',  zone:'Zona Reformer' },
+  { id:'reformer2', name:'Reformer #2',  zone:'Zona Reformer' },
+  { id:'reformer3', name:'Reformer #3',  zone:'Zona Reformer' },
+  { id:'reformer4', name:'Reformer #4',  zone:'Zona Reformer' },
+  { id:'cadillac1', name:'Cadillac #1',  zone:'Zona Cadillac' },
+  { id:'cadillac2', name:'Cadillac #2',  zone:'Zona Cadillac' },
+  { id:'barrel1',   name:'Barrel #1',    zone:'Zona Cadillac' },
+  { id:'mat1',      name:'Solo Mat #1',  zone:'Zona Solo' },
+  { id:'mat2',      name:'Solo Mat #2',  zone:'Zona Solo' },
+  { id:'mat3',      name:'Solo Mat #3',  zone:'Zona Solo' },
 ];
 
-const statusColors = {
-  available:  { bg:'bg-green-50', text:'text-green-700', dot:'bg-green-500', label:'Disponível' },
-  occupied:   { bg:'bg-amber-50', text:'text-amber-700', dot:'bg-amber-500', label:'Em Uso' },
-  maintenance:{ bg:'bg-red-50',   text:'text-red-700',   dot:'bg-red-500',   label:'Manutenção' },
+// State
+let equipData = {};       // { equipId: { status, user, session, obs, updatedAt } }
+let selectedEquipId = null;
+let pendingStatus = null;
+
+// ── Colour helpers ─────────────────────────────────────────
+const STATUS_CFG = {
+  available:   { fill:'#dcfce7', stroke:'#86efac', textCol:'#15803d', dotFill:'#22c55e', dotLabel:'✓',  label:'Disponível' },
+  occupied:    { fill:'#fef9c3', stroke:'#fde047', textCol:'#92400e', dotFill:'#f59e0b', dotLabel:'●',  label:'Em Uso' },
+  maintenance: { fill:'#fee2e2', stroke:'#fca5a5', textCol:'#dc2626', dotFill:'#ef4444', dotLabel:'!',  label:'Manutenção' },
 };
 
-function selectEquip(id) {
-  const eq = equipments.find(e => e.id === id);
-  if (!eq) return;
-  const sc = statusColors[eq.status];
-  // Simple alert-style info (could be a modal)
-  const msg = `${eq.name}\nStatus: ${sc.label}\n${eq.status !== 'available' ? 'Ocupante: ' + eq.user + '\n' + eq.session : 'Disponível para agendamento'}`;
-  alert(msg);
+// ── Init: seed equipamentos se necessário + listener RT ────
+async function initMap() {
+  // Garantir que cada equipamento existe no Firestore
+  const snap = await getDocs(collection(db, 'equipamentos'));
+  const existingIds = snap.docs.map(d => d.id);
+
+  for (const eq of EQUIP_DEFS) {
+    if (!existingIds.includes(eq.id)) {
+      await setDoc(doc(db, 'equipamentos', eq.id), {
+        id: eq.id, name: eq.name, zone: eq.zone,
+        status: 'available', user: '', session: '', obs: '',
+        updatedAt: serverTimestamp()
+      });
+    }
+  }
+
+  // Real-time listener
+  onSnapshot(collection(db, 'equipamentos'), snap => {
+    snap.docs.forEach(d => { equipData[d.id] = d.data(); });
+    applyAllStatuses();
+    updateKPIs();
+    renderListView();
+    document.getElementById('mapSkeleton').classList.add('hidden');
+    document.getElementById('mapView').classList.remove('hidden');
+  });
 }
 
-// List view
-const listEl = document.getElementById('listView');
-listEl.innerHTML = equipments.map(eq => {
-  const sc = statusColors[eq.status];
-  return `
-    <div class="flex items-center gap-4 p-3.5 ${sc.bg} rounded-xl cursor-pointer hover:opacity-90 transition-opacity" onclick="selectEquip('${eq.id}')">
-      <span class="status-dot ${sc.dot} flex-shrink-0" style="width:10px;height:10px;border-radius:50%;display:inline-block;"></span>
+// ── Aplicar status visual no SVG ───────────────────────────
+function applyAllStatuses() {
+  EQUIP_DEFS.forEach(eq => {
+    const data = equipData[eq.id] || { status:'available' };
+    applySvgStatus(eq.id, data.status, data.user || '');
+  });
+}
+
+function applySvgStatus(id, status, user) {
+  const cfg      = STATUS_CFG[status] || STATUS_CFG.available;
+  const g        = document.getElementById(`eq-${id}`);
+  const dot      = document.getElementById(`dot-${id}`);
+  const dotLabel = document.getElementById(`dotlabel-${id}`);
+  if (!g || !dot) return;
+
+  // Rect / ellipse fill e stroke
+  const rect = g.querySelector('rect');
+  if (rect) {
+    rect.setAttribute('fill',   cfg.fill);
+    rect.setAttribute('stroke', cfg.stroke);
+  }
+
+  // Text color
+  g.querySelectorAll('text').forEach(t => t.setAttribute('fill', cfg.textCol));
+
+  // Dot
+  dot.setAttribute('fill', cfg.dotFill);
+  if (dotLabel) dotLabel.textContent = cfg.dotLabel;
+
+  // Pulse class only for occupied
+  if (status === 'occupied') {
+    dot.classList.add('pulse-dot');
+    // show user name briefly
+    const userLabel = document.getElementById(`userlabel-${id}`);
+    if (!userLabel && user) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const t  = document.createElementNS(ns, 'text');
+      t.setAttribute('id', `userlabel-${id}`);
+      // Position below dot — check if it's a mat or full equip
+      const cy = dot.getAttribute('cy');
+      t.setAttribute('x',  dot.getAttribute('cx'));
+      t.setAttribute('y',  String(Number(cy) + 16));
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size',   '6');
+      t.setAttribute('fill',        '#92400e');
+      t.setAttribute('font-family', 'Poppins');
+      t.textContent = user.split(' ')[0]; // first name only
+      g.appendChild(t);
+    } else if (userLabel) {
+      userLabel.textContent = user ? user.split(' ')[0] : '';
+    }
+  } else {
+    dot.classList.remove('pulse-dot');
+    const userLabel = document.getElementById(`userlabel-${id}`);
+    if (userLabel) userLabel.remove();
+  }
+}
+
+// ── KPIs ───────────────────────────────────────────────────
+function updateKPIs() {
+  const counts = { available:0, occupied:0, maintenance:0 };
+  Object.values(equipData).forEach(e => { counts[e.status] = (counts[e.status]||0)+1; });
+  document.getElementById('kpiDisponivel').textContent  = counts.available    || 0;
+  document.getElementById('kpiEmUso').textContent       = counts.occupied     || 0;
+  document.getElementById('kpiManutencao').textContent  = counts.maintenance  || 0;
+}
+
+// ── List View ──────────────────────────────────────────────
+function renderListView() {
+  const el = document.getElementById('listView');
+  el.innerHTML = EQUIP_DEFS.map(eq => {
+    const data = equipData[eq.id] || { status:'available' };
+    const cfg  = STATUS_CFG[data.status] || STATUS_CFG.available;
+    const bgMap= { available:'bg-green-50', occupied:'bg-amber-50', maintenance:'bg-red-50' };
+    const txMap= { available:'text-green-700', occupied:'text-amber-700', maintenance:'text-red-700' };
+    return `
+    <div onclick="handleEquipClick('${eq.id}')"
+      class="flex items-center gap-4 p-3.5 ${bgMap[data.status]} rounded-xl cursor-pointer hover:opacity-90 transition-opacity">
+      <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:${cfg.dotFill}"></span>
       <div class="flex-1 min-w-0">
-        <p class="text-[13px] font-bold ${sc.text}">${eq.name}</p>
+        <p class="text-[13px] font-bold ${txMap[data.status]}">${eq.name}</p>
         <p class="text-[11px] text-gray-500">${eq.zone}</p>
       </div>
       <div class="text-right flex-shrink-0">
-        <p class="text-[12px] font-semibold ${sc.text}">${sc.label}</p>
-        ${eq.user !== '—' ? `<p class="text-[10px] text-gray-400">${eq.user}</p>` : ''}
+        <p class="text-[12px] font-semibold ${txMap[data.status]}">${cfg.label}</p>
+        ${data.user ? `<p class="text-[10px] text-gray-400">${data.user}</p>` : ''}
       </div>
     </div>`;
-}).join('');
-
-// View toggle
-function setView(v) {
-  document.getElementById('mapView').classList.toggle('hidden', v !== 'map');
-  document.getElementById('listView').classList.toggle('hidden', v !== 'list');
-  document.getElementById('btnViewMap').className = v === 'map'
-    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
-    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
-  document.getElementById('btnViewList').className = v === 'list'
-    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
-    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
+  }).join('');
 }
 
-// Schedule
-const schedule = [
-  { hora:'08:00', aluna:'Ana Ferreira',   equip:'Solo Mat #3',  instrutora:'Inst. Clara',  status:'done' },
-  { hora:'09:00', aluna:'Maria Santos',   equip:'Reformer #2',  instrutora:'Inst. Ana',    status:'active' },
-  { hora:'09:15', aluna:'Juliana Costa',  equip:'Solo Mat #1',  instrutora:'Inst. Carla',  status:'active' },
-  { hora:'09:30', aluna:'Carla Mendes',   equip:'Cadillac #1',  instrutora:'Inst. Ana',    status:'active' },
-  { hora:'10:30', aluna:'Paula Alves',    equip:'Reformer #1',  instrutora:'Inst. Clara',  status:'upcoming' },
-  { hora:'11:00', aluna:'Fernanda Lima',  equip:'Cadillac #2',  instrutora:'Inst. Carla',  status:'upcoming' },
-];
-const schedEl = document.getElementById('scheduleEl');
-schedEl.innerHTML = schedule.map(s => {
-  const colors = {
-    done:     { bg:'bg-gray-50', text:'text-gray-400', tag:'bg-gray-100 text-gray-500', label:'Concluída' },
-    active:   { bg:'bg-green-50', text:'text-green-700', tag:'bg-green-100 text-green-700', label:'Ativa ●' },
-    upcoming: { bg:'bg-blue-50', text:'text-blue-700', tag:'bg-blue-100 text-blue-700', label:'Próxima' },
-  }[s.status];
-  return `
-    <div class="flex items-center gap-4 p-3 ${colors.bg} rounded-xl">
-      <div class="w-14 flex-shrink-0 text-center">
-        <span class="text-[13px] font-bold ${colors.text}">${s.hora}</span>
-      </div>
-      <div class="flex-1 min-w-0">
-        <p class="text-[13px] font-semibold text-on-surface">${s.aluna}</p>
-        <p class="text-[11px] text-gray-400">${s.equip} · ${s.instrutora}</p>
-      </div>
-      <span class="flex-shrink-0 text-[10px] font-bold px-2 py-1 rounded-full ${colors.tag}">${colors.label}</span>
-    </div>`;
-}).join('');
+// ── View toggle ────────────────────────────────────────────
+window.setView = v => {
+  document.getElementById('mapView').classList.toggle('hidden',  v !== 'map');
+  document.getElementById('listView').classList.toggle('hidden', v !== 'list');
+  document.getElementById('btnViewMap').className  = v==='map'
+    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
+    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
+  document.getElementById('btnViewList').className = v==='list'
+    ? 'text-[11px] px-3 py-1.5 rounded-full bg-primary text-white font-semibold'
+    : 'text-[11px] px-3 py-1.5 rounded-full bg-gray-100 text-gray-500 font-semibold hover:bg-gray-200 transition-colors';
+};
+
+// ── Click on equipment ─────────────────────────────────────
+window.handleEquipClick = id => {
+  selectedEquipId = id;
+  const def  = EQUIP_DEFS.find(e => e.id === id);
+  const data = equipData[id] || { status:'available', user:'', session:'', obs:'' };
+  const cfg  = STATUS_CFG[data.status] || STATUS_CFG.available;
+  pendingStatus = data.status;
+
+  document.getElementById('modalEquipName').textContent = def?.name || id;
+  document.getElementById('modalEquipZone').textContent = def?.zone || '';
+
+  // Badge
+  const badge = document.getElementById('modalStatusBadge');
+  badge.className = `flex items-center gap-3 p-3 rounded-xl ${
+    data.status==='available' ? 'bg-green-50' :
+    data.status==='occupied'  ? 'bg-amber-50' : 'bg-red-50'}`;
+  document.getElementById('modalStatusDot').style.background = cfg.dotFill;
+  document.getElementById('modalStatusLabel').textContent = cfg.label;
+  document.getElementById('modalStatusUser').textContent  = data.user || '';
+
+  // Fields
+  document.getElementById('modalUserInput').value    = data.user    || '';
+  document.getElementById('modalSessionInput').value = data.session || '';
+  document.getElementById('modalObsInput').value     = data.obs     || '';
+  toggleModalFields(data.status);
+
+  // Open modal
+  const modal = document.getElementById('equipModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+// ── Status button handler ──────────────────────────────────
+window.setEquipStatus = status => {
+  pendingStatus = status;
+  toggleModalFields(status);
+};
+
+function toggleModalFields(status) {
+  document.getElementById('occupiedFields').classList.toggle('hidden',   status !== 'occupied');
+  document.getElementById('maintenanceFields').classList.toggle('hidden', status !== 'maintenance');
+}
+
+// ── Save ───────────────────────────────────────────────────
+window.saveEquipStatus = async () => {
+  if (!selectedEquipId || !pendingStatus) return;
+  const btn = document.getElementById('btnSaveEquip');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Salvando...';
+
+  const payload = {
+    status: pendingStatus,
+    user:    pendingStatus==='occupied'    ? document.getElementById('modalUserInput').value.trim()    : '',
+    session: pendingStatus==='occupied'    ? document.getElementById('modalSessionInput').value.trim() : '',
+    obs:     pendingStatus==='maintenance' ? document.getElementById('modalObsInput').value.trim()     : '',
+    updatedAt: serverTimestamp()
+  };
+
+  try {
+    await setDoc(doc(db,'equipamentos', selectedEquipId), payload, { merge: true });
+    showToast('Status atualizado! ✔', 'success');
+    closeEquipModal();
+  } catch(e) {
+    console.error(e);
+    showToast('Erro ao salvar.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">save</span> Salvar';
+  }
+};
+
+window.closeEquipModal = () => {
+  document.getElementById('equipModal').classList.add('hidden');
+  document.getElementById('equipModal').classList.remove('flex');
+  selectedEquipId = null;
+  pendingStatus   = null;
+};
+document.getElementById('equipModal').addEventListener('click', function(e){
+  if (e.target===this) window.closeEquipModal();
+});
+
+// ── Today's schedule from Firestore agendamentos ───────────
+async function loadTodaySchedule() {
+  const el = document.getElementById('scheduleEl');
+  try {
+    const today = new Date();
+    const iso   = today.toISOString().split('T')[0]; // YYYY-MM-DD
+
+    const snap = await getDocs(
+      query(collection(db,'agendamentos'),
+        where('data','==', iso),
+        orderBy('hora','asc'))
+    );
+
+    if (snap.empty) {
+      el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-6">Nenhuma sessão agendada para hoje.</p>`;
+      return;
+    }
+
+    const now = new Date();
+    el.innerHTML = snap.docs.map(d => {
+      const s = d.data();
+      // Determine status: compare hora with now
+      const [hh,mm] = (s.hora||'00:00').split(':').map(Number);
+      const sessionDate = new Date(today);
+      sessionDate.setHours(hh, mm, 0, 0);
+      const diffMin = (sessionDate - now) / 60000;
+
+      let status, cfg;
+      if (diffMin < -60)        { status='done';     cfg={ bg:'bg-gray-50',   text:'text-gray-400',   tag:'bg-gray-100 text-gray-500',  label:'Concluída' }; }
+      else if (diffMin < 0)     { status='active';   cfg={ bg:'bg-green-50',  text:'text-green-700',  tag:'bg-green-100 text-green-700', label:'Ativa ●' }; }
+      else                      { status='upcoming'; cfg={ bg:'bg-blue-50',   text:'text-blue-700',   tag:'bg-blue-100 text-blue-700',   label:'Próxima' }; }
+
+      return `
+      <div class="flex items-center gap-4 p-3 ${cfg.bg} rounded-xl">
+        <div class="w-14 flex-shrink-0 text-center">
+          <span class="text-[13px] font-bold ${cfg.text}">${s.hora||'—'}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[13px] font-semibold text-on-surface">${s.aluna||s.nome||'—'}</p>
+          <p class="text-[11px] text-gray-400">${s.equipamento||s.equip||'—'} · ${s.instrutora||s.instrutor||'—'}</p>
+        </div>
+        <span class="flex-shrink-0 text-[10px] font-bold px-2 py-1 rounded-full ${cfg.tag}">${cfg.label}</span>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    console.error(e);
+    el.innerHTML = `<p class="text-[13px] text-gray-400 text-center py-4">Erro ao carregar agenda.</p>`;
+  }
+}
+
+// ── Toast ──────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = type==='success' ? '#44664a' : '#ef4444';
+  el.style.color = '#fff';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(-50%) translateY(12px)'; },3000);
+  setTimeout(() => el.remove(), 3500);
+}
 </script>
 </body>
 </html>
-
-<!-- Firebase Auth Guard -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const app  = initializeApp({apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"});
-  onAuthStateChanged(getAuth(app), user => { if (!user) window.location.href = 'index.html'; });
-</script>

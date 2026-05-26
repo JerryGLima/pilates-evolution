@@ -628,7 +628,9 @@ function renderPreview() {
 // ── Lista de avaliações recentes ──────────────────────
 function renderListaAvaliacoes() {
   const el = document.getElementById('listaAvaliacoes');
-  const studentMap = Object.fromEntries(ALL_STUDENTS.map(s=>[s.id,s]));
+  // Build map by doc id AND by alunoNome for maximum compatibility
+  const studentMap    = Object.fromEntries(ALL_STUDENTS.map(s=>[s.id,s]));
+  const studentByName = Object.fromEntries(ALL_STUDENTS.map(s=>[(s.nome||'').toLowerCase().trim(),s]));
   const recentes = ALL_ASSESSMENTS.slice(0,10);
 
   document.getElementById('totalAvaliacoes').textContent =
@@ -644,8 +646,10 @@ function renderListaAvaliacoes() {
   }
 
   el.innerHTML = recentes.map(a => {
-    const aluno = studentMap[a.alunoId];
-    const nome  = aluno?.nome || 'Aluno desconhecido';
+    // 1) tenta pelo doc ID  2) tenta pelo alunoNome salvo  3) tenta pelo alunoNome em students
+    const aluno = studentMap[a.alunoId]
+      || (a.alunoNome ? studentByName[(a.alunoNome||'').toLowerCase().trim()] : null);
+    const nome  = aluno?.nome || a.alunoNome || a.nome || '—';
     const idx   = a.indiceGeral || 0;
     const cor   = idx>=33?'text-green-600 bg-green-50':idx>=25?'text-yellow-600 bg-yellow-50':idx>=17?'text-orange-600 bg-orange-50':'text-red-600 bg-red-50';
     return `

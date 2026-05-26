@@ -147,10 +147,7 @@
             <span class="material-symbols-outlined text-[15px]">badge</span>
             <span class="font-semibold w-24">Instrutora:</span>
             <select id="campoInstrutora" class="bg-white/10 border border-white/30 rounded-lg px-3 py-1 text-white text-[12px] focus:outline-none focus:border-white">
-              <option class="text-gray-800">Inst. Principal</option>
-              <option class="text-gray-800">Inst. Ana</option>
-              <option class="text-gray-800">Inst. Clara</option>
-              <option class="text-gray-800">Inst. Carla</option>
+              <option class="text-gray-800">Carregando...</option>
             </select>
           </div>
           <div class="flex items-center gap-2 text-white/80 text-[12px]">
@@ -474,7 +471,7 @@ onAuthStateChanged(auth, async user => {
   if (!user) { window.location.href = 'index.html'; return; }
   renderVisaoGeral();
   renderVariaveis();
-  await carregarAlunos();
+  await Promise.all([carregarAlunos(), carregarInstrutoras()]);
   // defaults
   const hoje = new Date();
   document.getElementById('campoData').value = hoje.toISOString().split('T')[0];
@@ -735,6 +732,26 @@ async function carregarAlunos() {
     STUDENTS.map(s => `<option value="${s.id}">${s.nome}</option>`).join('');
 }
 
+async function carregarInstrutoras() {
+  try {
+    const snap = await getDocs(collection(db, 'instrutores'));
+    const sel  = document.getElementById('campoInstrutora');
+    if (!snap.empty) {
+      sel.innerHTML = snap.docs
+        .map(d => d.data())
+        .sort((a,b) => (a.nome||'').localeCompare(b.nome||''))
+        .map(i => `<option class="text-gray-800" value="${i.nome||i.id}">${i.nome||i.id}</option>`)
+        .join('');
+    } else {
+      // Fallback: keep a neutral default
+      sel.innerHTML = '<option class="text-gray-800">Instrutora Principal</option>';
+    }
+  } catch(e) {
+    document.getElementById('campoInstrutora').innerHTML =
+      '<option class="text-gray-800">Instrutora Principal</option>';
+  }
+}
+
 // ─── Carregar dados do aluno ───────────────────────────────────────────────
 window.carregarDadosAluno = async function() {
   const id = document.getElementById('campoAluno').value;
@@ -830,6 +847,7 @@ window.salvarAvaliacao = async function() {
 
   const payload = {
     alunoId,
+    alunoNome:        STUDENTS.find(s=>s.id===alunoId)?.nome || '',
     mes:              document.getElementById('campoMes').value,
     data:             document.getElementById('campoData').value,
     instrutora:       document.getElementById('campoInstrutora').value,

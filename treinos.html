@@ -31,16 +31,12 @@
     .no-scrollbar::-webkit-scrollbar { display:none; }
     .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
     .filter-active { background:#44664a !important; color:#fff !important; border-color:#44664a !important; }
-
-    /* Modal */
     #modalOverlay { backdrop-filter: blur(4px); }
     .modal-card { animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
     @keyframes slideUp {
       from { opacity:0; transform:translateY(40px) scale(0.97); }
       to   { opacity:1; transform:translateY(0) scale(1); }
     }
-
-    /* Exercise tag */
     .ex-tag {
       display:inline-flex; align-items:center; gap:4px;
       background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0;
@@ -50,11 +46,16 @@
     .ex-tag.orange { background:#fff7ed; color:#ea580c; border-color:#fed7aa; }
     .ex-tag.blue   { background:#eff6ff; color:#2563eb; border-color:#bfdbfe; }
     .ex-tag.purple { background:#faf5ff; color:#7c3aed; border-color:#ddd6fe; }
+    .skeleton { background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:12px; }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(0); z-index:9999;
+      padding:12px 20px; border-radius:14px; font-size:13px; font-weight:600;
+      box-shadow:0 8px 24px rgba(0,0,0,0.15); font-family:'Poppins',sans-serif;
+      transition:opacity 0.4s, transform 0.4s; white-space:nowrap; }
   </style>
 </head>
 <body class="text-on-surface min-h-screen flex">
 
-<!-- Sidebar -->
 <!-- SIDEBAR -->
 <aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-white border-r border-gray-100 flex-col py-6 px-5 z-50 overflow-y-auto">
   <div class="flex items-center gap-3 mb-8">
@@ -66,23 +67,23 @@
     </div>
   </div>
   <nav class="flex-1 space-y-0.5">
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]" >grid_view</span><span>Painel Inicial</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]" >trending_up</span><span>Meu Progresso</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="dashboard.html"><span class="material-symbols-outlined text-[19px]">grid_view</span><span>Painel Inicial</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="progresso.html"><span class="material-symbols-outlined text-[19px]">trending_up</span><span>Meu Progresso</span></a>
     <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-primary font-semibold bg-primary/10" href="treinos.html"><span class="material-symbols-outlined text-[19px]" style="font-variation-settings:'FILL' 1;">fitness_center</span><span>Treinos</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]" >assignment</span><span>Avaliação Mensal</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]" >calendar_month</span><span>Agendamento</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]" >payments</span><span>Financeiro</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]" >manage_accounts</span><span>Usuários</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]" >person_add</span><span>Novo Aluno</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]" >badge</span><span>Instrutores</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]" >map</span><span>Mapa do Estúdio</span></a>
-    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]" >analytics</span><span>Relatórios</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="avaliacao.html"><span class="material-symbols-outlined text-[19px]">assignment</span><span>Avaliação Mensal</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="agendamento.html"><span class="material-symbols-outlined text-[19px]">calendar_month</span><span>Agendamento</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="financeiro.html"><span class="material-symbols-outlined text-[19px]">payments</span><span>Financeiro</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="usuarios.html"><span class="material-symbols-outlined text-[19px]">manage_accounts</span><span>Usuários</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="cadastro.html"><span class="material-symbols-outlined text-[19px]">person_add</span><span>Novo Aluno</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="instrutores.html"><span class="material-symbols-outlined text-[19px]">badge</span><span>Instrutores</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="mapa.html"><span class="material-symbols-outlined text-[19px]">map</span><span>Mapa do Estúdio</span></a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-primary transition-all" href="relatorios.html"><span class="material-symbols-outlined text-[19px]">analytics</span><span>Relatórios</span></a>
   </nav>
   <div class="mt-4 pt-4 border-t border-gray-100 space-y-2">
     <a href="cadastro.html" class="w-full bg-primary text-white py-2.5 rounded-xl font-medium hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 text-[13px]">
       <span class="material-symbols-outlined text-[16px]">add_circle</span> Novo Aluno
     </a>
-    <button onclick="fazerLogout()" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
+    <button id="btnLogout" class="w-full flex items-center justify-center gap-2 text-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 py-2 rounded-xl transition-all">
       <span class="material-symbols-outlined text-[16px]">logout</span> Sair da conta
     </button>
   </div>
@@ -105,7 +106,7 @@
       <button onclick="openModal(null)" class="hidden md:flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-full text-[13px] font-semibold hover:bg-primary/90 transition-all shadow-sm">
         <span class="material-symbols-outlined text-[16px]">add</span> Novo Protocolo
       </button>
-      <button onclick="fazerLogout()" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all"><span class="material-symbols-outlined text-[15px]">logout</span> Sair</button>
+      <button id="btnLogoutHeader" class="hidden md:flex items-center gap-1.5 text-[12px] text-gray-400 hover:text-red-500 px-3 py-1.5 rounded-full hover:bg-red-50 transition-all"><span class="material-symbols-outlined text-[15px]">logout</span> Sair</button>
       <img alt="Perfil" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" src="fotos/perfil.png" onerror="this.src='https://ui-avatars.com/api/?name=P&background=44664a&color=fff'"/>
     </div>
   </header>
@@ -113,39 +114,39 @@
   <div class="px-6 md:px-10 py-8 max-w-[1200px] mx-auto pb-28 md:pb-10 space-y-6">
 
     <!-- Title -->
-    <div class="fade-in-up">
+    <div>
       <h2 class="text-[32px] font-bold tracking-tight">Gestão de Treinos 🏃</h2>
       <p class="text-gray-500 text-[14px] mt-1">Crie, organize e aplique protocolos personalizados.</p>
     </div>
 
-    <!-- Stats row -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in-up fade-in-up-delay-1">
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="card p-4 text-center">
-        <div class="text-[26px] font-bold text-primary" id="totalProtocolos">9</div>
+        <div class="text-[26px] font-bold text-primary" id="statTotal">—</div>
         <div class="text-[11px] text-gray-400 font-medium mt-0.5">Protocolos</div>
       </div>
       <div class="card p-4 text-center">
-        <div class="text-[26px] font-bold text-amber-500">6</div>
-        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Ativos este mês</div>
+        <div class="text-[26px] font-bold text-amber-500" id="statReformer">—</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Reformer</div>
       </div>
       <div class="card p-4 text-center">
-        <div class="text-[26px] font-bold text-blue-600">142</div>
-        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Sessões aplicadas</div>
+        <div class="text-[26px] font-bold text-blue-600" id="statIniciante">—</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Iniciante</div>
       </div>
       <div class="card p-4 text-center">
-        <div class="text-[26px] font-bold text-green-600">4.7★</div>
-        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Avaliação média</div>
+        <div class="text-[26px] font-bold text-green-600" id="statAvancado">—</div>
+        <div class="text-[11px] text-gray-400 font-medium mt-0.5">Avançado</div>
       </div>
     </div>
 
     <!-- Filters -->
-    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between fade-in-up fade-in-up-delay-2">
+    <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
       <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="filterRow">
-        <button onclick="setFilter('TODOS')"    class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-primary text-[12px] font-semibold transition-all filter-active">TODOS</button>
-        <button onclick="setFilter('REFORMER')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">REFORMER</button>
-        <button onclick="setFilter('CADILLAC')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">CADILLAC</button>
-        <button onclick="setFilter('SOLO')"     class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">SOLO</button>
-        <button onclick="setFilter('BARREL')"   class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">BARREL</button>
+        <button onclick="setFilter('TODOS')"     class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-primary text-[12px] font-semibold transition-all filter-active">TODOS</button>
+        <button onclick="setFilter('REFORMER')"  class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">REFORMER</button>
+        <button onclick="setFilter('CADILLAC')"  class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">CADILLAC</button>
+        <button onclick="setFilter('SOLO')"      class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">SOLO</button>
+        <button onclick="setFilter('BARREL')"    class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">BARREL</button>
         <button onclick="setFilter('ACESSÓRIOS')" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-500 text-[12px] font-semibold transition-all hover:border-primary">ACESSÓRIOS</button>
       </div>
       <div class="flex gap-2 flex-shrink-0">
@@ -158,13 +159,18 @@
       </div>
     </div>
 
-    <!-- Protocol Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 fade-in-up" id="cardsGrid">
-      <!-- Rendered by JS -->
+    <!-- Skeleton loader -->
+    <div id="skeletonGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div class="skeleton h-52"></div>
+      <div class="skeleton h-52"></div>
+      <div class="skeleton h-52"></div>
     </div>
 
+    <!-- Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="cardsGrid" style="display:none;"></div>
+
     <!-- Empty state -->
-    <div id="emptyState" class="hidden text-center py-16 fade-in-up">
+    <div id="emptyState" class="hidden text-center py-16">
       <span class="material-symbols-outlined text-[64px] text-gray-200" style="font-variation-settings:'FILL' 1;">fitness_center</span>
       <p class="text-[16px] font-semibold text-gray-400 mt-4">Nenhum protocolo encontrado</p>
       <p class="text-[13px] text-gray-300 mt-1">Tente outro filtro ou crie um novo protocolo</p>
@@ -174,7 +180,12 @@
   </div>
 </main>
 
-<!-- Modal: Create / Edit Protocol -->
+<!-- FAB mobile -->
+<button onclick="openModal(null)" class="md:hidden fixed bottom-20 right-5 z-50 w-14 h-14 bg-primary rounded-full shadow-xl shadow-primary/30 flex items-center justify-center text-white hover:bg-primary/90 transition-all">
+  <span class="material-symbols-outlined text-[26px]">add</span>
+</button>
+
+<!-- Modal: Criar / Editar Protocolo -->
 <div id="modalOverlay" class="fixed inset-0 z-[100] bg-black/40 hidden items-center justify-center p-4">
   <div class="modal-card bg-white rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
     <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center z-10">
@@ -221,7 +232,7 @@
     </div>
     <div class="sticky bottom-0 bg-white border-t border-gray-100 px-6 py-4 flex justify-end gap-3">
       <button onclick="closeModal()" class="px-6 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-semibold text-[13px] hover:bg-gray-200 transition-all">Cancelar</button>
-      <button onclick="saveProtocol()" class="px-8 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center gap-2">
+      <button onclick="saveProtocol()" id="btnSave" class="px-8 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] hover:bg-primary/90 transition-all shadow-md shadow-primary/20 flex items-center gap-2">
         <span class="material-symbols-outlined text-[16px]">save</span> Salvar Protocolo
       </button>
     </div>
@@ -230,94 +241,77 @@
 
 <!-- Mobile Nav -->
 <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 flex justify-around items-center py-1.5">
-  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
-  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
-  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
-  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
-  <a href="usuarios.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]" >manage_accounts</span><span class="text-[9px] font-semibold">Usuários</span></a>
+  <a href="dashboard.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">grid_view</span><span class="text-[9px] font-semibold">Painel</span></a>
+  <a href="avaliacao.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">assignment</span><span class="text-[9px] font-semibold">Avaliar</span></a>
+  <a href="agendamento.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">calendar_month</span><span class="text-[9px] font-semibold">Agenda</span></a>
+  <a href="financeiro.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-gray-400"><span class="material-symbols-outlined text-[21px]">payments</span><span class="text-[9px] font-semibold">Financeiro</span></a>
+  <a href="treinos.html" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary"><span class="material-symbols-outlined text-[21px]" style="font-variation-settings:'FILL' 1;">fitness_center</span><span class="text-[9px] font-semibold">Treinos</span></a>
 </nav>
 
-<script>
-// ---- Protocol Data ----
-let protocols = [
-  {
-    id:1, nome:'Fundamentos do Pilates', equip:'REFORMER', nivel:'INICIANTE',
-    tempo:45, foco:'Postura e Respiração', sessoes:28, rating:4.8,
-    cor:'green',
-    exercicios:['Footwork','Hundred','Rollup','Leg Circles','Rowing'],
-    desc:'Protocolo base para iniciantes. Foco em respiração, alinhamento e ativação do core.',
-    alunos:['Maria Santos','Ana Ferreira']
-  },
-  {
-    id:2, nome:'Core Intensivo', equip:'REFORMER', nivel:'INTERMEDIÁRIO',
-    tempo:55, foco:'Core e Estabilidade', sessoes:19, rating:4.9,
-    cor:'amber',
-    exercicios:['Short Spine','Long Spine','Stomach Massage','Elephant','Snake'],
-    desc:'Série intensa de ativação central para desenvolvimento de força e controle.',
-    alunos:['Carla Mendes','Juliana Costa']
-  },
-  {
-    id:3, nome:'Mobilidade & Flexibilidade', equip:'CADILLAC', nivel:'INTERMEDIÁRIO',
-    tempo:60, foco:'Flexibilidade e Mobilidade', sessoes:15, rating:4.7,
-    cor:'blue',
-    exercicios:['Cat Stretch','Tower','Leg Springs','Arm Springs','Breathing'],
-    desc:'Trabalho profundo de mobilidade articular usando as molas do Cadillac.',
-    alunos:['Paula Alves']
-  },
-  {
-    id:4, nome:'Reabilitação Postural', equip:'SOLO', nivel:'INICIANTE',
-    tempo:40, foco:'Postura e Reabilitação', sessoes:22, rating:4.6,
-    cor:'purple',
-    exercicios:['Pelvic Curl','Single Leg Stretch','Double Leg Stretch','Swan','Child Pose'],
-    desc:'Indicado para alunos com dores lombares ou em processo de reabilitação.',
-    alunos:['Maria Santos']
-  },
-  {
-    id:5, nome:'Advanced Flow', equip:'REFORMER', nivel:'AVANÇADO',
-    tempo:65, foco:'Controle e Força', sessoes:10, rating:5.0,
-    cor:'green',
-    exercicios:['Control Balance','Boomerang','Corkscrew','Jackknife','High Bridge'],
-    desc:'Sequência avançada para alunos experientes buscando domínio técnico pleno.',
-    alunos:['Carla Mendes']
-  },
-  {
-    id:6, nome:'Barrel Total Body', equip:'BARREL', nivel:'INTERMEDIÁRIO',
-    tempo:50, foco:'Flexibilidade Profunda', sessoes:12, rating:4.8,
-    cor:'orange',
-    exercicios:['Back Extension','Side Stretch','Hip Flexor','Hamstring','Shoulder Opening'],
-    desc:'Uso do Ladder Barrel para trabalho de extensão, rotação e abertura torácica.',
-    alunos:['Ana Ferreira','Paula Alves']
-  },
-  {
-    id:7, nome:'Equilíbrio & Propriocepção', equip:'ACESSÓRIOS', nivel:'INTERMEDIÁRIO',
-    tempo:45, foco:'Equilíbrio e Controle', sessoes:8, rating:4.5,
-    cor:'blue',
-    exercicios:['Bosu Balance','Roller Release','Ring Squeeze','Band Pulls','Balance Pad'],
-    desc:'Uso de acessórios para treino de equilíbrio, propriocepção e consciência corporal.',
-    alunos:['Juliana Costa']
-  },
-  {
-    id:8, nome:'Cadillac Strength', equip:'CADILLAC', nivel:'AVANÇADO',
-    tempo:60, foco:'Força e Controle', sessoes:7, rating:4.9,
-    cor:'amber',
-    exercicios:['Pull Up','Push Through','Teaser','Mermaid','Helicopter'],
-    desc:'Protocolo de força usando as barras e molas do Cadillac. Requer base sólida.',
-    alunos:['Carla Mendes']
-  },
-  {
-    id:9, nome:'Yoga-Pilates Fusion', equip:'SOLO', nivel:'INICIANTE',
-    tempo:50, foco:'Relaxamento e Consciência', sessoes:18, rating:4.7,
-    cor:'purple',
-    exercicios:['Child Pose','Cat-Cow','Down Dog','Warrior','Savasana'],
-    desc:'Fusão de elementos do yoga com a precisão do Pilates. Ótimo para estresse e ansiedade.',
-    alunos:['Ana Ferreira','Maria Santos']
-  },
-];
+<script type="module">
+import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc,
+  doc, serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+const FB = {
+  apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",
+  authDomain:"pilates-evolution-2.firebaseapp.com",
+  projectId:"pilates-evolution-2",
+  storageBucket:"pilates-evolution-2.firebasestorage.app",
+  messagingSenderId:"735527993294",
+  appId:"1:735527993294:web:cb67cba726a85be16e359f"
+};
+
+const app  = initializeApp(FB);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ── Auth guard ──────────────────────────────────────────────
+onAuthStateChanged(auth, user => {
+  if (!user) { window.location.href = 'index.html'; return; }
+  loadProtocols();
+});
+
+// ── Logout ──────────────────────────────────────────────────
+document.getElementById('btnLogout').onclick =
+document.getElementById('btnLogoutHeader').onclick = () => signOut(auth).then(() => window.location.href='index.html');
+
+// ── State ────────────────────────────────────────────────────
+let protocols    = [];
 let activeFilter = 'TODOS';
 let activeSort   = null;
-let editingId    = null;
+let editingId    = null;   // Firestore doc ID
 
+// ── Load ─────────────────────────────────────────────────────
+async function loadProtocols() {
+  try {
+    const snap = await getDocs(query(collection(db, 'protocols'), orderBy('createdAt','desc')));
+    protocols = snap.docs.map(d => ({ _id: d.id, ...d.data() }));
+    updateStats();
+    renderCards(getFiltered());
+    document.getElementById('skeletonGrid').style.display = 'none';
+    document.getElementById('cardsGrid').style.display    = '';
+  } catch(e) {
+    console.error(e);
+    showToast('Erro ao carregar protocolos.', 'error');
+    document.getElementById('skeletonGrid').style.display = 'none';
+    document.getElementById('cardsGrid').style.display    = '';
+  }
+}
+
+// ── Stats ─────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('statTotal').textContent     = protocols.length;
+  document.getElementById('statReformer').textContent  = protocols.filter(p => p.equip === 'REFORMER').length;
+  document.getElementById('statIniciante').textContent = protocols.filter(p => p.nivel === 'INICIANTE').length;
+  document.getElementById('statAvancado').textContent  = protocols.filter(p => p.nivel === 'AVANÇADO').length;
+}
+
+// ── Render ────────────────────────────────────────────────────
 const nivelColors = {
   'INICIANTE':    { bg:'bg-secondary-container/40', text:'text-on-secondary-container' },
   'INTERMEDIÁRIO':{ bg:'bg-amber-100',               text:'text-amber-800' },
@@ -327,198 +321,201 @@ const equipIcons = {
   REFORMER:'airline_seat_flat', CADILLAC:'horizontal_split',
   SOLO:'self_improvement', BARREL:'circle', 'ACESSÓRIOS':'sports_gymnastics'
 };
-const tagColors = ['', 'orange', 'blue', 'purple', '', 'orange', 'blue'];
+const tagClasses = ['', 'orange', 'blue', 'purple', ''];
 
 function renderCards(list) {
-  const grid = document.getElementById('cardsGrid');
+  const grid  = document.getElementById('cardsGrid');
   const empty = document.getElementById('emptyState');
   if (!list.length) { grid.innerHTML=''; empty.classList.remove('hidden'); return; }
   empty.classList.add('hidden');
 
   grid.innerHTML = list.map(p => {
-    const nc = nivelColors[p.nivel] || nivelColors['INICIANTE'];
-    const icon = equipIcons[p.equip] || 'fitness_center';
-    const exTags = p.exercicios.slice(0,4).map((e,i) => `<span class="ex-tag ${tagColors[i]||''}">${e}</span>`).join('');
-    const moreTags = p.exercicios.length > 4 ? `<span class="ex-tag">+${p.exercicios.length-4}</span>` : '';
-    const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+    const nc   = nivelColors[p.nivel] || nivelColors['INICIANTE'];
+    const icon = equipIcons[p.equip]  || 'fitness_center';
+    const exercs = Array.isArray(p.exercicios) ? p.exercicios : [];
+    const exTags = exercs.slice(0,4).map((e,i) =>
+      `<span class="ex-tag ${tagClasses[i]||''}">${e}</span>`).join('');
+    const moreTags = exercs.length > 4 ? `<span class="ex-tag">+${exercs.length-4}</span>` : '';
+    const rating = p.rating || 4.5;
+    const stars  = '★'.repeat(Math.round(rating)) + '☆'.repeat(5-Math.round(rating));
+
     return `
-    <div class="card p-5 flex flex-col h-full cursor-pointer group" onclick="openModal(${p.id})">
+    <div class="card p-5 flex flex-col h-full cursor-pointer group" onclick="openModal('${p._id}')">
       <div class="flex justify-between items-start mb-4">
         <span class="${nc.bg} ${nc.text} px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">${p.nivel}</span>
         <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button onclick="event.stopPropagation(); openModal(${p.id})" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-primary transition-all">
+          <button onclick="event.stopPropagation(); openModal('${p._id}')"
+            class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-primary transition-all">
             <span class="material-symbols-outlined text-[16px]">edit</span>
           </button>
-          <button onclick="event.stopPropagation(); deleteProtocol(${p.id})" class="w-8 h-8 rounded-full hover:bg-red-50 flex items-center justify-center text-gray-400 hover:text-red-500 transition-all">
+          <button onclick="event.stopPropagation(); deleteProtocol('${p._id}')"
+            class="w-8 h-8 rounded-full hover:bg-red-50 flex items-center justify-center text-gray-400 hover:text-red-500 transition-all">
             <span class="material-symbols-outlined text-[16px]">delete</span>
           </button>
         </div>
       </div>
-
-      <!-- Icon + Title -->
       <div class="flex items-start gap-3 mb-3">
         <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
           <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">${icon}</span>
         </div>
         <div class="flex-1 min-w-0">
           <h4 class="text-[14px] font-bold text-on-surface leading-tight">${p.nome}</h4>
-          <p class="text-[11px] text-gray-400 mt-0.5">${p.equip} · ${p.tempo} min</p>
+          <p class="text-[11px] text-gray-400 mt-0.5">${p.equip} · ${p.tempo || '—'} min</p>
         </div>
       </div>
-
-      <!-- Description -->
-      <p class="text-[12px] text-gray-500 leading-relaxed mb-3 line-clamp-2 flex-1">${p.desc}</p>
-
-      <!-- Exercise tags -->
-      <div class="flex flex-wrap gap-1.5 mb-4">
-        ${exTags}${moreTags}
-      </div>
-
-      <!-- Footer -->
+      <p class="text-[12px] text-gray-500 leading-relaxed mb-3 line-clamp-2 flex-1">${p.desc || ''}</p>
+      <div class="flex flex-wrap gap-1.5 mb-4">${exTags}${moreTags}</div>
       <div class="flex items-center justify-between pt-3 border-t border-gray-50">
         <div class="flex items-center gap-2">
           <span class="text-amber-400 text-[11px] tracking-tighter">${stars}</span>
-          <span class="text-[11px] font-bold text-gray-600">${p.rating}</span>
+          <span class="text-[11px] font-bold text-gray-600">${rating}</span>
         </div>
         <div class="flex items-center gap-3 text-[11px] text-gray-400">
           <span class="flex items-center gap-1">
-            <span class="material-symbols-outlined text-[13px]">group</span> ${p.alunos.length}
+            <span class="material-symbols-outlined text-[13px]">schedule</span> ${p.tempo||'—'} min
           </span>
-          <span class="flex items-center gap-1">
-            <span class="material-symbols-outlined text-[13px]">replay</span> ${p.sessoes}
-          </span>
+          ${p.foco ? `<span class="flex items-center gap-1 truncate max-w-[100px]">${p.foco}</span>` : ''}
         </div>
       </div>
     </div>`;
   }).join('');
 }
 
+// ── Filter / Sort ─────────────────────────────────────────────
 function getFiltered() {
   let list = [...protocols];
-  const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
   if (activeFilter !== 'TODOS') list = list.filter(p => p.equip === activeFilter);
   if (search) list = list.filter(p =>
-    p.nome.toLowerCase().includes(search) ||
-    p.foco.toLowerCase().includes(search) ||
-    p.exercicios.some(e => e.toLowerCase().includes(search))
+    (p.nome||'').toLowerCase().includes(search) ||
+    (p.foco||'').toLowerCase().includes(search) ||
+    (p.exercicios||[]).some(e => e.toLowerCase().includes(search))
   );
   if (activeSort === 'nivel') {
     const order = ['INICIANTE','INTERMEDIÁRIO','AVANÇADO'];
     list.sort((a,b) => order.indexOf(a.nivel) - order.indexOf(b.nivel));
   } else if (activeSort === 'tempo') {
-    list.sort((a,b) => a.tempo - b.tempo);
+    list.sort((a,b) => (a.tempo||0) - (b.tempo||0));
   }
   return list;
 }
 
-function setFilter(f) {
+window.setFilter = f => {
   activeFilter = f;
   document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.toggle('filter-active', btn.textContent.trim() === f);
-    if (btn.textContent.trim() !== f) {
-      btn.classList.remove('filter-active');
-      btn.classList.add('border-gray-200','bg-white','text-gray-500');
-    } else {
-      btn.classList.add('filter-active');
-      btn.classList.remove('border-gray-200','bg-white','text-gray-500');
-    }
+    const match = btn.textContent.trim() === f;
+    btn.classList.toggle('filter-active', match);
+    if (!match) { btn.classList.add('border-gray-200','bg-white','text-gray-500'); }
+    else        { btn.classList.remove('border-gray-200','bg-white','text-gray-500'); }
   });
   renderCards(getFiltered());
-}
+};
+window.setSort = s => { activeSort = s; renderCards(getFiltered()); };
+window.filterCards = () => renderCards(getFiltered());
 
-function setSort(s) { activeSort = s; renderCards(getFiltered()); }
-function filterCards() { renderCards(getFiltered()); }
-
-// Modal
-function openModal(id) {
+// ── Modal ─────────────────────────────────────────────────────
+window.openModal = id => {
   editingId = id;
   const modal = document.getElementById('modalOverlay');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 
   if (id) {
-    const p = protocols.find(x => x.id === id);
-    document.getElementById('modalTitle').textContent = 'Editar Protocolo';
-    document.getElementById('mNome').value = p.nome;
-    document.getElementById('mEquip').value = p.equip;
-    document.getElementById('mNivel').value = p.nivel;
-    document.getElementById('mTempo').value = p.tempo;
-    document.getElementById('mFoco').value = p.foco;
-    document.getElementById('mExercicios').value = p.exercicios.join(', ');
-    document.getElementById('mDesc').value = p.desc;
+    const p = protocols.find(x => x._id === id);
+    if (!p) return;
+    document.getElementById('modalTitle').textContent  = 'Editar Protocolo';
+    document.getElementById('mNome').value             = p.nome || '';
+    document.getElementById('mEquip').value            = p.equip || 'REFORMER';
+    document.getElementById('mNivel').value            = p.nivel || 'INICIANTE';
+    document.getElementById('mTempo').value            = p.tempo || 45;
+    document.getElementById('mFoco').value             = p.foco || '';
+    document.getElementById('mExercicios').value       = (p.exercicios||[]).join(', ');
+    document.getElementById('mDesc').value             = p.desc || '';
   } else {
-    document.getElementById('modalTitle').textContent = 'Novo Protocolo';
-    document.getElementById('mNome').value = '';
-    document.getElementById('mEquip').value = 'REFORMER';
-    document.getElementById('mNivel').value = 'INICIANTE';
-    document.getElementById('mTempo').value = 45;
-    document.getElementById('mFoco').value = '';
-    document.getElementById('mExercicios').value = '';
-    document.getElementById('mDesc').value = '';
+    document.getElementById('modalTitle').textContent  = 'Novo Protocolo';
+    document.getElementById('mNome').value             = '';
+    document.getElementById('mEquip').value            = 'REFORMER';
+    document.getElementById('mNivel').value            = 'INICIANTE';
+    document.getElementById('mTempo').value            = 45;
+    document.getElementById('mFoco').value             = '';
+    document.getElementById('mExercicios').value       = '';
+    document.getElementById('mDesc').value             = '';
   }
-}
+};
 
-function closeModal() {
-  const modal = document.getElementById('modalOverlay');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-}
+window.closeModal = () => {
+  document.getElementById('modalOverlay').classList.add('hidden');
+  document.getElementById('modalOverlay').classList.remove('flex');
+  editingId = null;
+};
 
-function saveProtocol() {
+// ── Save ──────────────────────────────────────────────────────
+window.saveProtocol = async () => {
   const nome = document.getElementById('mNome').value.trim();
-  if (!nome) { alert('Nome obrigatório!'); return; }
+  if (!nome) { showToast('Nome do protocolo é obrigatório!', 'error'); return; }
+
+  const btn = document.getElementById('btnSave');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span> Salvando...';
 
   const data = {
-    nome, equip: document.getElementById('mEquip').value,
-    nivel: document.getElementById('mNivel').value,
-    tempo: Number(document.getElementById('mTempo').value),
-    foco: document.getElementById('mFoco').value,
-    exercicios: document.getElementById('mExercicios').value.split(',').map(s => s.trim()).filter(Boolean),
-    desc: document.getElementById('mDesc').value,
-    sessoes: 0, rating: 4.5, alunos: [], cor: 'green',
+    nome,
+    equip:      document.getElementById('mEquip').value,
+    nivel:      document.getElementById('mNivel').value,
+    tempo:      Number(document.getElementById('mTempo').value),
+    foco:       document.getElementById('mFoco').value.trim(),
+    exercicios: document.getElementById('mExercicios').value.split(',').map(s=>s.trim()).filter(Boolean),
+    desc:       document.getElementById('mDesc').value.trim(),
+    rating:     4.5,
   };
 
-  if (editingId) {
-    const idx = protocols.findIndex(p => p.id === editingId);
-    protocols[idx] = { ...protocols[idx], ...data };
-  } else {
-    data.id = Date.now();
-    protocols.push(data);
+  try {
+    if (editingId) {
+      await updateDoc(doc(db, 'protocols', editingId), { ...data, updatedAt: serverTimestamp() });
+      showToast('Protocolo atualizado! ✔', 'success');
+    } else {
+      await addDoc(collection(db, 'protocols'), { ...data, createdAt: serverTimestamp() });
+      showToast('Protocolo criado! 🎉', 'success');
+    }
+    closeModal();
+    await loadProtocols();
+  } catch(e) {
+    console.error(e);
+    showToast('Erro ao salvar. Tente novamente.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">save</span> Salvar Protocolo';
   }
+};
 
-  document.getElementById('totalProtocolos').textContent = protocols.length;
-  renderCards(getFiltered());
-  closeModal();
+// ── Delete ────────────────────────────────────────────────────
+window.deleteProtocol = async id => {
+  if (!confirm('Excluir este protocolo permanentemente?')) return;
+  try {
+    await deleteDoc(doc(db, 'protocols', id));
+    showToast('Protocolo excluído.', 'success');
+    await loadProtocols();
+  } catch(e) {
+    showToast('Erro ao excluir.', 'error');
+  }
+};
 
-  // TODO: Firestore
-  // import { addDoc, updateDoc, doc, collection } from "firebase/firestore";
-  // editingId
-  //   ? await updateDoc(doc(db,'protocols', editingId), data)
-  //   : await addDoc(collection(db,'protocols'), { ...data, createdAt: serverTimestamp() });
+// ── Toast ─────────────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = type === 'success' ? '#44664a' : '#ef4444';
+  el.style.color = '#fff';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(-50%) translateY(12px)'; }, 3000);
+  setTimeout(() => el.remove(), 3500);
 }
 
-function deleteProtocol(id) {
-  if (!confirm('Excluir este protocolo?')) return;
-  protocols = protocols.filter(p => p.id !== id);
-  document.getElementById('totalProtocolos').textContent = protocols.length;
-  renderCards(getFiltered());
-}
-
-// Close modal on overlay click
-document.getElementById('modalOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
+// Close on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e){
+  if (e.target === this) window.closeModal();
 });
-
-// Init
-renderCards(protocols);
 </script>
 </body>
 </html>
-
-<!-- Firebase Auth Guard -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  const app  = initializeApp({apiKey:"AIzaSyAm68BSW00xOf6x8hNjWaP1dofUwt8ReS8",authDomain:"pilates-evolution-2.firebaseapp.com",projectId:"pilates-evolution-2",storageBucket:"pilates-evolution-2.firebasestorage.app",messagingSenderId:"735527993294",appId:"1:735527993294:web:cb67cba726a85be16e359f"});
-  onAuthStateChanged(getAuth(app), user => { if (!user) window.location.href = 'index.html'; });
-</script>
